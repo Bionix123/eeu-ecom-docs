@@ -1,47 +1,129 @@
 ---
 title: "Pagini statice"
-icon: "page"
+description: "Paginile informative ale magazinului: termeni, confidențialitate, retur, cookie-uri, contact. Șabloane legale completate cu datele firmei."
+icon: "file-lines"
 ---
 
-Secțiunea **Pagini statice (CMS Pages)** este folosită pentru pagini informative ale magazinului.
+Secțiunea **Pagini statice** conține paginile magazinului fără formular de comandă. Sunt pagini informative, de exemplu:
 
-Exemple de pagini statice:
+- Termeni și condiții;
+- Politica de confidențialitate;
+- Politica de retur;
+- Politica de cookie-uri;
+- Livrare, Contact sau Despre noi.
 
-- Termeni și condiții
-- Politica de retur
-- Politica de confidențialitate
-- Livrare
-- Contact
-- Despre noi
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Pagini statice**.
 
-Aceste pagini nu sunt pagini de vânzare, ci pagini informative necesare pentru magazin.
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
 
-Afișarea paginilor statice create în subsolul paginii se face din pagina **Setări \> Link-uri subsol**
+Pe site, o pagină statică se deschide la `/pages/` urmat de adresa ei. De exemplu, `magazinul-meu.ro/pages/termeni-si-conditii`.
 
-⚠️ Pentru a accesa o pagină statică trebuie sa utilizați prefixul `/pages/` în link, urmat de **slug-ul** paginii. Exemplu: `magazinul-meu.ro/pages/termeni-si-conditii` unde `termeni-si-conditii` este **slug-ul** paginii. Nu uitați de asemenea să folosiți `/pages` când setați link-urile din subsolul paginii.
+## Lista de pagini
 
-## Creare pagină statică
+Lista arată **Titlu** și **Stare** (publicată sau ciornă) pentru fiecare pagină. Poți căuta după titlu sau adresă și poți filtra după **Stare**.
 
-1. Accesați zona de pagini statice din pagina principală a panoului de administrare
-   <Frame caption='Click pe "Administrează conținut"'>
-     ![Butonul Administrează conținut pentru pagini statice](/images/static-pages-admin-button.png)
-   </Frame>
-2. Click pe butonul "**Pagină nouă**" din colțul dreapta sus
-3. Completați câmpurile necesare:
-   - Titlu → Alegeți titlul paginii
-   - Slug → Slug-ul reprezinta identificatorul folosit in link-ul către pagină și trebuie să fie formatat "kebab-case", adică fiecare cuvânt trebuie scris cu litere mici și separat cu un dash `-`, exemplu: `acesta-este-un-slug`
-   - Conținut - folosind editorul **markdown** pus la dispoziție de aplicația noastră, aveți posibilitatea de a redacta conținutul într-un mod cat mai bine structurat și ușor de citit
-4. Pentru ca pagina sa fie vizibilă public, este necesar să activați această opțiune din partea dreaptă a editorului de conținut
-   <Frame>
-     <img
-       src="/images/static-page-visibility-toggle.png"
-       alt="Activarea vizibilității publice pentru pagina statică"
-       title="Screenshot 2026 04 01 At 14 54 21"
-       style={{ width:"99%" }}
-     />
-   </Frame>
-5. Salvați pagina folosind butonul din colț dreapta sus
-6. Pentru a vizualiza pagina, click pe URL-ul public din card-ul "Informații pagină"
-   <Frame>
-     ![URL-ul public al paginii statice](/images/static-page-public-url.png)
-   </Frame>
+Din meniul fiecărei pagini poți:
+
+- **Publică** sau **Retrage de pe site**;
+- **Vezi live**, pentru o pagină publicată;
+- **Șterge pagina**.
+
+Click pe o pagină o deschide în editor.
+
+## Paginile legale create automat
+
+Când creezi un magazin de tip **Site Startscale**, el primește automat patru pagini create din șabloane, ca ciorne:
+
+| Pagină | Adresa pe site | Ce conține |
+| --- | --- | --- |
+| **Termeni și condiții** | `/pages/termeni-si-conditii` | Datele firmei, comanda, plata ramburs, livrarea, garanția și litigiile. |
+| **Politica de confidențialitate** | `/pages/politica-de-confidentialitate` | Ce date colectezi, de ce, cui le transmiți și ce drepturi au clienții (GDPR). |
+| **Politica de retur** | `/pages/politica-de-retur` | Dreptul de retragere în 14 zile, pașii de retur și rambursarea banilor. |
+| **Politica de cookie-uri** | `/pages/politica-de-cookie-uri` | Ce cookie-uri folosește site-ul și cum își schimbă vizitatorul alegerea. |
+
+Paginile nu sunt publicate. Citește-le, adaptează-le și publică-le tu.
+
+<Warning>
+Textele sunt un punct de plecare, nu consultanță juridică. Verifică-le și adaptează-le la magazinul tău (ideal împreună cu un avocat) înainte să le publici.
+</Warning>
+
+### Adaugă din șablon
+
+Dacă ai șters o pagină legală sau magazinul tău nu are una dintre ele, apasă **Adaugă din șablon**. Alege șablonul și apasă **Adaugă**. Pagina este creată ca ciornă, cu textul șablonului și cu datele magazinului tău, apoi se deschide în editor.
+
+Un șablon din care magazinul are deja o pagină este marcat **Adăugată**. Butonul **Deschide** te duce la pagina respectivă.
+
+### Unde apar paginile legale
+
+Paginile legale publicate apar singure în subsolul site-ului, după linkurile tale. Nu trebuie să le adaugi manual. Dacă ai pus deja un link către aceeași pagină, el nu se repetă. Detalii în [Antet & Subsol](/cms/header-footer).
+
+Bannerul de cookie-uri trimite și el la **Politica de cookie-uri**, când este publicată. Detalii în [Aspect](/cms/design).
+
+## Variabilele: datele firmei completate singure
+
+Șabloanele folosesc variabile, adică texte între acolade duble, de exemplu `{{denumire_firma}}`. Pe site, fiecare variabilă este înlocuită cu datele magazinului.
+
+Pagina păstrează variabila, nu valoarea. Când schimbi datele firmei, toate paginile care le folosesc se actualizează odată.
+
+| Variabilă | Ce afișează pe site |
+| --- | --- |
+| `{{denumire_firma}}` | Denumirea firmei |
+| `{{cui}}` | CUI |
+| `{{reg_com}}` | Nr. Registrul Comerțului |
+| `{{sediu}}` | Sediul social |
+| `{{adresa_retur}}` | Adresa de retur |
+| `{{email}}` | E-mail de contact |
+| `{{telefon}}` | Telefon de contact |
+| `{{program}}` | Program de lucru |
+| `{{domeniu}}` | Domeniul magazinului |
+
+Datele firmei și contactul se completează în [Antet & Subsol](/cms/header-footer), la **Datele firmei** și **Contact**. Variabilele se completează și dacă nu afișezi datele firmei în subsol.
+
+Poți folosi variabilele în orice pagină statică, nu doar în cele create din șabloane. În editor, lista **Variabile** de lângă conținut arată fiecare variabilă cu valoarea ei de acum. Click pe o variabilă o inserează în text, unde e cursorul. Un text între acolade care nu e în listă rămâne pe site exact cum l-ai scris.
+
+### Date lipsă
+
+Dacă o pagină folosește o variabilă necompletată:
+
+- o ciornă se poate salva, dar nu poate fi publicată până completezi datele;
+- o pagină deja publicată rămâne publicată, dar în locul datelor lipsă vizitatorii nu văd nimic. În listă, pagina are eticheta **Date lipsă**. Într-o pagină publicată nu poți adăuga o variabilă nouă necompletată.
+
+Editorul îți arată ce date lipsesc și butonul **Completează în Antet & Subsol**.
+
+## Pagină nouă
+
+<Steps>
+  <Step title="Creează pagina">
+    Apasă **Pagină nouă**. Scrie **Titlu**. **Adresă** se completează singură din titlu. O poți schimba: folosește doar litere mici, cifre și cratimă (de exemplu `livrare-si-plata`). Apasă **Adaugă pagina**.
+  </Step>
+  <Step title="Scrie conținutul">
+    Pagina se deschide în editor. Scrie textul la **Conținut**, apoi apasă **Salvează**.
+  </Step>
+  <Step title="Publică pagina">
+    Pornește comutatorul de publicare din dreapta sus (**Ciornă** → **Publicată**). Apoi apasă **Vezi live** ca să vezi pagina pe site.
+  </Step>
+</Steps>
+
+Adresa unei pagini trebuie să fie unică în magazin. Dacă schimbi adresa unei pagini publicate, linkurile vechi către ea nu mai funcționează.
+
+## Editorul de conținut
+
+Editorul de pagini are:
+
+- titluri pe trei niveluri;
+- îngroșat, cursiv, subliniat și tăiat;
+- liste numerotate și cu buline;
+- linkuri, imagini și blocuri de cod;
+- aliniere.
+
+Imaginile vin doar din biblioteca magazinului. Butonul de imagine deschide **Alege din Media**. O imagine lipită sau trasă în text se încarcă în fișierele comune ale magazinului și apare în text. Detalii în [Media](/cms/media).
+
+## Ștergerea unei pagini
+
+**Șterge pagina** (din listă sau din editor) scoate pagina de pe site. Linkurile către ea nu mai funcționează. Nu poți anula.
+
+<Tip>
+Ca să scoți temporar o pagină de pe site fără s-o pierzi, folosește **Retrage de pe site**. Pagina rămâne ciornă și o poți publica din nou oricând.
+</Tip>

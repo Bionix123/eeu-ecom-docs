@@ -1,43 +1,93 @@
 ---
 title: "Pagina de mulțumire"
+description: "Ce vede clientul după ce plasează comanda: mesaj, pașii următori, buton, insignele ANPC și ofertele post-purchase."
 icon: "handshake"
 ---
 
-Pagina de mulțumire sau **Thank-you Page** este pagina care apare **după ce clientul a finalizat comanda**. Rolul acestei pagini este să confirme că comanda a fost plasată cu succes și să informeze clientul despre ce urmează.
+Pagina de mulțumire apare imediat după ce clientul plasează comanda. Ea confirmă comanda și îi spune clientului ce urmează. Tot aici apar și ofertele post-purchase.
 
-Pe această pagină, clientul vede confirmarea comenzii și informații despre procesarea și livrarea acesteia.
+Pagina se setează separat pentru fiecare magazin. Pe site, adresa ei este `/thank-you`.
 
-Această pagină este disponibilă în mod implicit pentru toți utilizatorii folosind modelul nostru standard. Aceasta poate fi accesată la adresa `/thank-you`.
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Pagina de mulțumire**.
 
----
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
 
-## Ce informații conține pagina de mulțumire
+## Ce conține pagina
 
-Pe baza paginii din exemplu, aceasta conține:
+De sus în jos, clientul vede:
 
-- **Mesaj de confirmare a comenzii**\
-  (ex: „Comandă plasată cu succes”)
-- **Mesaj de mulțumire** pentru client
-- **Următorii pași**, precum:
-  → Procesarea comenzii
-  → Trimiterea emailului de confirmare
-  → Informații despre livrare
-- **Buton pentru întoarcerea pe pagina principală**
-- **Badge-uri / informații legale** (ex: ANPC / soluționare litigii)
+1. ofertele post-purchase, dacă pagina de produs are oferte active;
+2. **Titlu** și **Mesaj**;
+3. **Următorii pași**, fiecare cu iconița lui;
+4. butonul, de obicei spre prima pagină a magazinului;
+5. **Insignele ANPC**.
 
-Scopul acestei pagini este să ofere clientului siguranța că totul a decurs corect și să îi explice ce se va întâmpla în continuare cu comanda.
+Un magazin nou pornește cu textele implicite: titlul „Comandă plasată cu succes!”, trei pași (pregătirea comenzii, predarea la curier, livrarea) și butonul „Înapoi la pagina principală”.
 
----
+## Titlu și mesaj
+
+**Titlu** este obligatoriu și are cel mult 120 de caractere.
+
+**Mesaj** este un text formatat, de cel mult 2.000 de caractere. Poți folosi îngroșat, cursiv, subliniat, liste, linkuri și imagini. Imaginile se aleg din biblioteca magazinului. Detalii în [Media](/cms/media).
+
+Mesajul este centrat pe pagină, așa că editorul nu are opțiuni de aliniere.
+
+## Următorii pași
+
+Comutatorul **Următorii pași** afișează ce urmează după comandă (procesare, livrare...). Este pornit implicit.
+
+Cu el pornit, completezi **Titlul secțiunii** și adaugi pașii cu **Adaugă pas**. Poți avea cel mult 4 pași.
+
+Fiecare pas are:
+
+- **Iconiță**: aleasă din listă;
+- **Titlu**: obligatoriu, cel mult 80 de caractere;
+- **Culoarea iconiței**;
+- **Descriere**: opțională, cel mult 300 de caractere.
+
+Pașii se pot reordona și șterge din listă. Un pas fără titlu nu apare pe pagină.
+
+### Culoarea iconiței
+
+Alegi una dintre culorile magazinului: **Culoare principală**, **Culoare secundară**, **Preț**, **Text**, **Fundal închis**, **Bifă verificat** sau **Stele recenzii**. O culoare a magazinului se schimbă singură când schimbi paleta din [Aspect](/cms/design#culori).
+
+Cu **Altă culoare** alegi o culoare fixă. Ea nu se mai schimbă odată cu paleta magazinului.
+
+## Butonul
+
+| Câmp | Ce face |
+| --- | --- |
+| **Textul butonului** | Lasă gol ca să ascunzi butonul. |
+| **Linkul butonului** | O pagină a magazinului (de exemplu `/`) sau o adresă completă (`https://...`). Trebuie să înceapă cu `/` sau cu `https://`. |
+
+## Insignele ANPC
+
+Comutatorul **Insignele ANPC** afișează sub buton linkurile SAL (soluționarea alternativă a litigiilor) și SOL (soluționarea online a litigiilor). Este pornit implicit.
+
+## Previzualizare
+
+Butonul **Previzualizează** deschide pagina de mulțumire a magazinului într-o filă nouă.
+
+<Note>
+Previzualizarea arată pagina așa cum este salvată. Dacă ai modificări nesalvate, apasă întâi **Salvează**.
+</Note>
+
+**Revino la textele implicite** readuce titlul, mesajul, pașii și butonul la textele de început. Modificarea ajunge pe site după ce salvezi.
 
 ## Oferte post-purchase
 
-Pentru utilizatorii cu abonamente **Gold** și **Gold Plus** din platforma principală (CRM), pe această pagină vor fi afișate automat și **oferte de tip post-purchase**.
+Ofertele post-purchase (upsell-urile de după comandă) apar în partea de sus a paginii de mulțumire, imediat după comandă. Ce acceptă clientul se adaugă la aceeași comandă.
 
-Aceste oferte apar după finalizarea comenzii și pot fi folosite pentru:
+- Ofertele folosesc culorile și fontul magazinului.
+- Când clientul termină cu ofertele, ele dispar de pe pagină. Sub titlu poate apărea apoi numărul comenzii.
+- Ofertele apar doar dacă pagina de produs de pe care a venit comanda are upsell-urile **După comandă** pornite și cel puțin o ofertă activă.
 
-- upsell
-- cross-sell
-- produse complementare
-- oferte speciale imediat după comandă
+<Info>
+Ofertele post-purchase sunt disponibile începând cu planul **Gold**. Le configurezi pe fiecare landing page, la upsell-urile **După comandă**. Detalii în [Landing pages](/crm/landing-pages).
+</Info>
 
-**Pagina de mulțumire poate deveni astfel o pagină importantă pentru vânzări suplimentare, nu doar pentru confirmarea comenzii.**
+<Tip>
+Pagina de mulțumire poate aduce vânzări în plus, nu doar confirmarea comenzii. Un client care tocmai a comandat este cel mai deschis la o ofertă complementară.
+</Tip>

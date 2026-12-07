@@ -1,0 +1,66 @@
+---
+title: "Categorii"
+description: "Grupează produsele magazinului în categorii, ca vizitatorii să le găsească ușor."
+icon: "folder-tree"
+---
+
+Secțiunea **Categorii** grupează paginile de produs ale magazinului. Fiecare categorie are pagina ei pe site, cu produsele din ea.
+
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Categorii**.
+
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
+
+## Lista de categorii
+
+Lista arată fiecare categorie cu imaginea, numele și descrierea ei. Poți căuta după nume sau adresă.
+
+Click pe o categorie o deschide pentru editare. Din meniul ei ai **Editează** și **Șterge**.
+
+## Adaugă o categorie
+
+<Steps>
+  <Step title="Deschide formularul">
+    Apasă **Categorie nouă**.
+  </Step>
+  <Step title="Completează câmpurile">
+    - **Nume**: numele categoriei, așa cum îl văd vizitatorii.
+    - **Adresă**: se completează singură din nume. Pe site, categoria se deschide la `/categories/` urmat de adresă (de exemplu `magazinul-meu.ro/categories/bucatarie`). Folosește doar litere mici, cifre și cratimă.
+    - **Imagine**: obligatorie. O alegi din biblioteca magazinului sau o încarci acum. Detalii în [Media](/cms/media).
+    - **Descriere**: opțională. Apare pe pagina categoriei.
+  </Step>
+  <Step title="Salvează">
+    Apasă **Adaugă categoria**.
+  </Step>
+</Steps>
+
+Adresa unei categorii trebuie să fie unică în magazin.
+
+## Pune produsele în categorii
+
+Produsele intră în categorii din editorul fiecărei pagini de produs, la **Categorii**:
+
+1. bifează categoriile în care apare produsul;
+2. alege **Categoria principală**, dacă vrei.
+
+Un produs poate fi în mai multe categorii. **Categoria principală** apare în traseul de navigare al produsului („Acasă › Categorie › Produs”). Detalii în [Pagini de produs](/cms/pagini-produs#categorii).
+
+## Paginile de categorii pe site
+
+Paginile de categorii sunt oprite implicit. Ca vizitatorii să le poată deschide, pornește **Paginile de categorii** în **Aspect** → **Catalog și navigare**. Opțiunea publică:
+
+- `/categories`, cu toate categoriile magazinului;
+- pagina fiecărei categorii, cu numele, descrierea și produsele ei.
+
+Tot acolo poți porni **Traseul de navigare**, care arată categoria principală sub titlul produsului. Detalii în [Aspect](/cms/design).
+
+Pe pagina unei categorii apar doar produsele publicate din ea.
+
+<Tip>
+Ca vizitatorii să ajungă la categorii, adaugă-le în meniul sau în subsolul site-ului. La alegerea adresei unui link, categoriile apar în listă, în grupul **Categorii**. Detalii în [Antet & Subsol](/cms/header-footer).
+</Tip>
+
+## Ștergerea unei categorii
+
+Alege **Șterge** din meniul categoriei și confirmă cu **Șterge categoria**. Produsele rămân pe site, doar nu mai apar în această categorie. Nu poți anula.

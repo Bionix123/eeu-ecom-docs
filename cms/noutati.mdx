@@ -1,13 +1,50 @@
 ---
 title: "Noutăți"
+description: "Noutățile și actualizările CMS-ului Startscale, aplicația din CRM în care construiești site-ul magazinului."
 icon: "newspaper"
 ---
 
-Aici se vor posta toate noutățile și actualizările pentru CMS-ul nostru.
+Aici găsești noutățile CMS-ului, de la cele mai noi la cele mai vechi. Lista completă, cu toate modificările din CRM, este în [Noutăți CRM](/crm/noutati).
 
-## Asistenți AI (MCP)
+## 7 decembrie 2026
 
-Poți conecta acum **Claude**, **ChatGPT** sau **Codex** la CMS, în planul **Advanced**. Asistentul poate modifica paginile de produs secțiune cu secțiune, poate importa imagini, publica pagini, gestiona categoriile, paginile statice și setările, poate căuta și exporta cererile de retur și poate configura un magazin nou, cu verificarea DNS-ului.
+### CMS-ul s-a mutat în CRM
 
-Conectarea și activitatea asistenților se găsesc în meniul **Asistenți AI (MCP)** din panoul de administrare. Detalii în [Asistenți AI (MCP)](/cms/asistenti-ai).
+CMS-ul este acum o parte a CRM-ului. Îl deschizi din meniul lateral al CRM-ului, de la **Deschide CMS**, la adresa `/cms` a instanței tale. Te conectezi cu același cont ca în CRM și ai aceleași roluri, iar editarea site-ului ține de permisiunea **Editează site-ul (CMS)**. Detalii în [Ce este un CMS](/cms/ce-este-un-cms).
 
+Fosta aplicație separată, cu Master Admin, utilizatori și abonament proprii, se retrage. După ce muți ultimul magazin, abonamentul ei nu se mai reînnoiește și se încheie la sfârșitul perioadei plătite.
+
+### Cum îți muți magazinul
+
+Magazinele de pe fostul CMS le muți tu, câte unul, din pagina magazinului din `/cms`, împreună cu imaginile.
+
+<Steps>
+  <Step title="Mută datele">
+    Apasă **Vezi ce se mută**, apoi **Migrează datele**. Durează de obicei câteva minute.
+  </Step>
+  <Step title="Verifică pe adresa de test">
+    Apasă **Deschide adresa de test** și verifică paginile, imaginile și formularul de comandă.
+  </Step>
+  <Step title="Mută domeniul">
+    Apasă **Mută domeniul**. Vizitatorii văd de acum magazinul din `/cms`, la aceeași adresă.
+  </Step>
+</Steps>
+
+La DNS nu schimbi nimic, iar până muți domeniul vizitatorii văd site-ul vechi. Dacă e nevoie, te întorci cu **Revino la CMS-ul vechi**. Detalii în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+
+### Ce mai e nou
+
+- **Magazine**: un Site Startscale se deschide imediat pe o adresă de test, iar domeniul (principal sau subdomeniu, fără www) are nevoie de o singură înregistrare DNS în Cloudflare. Detalii în [Magazine](/crm/stores).
+- **Aspect**: o singură paletă pentru site și formularul de comandă, culori din logo sau palete gata făcute, logo pentru fundal închis și font propriu. Detalii în [Design](/cms/design).
+- **Pagini de produs**: secțiuni redesenate, care se încarcă mai repede, și un editor cu previzualizare. Detalii în [Pagini de produs](/cms/pagini-produs).
+- **Antet & Subsol**: datele firmei în subsol. Detalii în [Antet & Subsol](/cms/header-footer).
+- **Pagini statice**: șabloane pentru termeni, confidențialitate, retur și cookie-uri, completate cu datele firmei. Detalii în [Pagini statice](/cms/pagini-statice).
+- **Banner de cookie-uri**: pixelii Meta și TikTok pornesc doar după ce vizitatorul acceptă. Detalii în [Design](/cms/design).
+- **Pagina de mulțumire**: setată pe magazin, cu mesaj, pași cu iconițe și culori și ofertele post-purchase. Detalii în [Pagina de mulțumire](/cms/pagina-de-multumire).
+- **Media**: bibliotecă de imagini pe magazin, cu GIF acceptat și pozele AVIF și HEIC transformate automat în JPG. Detalii în [Media](/cms/media).
+
+### Asistenți AI (MCP)
+
+Uneltele CMS-ului fac acum parte din conectorul MCP al CRM-ului, disponibil de la planul Starter. Asistentul poate edita conținutul paginilor (texte, secțiuni, imagini), publicarea, categoriile, paginile statice, pagina de mulțumire și setările site-ului. Uneltele de conținut apar doar dacă ai un Site Startscale și rolul tău are permisiunea **Editează site-ul (CMS)**.
+
+Conectorul fostului CMS nu mai poate modifica magazinele mutate. După ce le muți pe toate, îl poți șterge. Detalii în [Asistenți AI](/cms/asistenti-ai).

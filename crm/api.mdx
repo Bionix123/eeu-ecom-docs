@@ -1,6 +1,6 @@
 ---
 title: "API și integrări"
-description: "API-ul REST, webhook-urile și serverul MCP al instanței tale, cu documentația publică de la /api-docs și cheile API."
+description: "API-ul REST, webhook-urile și serverul MCP al instanței tale: documentația de la /api-docs, cheile API (de la planul Gold) și endpoint-ul de hold."
 icon: "code"
 ---
 
@@ -14,7 +14,7 @@ Documentația are trei tab-uri:
 
 - **REST API**: endpoint-urile `/api/v1/*` pentru comenzi, linii de comandă, comenzi parțiale, clienți și landing page-uri, cu parametri, exemple de cerere și răspuns și nivelul de acces necesar pentru fiecare.
 - **Webhooks**: evenimentele trimise de CRM, formatul cererii, payload-urile și regulile de livrare. Vezi și [Webhook-uri](/crm/webhooks).
-- **MCP (asistenți AI)**: cum conectezi Claude, ChatGPT sau Codex la CRM. Vezi și [Asistenți AI (MCP)](/crm/asistenti-ai).
+- **MCP (asistenți AI)**: cum conectezi Claude, ChatGPT sau Codex la CRM. Asistentul se conectează cu contul tău (OAuth), nu cu o cheie API. Vezi și [Asistenți AI (MCP)](/crm/asistenti-ai).
 
 Pagina este disponibilă în română și engleză (selectorul **Limba**), are căutare, temă luminoasă sau întunecată și un câmp **Cheie pentru exemple**, care completează cheia ta în exemplele de cod doar în pagina deschisă (nu este salvată nicăieri).
 
@@ -35,7 +35,11 @@ Când lucrezi cu un asistent AI la o integrare, dă-i adresa `/api-docs.md` sau 
 
 ## Chei API
 
-Cererile către `/api/v1/*` au nevoie de o **cheie API**. Cheile se gestionează din **Setări** → **API și Webhooks**, de utilizatorii cu permisiunea **Gestionare API keys** (pe lângă permisiunea **Setări**, necesară ca să deschizi pagina). Cheile API sunt disponibile pe orice plan.
+Cererile către `/api/v1/*` au nevoie de o **cheie API**. Cheile se gestionează din **Setări** → **API și Webhooks**, de utilizatorii cu permisiunea **Gestionare API keys** (pe lângă permisiunea **Setări**, necesară ca să deschizi pagina).
+
+<Warning>
+Cheile API sunt disponibile de la planul **Gold**. Pe planurile mai mici, secțiunea **Chei API** arată **Disponibil din planul Gold** și nu poți crea chei. O cheie existentă primește eroarea `403` cât timp instanța este pe un plan sub Gold.
+</Warning>
 
 ### Creează o cheie
 
@@ -68,8 +72,15 @@ Authorization: Bearer CHEIA_TA
 Integrările mai vechi pot trimite încă tokenul ca parametru `access_token` în URL, dar pentru integrări noi folosește header-ul: URL-urile ajung în loguri și în istoricul browserului.
 
 <Info>
-Tokenul de instanță folosit înainte de cheile API este încă acceptat, cu acces complet. Pentru integrări noi folosește chei API: pot fi limitate la citire, pot expira și pot fi revocate una câte una.
+Tokenul de instanță folosit înainte de cheile API este încă acceptat, cu acces complet, pe orice plan. Pentru integrări noi folosește chei API: pot fi limitate la citire, pot expira și pot fi revocate una câte una.
 </Info>
+
+### Erori de acces
+
+| Cod | Când apare |
+| --- | --- |
+| `401` | Cheia lipsește, este greșită, revocată sau expirată. |
+| `403` | Cheie **Doar citire** pe o cerere care modifică date, plan sub **Gold** sau funcție neinclusă în planul curent. |
 
 ### Revocă o cheie
 
@@ -77,7 +88,46 @@ O cheie compromisă sau care nu mai e folosită se revocă din **Setări** → *
 
 Lista cheilor arată, pentru fiecare, începutul cheii, nivelul de acces, cine a creat-o, când a fost creată, ultima folosire și data de expirare.
 
-### Bune practici
+## Pune comenzi pe hold
+
+Endpoint-ul `POST /api/v1/order/hold` pune în așteptare (hold) o comandă, ca să nu fie expediată. Îl folosesc de obicei integrările de call center sau de suport, când clientul cere amânarea livrării.
+
+Are nevoie de o cheie cu acces **Citire și scriere**.
+
+Trimite **unul** dintre câmpurile de mai jos, în corpul cererii (JSON):
+
+| Câmp | Ce înseamnă |
+| --- | --- |
+| `order_id` | ID-ul comenzii din CRM |
+| `fulfillment_id` | ID-ul comenzii în Helpship |
+| `phone` | Telefonul clientului: se pun pe hold toate comenzile lui din ultimele 7 zile (aceeași perioadă ca la detectarea comenzilor duplicate) |
+| `note` | Opțional. Înlocuiește nota internă a comenzilor. |
+
+```bash
+curl -X POST "https://instanta-ta.eeu-ecom.app/api/v1/order/hold" \
+  -H "Authorization: Bearer CHEIA_TA" \
+  -H "Content-Type: application/json" \
+  -d '{"order_id": 45213, "note": "Clientul a cerut amânarea"}'
+```
+
+Ce se întâmplă în funcție de statusul comenzii:
+
+- o comandă **Pending** trece direct în **Hold**
+- o comandă **Confirmed** este pusă întâi pe hold în Helpship, apoi în CRM. Dacă Helpship nu mai permite asta, comanda nu se schimbă.
+- în celelalte statusuri, comanda nu poate fi pusă pe hold
+
+| Răspuns | Când apare |
+| --- | --- |
+| `200` | Comenzile au fost puse pe hold. |
+| `206` | Cel puțin o comandă a clientului (căutare după `phone`) nu a putut fi pusă pe hold. |
+| `404` | Niciun client cu telefonul trimis. |
+| `422` | Date invalide, comanda nu există sau nu poate fi pusă pe hold în statusul ei. |
+
+<Tip>
+Fiecare comandă pusă pe hold trimite webhook-ul `order.held`, dacă l-ai configurat. Vezi [Webhook-uri](/crm/webhooks).
+</Tip>
+
+## Bune practici pentru chei
 
 - Folosește cheile doar pe server. Nu le pune în codul unui site sau al unei aplicații mobile.
 - Creează câte o cheie pentru fiecare integrare, cu nivelul minim necesar: `read` pentru rapoarte și sincronizări care doar citesc.

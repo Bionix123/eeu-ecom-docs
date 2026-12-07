@@ -1,0 +1,97 @@
+---
+title: "Antet & Subsol"
+description: "Meniul site-ului, datele de contact, datele firmei, linkurile din subsol și linkul către formularul de retur."
+icon: "grip-lines"
+---
+
+Secțiunea **Antet & Subsol** stabilește ce apare în partea de sus și în partea de jos a fiecărei pagini a site-ului: meniul, datele de contact, datele firmei, linkurile și linkul către formularul de retur.
+
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Antet & Subsol**.
+
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
+
+Modificările ajung pe site după ce apeși **Salvează**.
+
+## Meniu
+
+Comutatorul **Arată meniul** afișează butonul de meniu din colțul paginilor, cu linkurile pe care le adaugi aici. Este oprit implicit.
+
+Cu meniul pornit, apasă **Adaugă link** pentru fiecare link. Detalii despre completare în [Cum adaugi un link](#cum-adaugi-un-link).
+
+## Subsol
+
+Subsolul este partea de jos a fiecărei pagini a site-ului. Are patru grupuri: **Contact**, **Datele firmei**, **Linkuri** și linkul către formularul de retur.
+
+### Contact
+
+Completează **Telefon**, **Email** și **Program** (de exemplu „Luni – Vineri, 9:00 – 17:00”). În subsol apar doar câmpurile completate.
+
+### Datele firmei
+
+Firma care vinde prin acest magazin.
+
+| Câmp | Ce conține |
+| --- | --- |
+| **Denumirea firmei** | De exemplu „Magazinul Meu SRL”. |
+| **CUI** | Codul fiscal, de exemplu „RO12345678”. |
+| **Nr. Registrul Comerțului** | De exemplu „J40/1234/2020”. |
+| **Sediul social** | Adresa sediului. |
+| **Adresa de retur** | Unde trimit clienții produsele returnate. Nu apare în subsol. |
+
+Comutatorul **Afișează datele firmei în subsol** pune denumirea, CUI-ul, numărul de la Registrul Comerțului și sediul pe fiecare pagină. Este oprit implicit. Câmpurile goale nu apar.
+
+<Tip>
+Datele firmei completează și șabloanele paginilor legale (Termeni, Confidențialitate, Retur, Cookie-uri), chiar dacă afișarea în subsol este oprită. Completează-le înainte să publici paginile legale. Detalii în [Pagini statice](/cms/pagini-statice).
+</Tip>
+
+### Linkuri
+
+Aici adaugi paginile magazinului pe care le vrei în subsol, cu **Adaugă link**.
+
+Paginile legale publicate din șabloane (Termeni, Confidențialitate, Retur, Cookie-uri) apar singure în subsol, după linkurile tale. O pagină legală pe care ai adăugat-o deja ca link nu apare de două ori.
+
+### Formularul de retur
+
+Comutatorul **Link către formularul de retur** pune în subsol linkul către formularul de retur al magazinului (adresa `/return-form`). Linkul este obligatoriu prin OUG 18/2026. Comutatorul este oprit implicit.
+
+Cu linkul pornit, alegi:
+
+- **Textul linkului**: implicit „Formular retur”;
+- **Poziția**: locul linkului în lista din subsol (1 = primul, 2 = al doilea și așa mai departe).
+
+Cererile trimise din formular ajung în secțiunea **Retururi** a magazinului. Detalii în [Cereri de retur](/cms/cereri-retur).
+
+### Ce mai apare în subsol
+
+- **Logo-ul**: în subsol apare **Logo pentru fundal închis**, dacă l-ai încărcat și subsolul are fundal închis. Altfel apare logo-ul principal. Fără niciun logo, apare iconița cu inițiala magazinului, în culoarea principală. Logo-urile se încarcă din [Aspect](/cms/design#identitate).
+- **Setări cookie-uri**: butonul de unde vizitatorul își schimbă alegerea. Apare doar când bannerul de cookie-uri este pornit, din [Aspect](/cms/design#cookie-uri).
+- **Insignele ANPC**: linkurile SAL și SOL.
+
+## Cum adaugi un link
+
+Meniul și subsolul folosesc aceeași listă de linkuri. Fiecare link are un **Text** și o **Adresă**.
+
+<Steps>
+  <Step title="Adaugă linkul">
+    Apasă **Adaugă link**.
+  </Step>
+  <Step title="Alege adresa">
+    Deschide câmpul **Adresă** și alege o pagină din listă: **Pagini ale magazinului**, **Categorii**, **Pagini statice** sau **Pagini de produs**. Poți căuta o pagină după nume sau adresă.
+  </Step>
+  <Step title="Verifică textul">
+    Dacă **Text** era gol, se completează cu numele paginii alese. Îl poți schimba oricând.
+  </Step>
+  <Step title="Salvează">
+    Apasă **Salvează**.
+  </Step>
+</Steps>
+
+O pagină care nu e în listă se adaugă scriind adresa: cu `/` pentru o pagină a magazinului sau cu `https://` pentru alt site.
+
+Linkurile se pot reordona și șterge din listă.
+
+<Warning>
+Un link către o pagină nepublicată primește avertismentul **Pagina nu e publicată.** Un link către o pagină ștearsă primește avertismentul **Pagina nu mai există.** Publică pagina sau corectează linkul înainte să salvezi.
+</Warning>

@@ -1,195 +1,493 @@
 ---
 title: "Magazine"
+description: "Adaugi și configurezi magazinele: tipul de site, domeniul, seria comenzilor, tracking-ul Meta și TikTok și limita planului."
 icon: "store"
 ---
 
-Pagina **Magazine** permite gestionarea magazinelor tale online. Fiecare magazin poate avea propriile setări de personalizare, serie comenzi și configurări de urmărire conversii pentru platformele de advertising.
+Un magazin este domeniul pe care vinzi. Fiecare magazin are landing page-urile lui, seria lui de comenzi și setările lui de tracking.
+
+Magazinele se gestionează în CMS. În meniul CRM-ului apasă **Deschide CMS**, apoi **Magazine** în meniul din stânga. Folosești același cont și aceleași roluri ca în CRM.
 
 <Info>
-Poți avea mai multe magazine în cadrul aceluiași cont, fiecare cu propriile setări și configurări independente. Al doilea magazin și următoarele cer planul **Gold**.
+Pagina **Magazine** din CMS înlocuiește vechiul ecran de magazine din CRM. Dacă deschizi un link vechi către magazine, ajungi automat aici.
 </Info>
 
-## Banner CMS
+## Cele două tipuri de site
 
-Deasupra listei de magazine apare un banner despre CMS-ul Startscale:
+Fiecare magazin are unul din aceste două tipuri:
 
-- dacă instanța ta nu are CMS, bannerul prezintă CMS-ul și are butonul **Încearcă gratuit 30 de zile** și link-ul **Vezi ce include**;
-- dacă ai deja CMS, apare cardul **CMS-ul tău este activ**, cu link-ul **Deschide CMS-ul**.
+- **Site Startscale**: noi găzduim site-ul, iar tu îl construiești în CMS (aspect, pagini, landing pages). Nu plătești hosting, editorul de pagini e inclus și formularul de comandă e deja pe pagină.
+- **Site propriu**: ai deja un site (WordPress, Shopify sau altul) și pui pe el formularul nostru de comandă. Păstrezi site-ul actual și copiezi un cod în pagină.
 
-Detalii despre CMS în [Ce este un CMS](/cms/ce-este-un-cms).
-
-## Tabel magazine
-
-Tabelul afișează toate magazinele configurate cu următoarele informații:
-
-<Frame caption="Exemplu tabel magazine">
-![Stores Table](/images/stores-table.png)
-</Frame>
-
-### Coloane disponibile
-
-- **ID** - ID-ul magazinului în sistem
-- **URL** - Adresa magazinului online (ex: shop.magazinulmeu.ro)
-- **Țară** - Țara magazinului (implicit, țara principală a instanței)
-- **Serie comenzi** - Prefixul comenzilor pentru acest magazin
-- **Schemă de culori** - Culorile personalizate pentru formularul de comandă (primară, accent, fundal)
-- **Status urmărire** - Configurarea tracking-ului pentru platformele de advertising (Server/Client)
-
-## Configurare magazin
-
-### Informații de bază
-
-#### URL
-Introduci URL-ul unic pentru acest magazin (ex: siteuldumeanovastra.com).
+Un **Site propriu** poate trece mai târziu pe **Site Startscale** (vezi [Treci pe Site Startscale](#treci-pe-site-startscale)). Invers nu se poate.
 
 <Tip>
-URL-ul trebuie să fie unic pentru fiecare magazin. Acesta va fi folosit pentru a identifica magazinul în sistem.
+Nu știi ce să alegi? Citește [CMS sau WordPress](/crm/cms-sau-wordpress) și [Ce este un CMS](/cms/ce-este-un-cms).
 </Tip>
 
-#### Țară
-Formularul nu mai are selector de țară (nici câmp de nume: magazinul este identificat prin URL). Un magazin nou primește automat țara implicită a instanței (de obicei România). Adăugarea altor țări în instanță cere planul **Gold**. Țara apare în listă și pe pagina magazinului, iar lista se poate filtra cu **Filtru Țară**.
+## Lista de magazine
 
-## Customizează
+Lista arată toate magazinele contului, de ambele tipuri. Are aceste coloane:
 
-### Serie comenzi
+- **Magazin**: logo-ul și domeniul magazinului.
+- **Tip**: **Site Startscale** sau **Site propriu**. Un magazin care încă rulează pe CMS-ul vechi apare cu eticheta **Pe CMS-ul vechi**.
+- **Domeniu**: starea domeniului unui Site Startscale (vezi [Stările domeniului](#stările-domeniului)). La un site propriu apare **Pe site-ul tău**.
+- **Landing pages**: câte landing page-uri are magazinul.
+- **Comenzi (30 zile)**: câte comenzi a primit magazinul în ultimele 30 de zile.
 
-Specifică seria de comenzi pentru acest magazin (ex: MGM, CLO, ECM). Această serie va fi utilizată în numerotarea comenzilor.
+Click pe un rând deschide pagina magazinului.
 
-**Format comenzi:** `{serie}-COD-{id}`
+### Căutare, filtre și sortare
 
-**Exemple:**
-- Magazin cu seria **MGM** → Comanda cu ID 144 va fi: `MGM-COD-144`
-- Magazin cu seria **CLO** → Comanda cu ID 89 va fi: `CLO-COD-89`
+- Caseta **Caută după domeniu** găsește un magazin după adresă.
+- Filtrul **Tip** arată doar **Site Startscale** sau doar **Site propriu**.
+- Filtrul **Domeniu** arată magazinele cu domeniul într-o anumită stare: **Domeniu activ**, **Așteaptă DNS-ul clientului** sau **Eroare la activare**.
+- Meniul **Sortează** ordonează lista: **Cele mai noi**, **Cele mai vechi**, **Domeniu (A–Z)**, **Cele mai multe landing pages** sau **Cele mai multe comenzi**.
 
-<Info>
-Seria de comenzi te ajută să identifici rapid din ce magazin provine o comandă, mai ales când gestionezi mai multe magazine simultan.
-</Info>
+Dacă nimic nu se potrivește, apasă **Șterge filtrele**.
 
-### Schemă de culori
+### Acțiuni rapide
 
-Personalizează culorile formularului de comandă pentru a se potrivi cu identitatea vizuală a magazinului tău. Schema de culori este disponibilă începând cu planul **Starter**.
+Meniul de la capătul fiecărui rând are:
 
-Poți configura 3 culori:
+- **Deschide site-ul**: deschide site-ul într-un tab nou;
+- **Vezi landing pages**: deschide landing page-urile magazinului;
+- **Verifică DNS** (sau **Reîncearcă**): verifică din nou domeniul unui Site Startscale care nu e încă activ.
 
-- **Culoarea primară** - Culoarea principală a formularului
-- **Culoarea accent** - Culoarea pentru butoane și elemente interactive
-- **Culoarea fundal** - Culoarea de fundal a formularului
+### Magazine folosite din plan
 
-<Frame caption="Formular configurare magazin">
-![Store Configuration Form](/images/store-edit-form.png)
-</Frame>
+Lângă butonul **Adaugă magazin** vezi câte magazine ai folosit din plan, de exemplu „1 din 3 magazine”, cu o bară de progres. Pe planul **Gold Plus** contorul nu apare, pentru că poți adăuga oricâte magazine.
+
+Când ai atins limita, butonul **Adaugă magazin** devine inactiv. Deasupra listei apare mesajul **Ai atins limita de magazine a planului**, cu butonul **Vezi planurile**. Detalii în [Limita de magazine pe plan](#limita-de-magazine-pe-plan).
+
+### Magazine șterse
+
+Când ai magazine șterse, deasupra listei apar filele **Toate** și **Șterse**. În fila **Șterse** vezi data ștergerii fiecărui magazin. Din meniul rândului apeși **Restaurează** ca să-l aduci înapoi, împreună cu landing page-urile lui.
 
 <Warning>
-Va rugăm să așteptați câteva minute pentru ca modificările să aibă efect și reîmprospătați cache-ul local (CMD/CTRL + SHIFT + R).
+Un magazin restaurat se numără din nou în limita planului. Dacă ai atins limita, restaurarea este refuzată. Restaurarea este refuzată și când domeniul magazinului e folosit acum de alt magazin din cont.
 </Warning>
 
-## Urmărire conversii
+## Adaugă un magazin
 
-Configurează urmărirea conversiilor pentru platformele de advertising. Există două tipuri de urmărire disponibile:
+Apasă **Adaugă magazin**. Ghidul are trei sau patru pași, în funcție de tipul de site.
 
-### Urmărire client-side (Pixel)
+<Steps>
+  <Step title="Tip de site">
+    Alegi **Site Startscale** sau **Site propriu**.
+  </Step>
+  <Step title="Identitate magazin">
+    Scrii domeniul și seria comenzilor, pe același ecran.
 
-Urmărirea client-side se face prin intermediul unui **pixel** instalat pe site-ul tău. Pixelul este un fragment de cod JavaScript care trimite date către platformele de advertising direct din browser-ul clientului.
+    Pentru un Site Startscale scrii domeniul (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`), fără `www` și fără `https://`. DNS-ul domeniului trebuie să fie în Cloudflare. Până îl setezi, site-ul merge pe o adresă de test.
 
-#### ID Facebook Pixel
-Introdu ID-ul Facebook Pixel pentru urmărire.
+    Pentru un site propriu scrii domeniul site-ului pe care vei pune formularul de comandă.
 
-#### ID TikTok Pixel
-Introdu ID-ul TikTok Pixel pentru urmărire.
+    Sub câmp vezi imediat dacă domeniul poate fi folosit. Un domeniu folosit deja de alt magazin este refuzat.
 
-#### Urmărire client-side activată
-Bifează această opțiune pentru a instala automat codul Facebook și TikTok Pixel pe site-ul dvs.
+    **Seria comenzilor** se completează singură din domeniu: trei litere, diferite de seriile celorlalte magazine. O poți schimba (cel mult 4 caractere).
+  </Step>
+  <Step title="Setări (doar pentru site propriu)">
+    Alegi culorile formularului de comandă (vezi [Culorile formularului](#culorile-formularului-de-comandă-site-propriu)). La un Site Startscale pasul lipsește, pentru că formularul preia culorile site-ului.
+  </Step>
+  <Step title="Tracking">
+    Pasul este opțional. Poți completa acum pixelii și token-urile Meta și TikTok sau mai târziu, din secțiunea **Tracking** (vezi [Tracking](#tracking)). Când scrii un pixel, opțiunea **Din browser** pornește singură. Când scrii un token, pornește singură opțiunea **De pe server**. Le poți opri înainte să salvezi.
+  </Step>
+</Steps>
+
+Înainte de final vezi un rezumat: tipul, domeniul, seria comenzilor și ce tracking ai completat. Apasă **Adaugă magazinul**.
+
+### Ecranul de final
+
+După salvare apare ecranul **Magazin adăugat**.
+
+Pentru un **Site Startscale**:
+
+- vezi **Adresă de test**, pe care site-ul se deschide imediat, cu butonul **Deschide site-ul**;
+- vezi **Conectează domeniul**, cu înregistrarea DNS de copiat și butonul **Verifică DNS** (detalii în [Domeniu și DNS](#domeniu-și-dns));
+- butonul **Deschide aspectul magazinului** te duce direct la designul site-ului, iar **Mergi la magazin** la pagina magazinului.
+
+Dacă adresa de test nu a putut fi pregătită, ecranul se oprește la mesajul **Adresa de test nu e gata**. Fără ea nu poți vedea site-ul înainte să meargă domeniul. Apasă **Încearcă din nou**. Dacă tot nu merge, apasă **Contactează suportul**.
+
+Pentru un **Site propriu** vezi **Pașii următori**:
+
+1. **Adaugă un landing page**: alegi produsul, prețurile și formularul de comandă.
+2. **Pune formularul pe site**: copiezi codul din secțiunea de embed a landing page-ului în pagina ta.
+3. **Conectează Pixelul**: ca reclamele să vadă comenzile venite de pe site. Pasul apare bifat dacă ai completat deja un pixel.
 
 <Info>
-În momentul în care bifezi opțiunea **Urmărire client-side activată**, sistemul va instala automat pixelii pe site, fără să fie nevoie de intervenție tehnică suplimentară sau adăugarea manuală a codurilor.
+Un magazin nou primește automat țara implicită a contului (de obicei România). Țara și moneda apar în **Prezentare**.
 </Info>
 
-### Urmărire server-side (API Conversii)
+## Pagina magazinului
 
-Urmărirea server-side se face prin **API**, iar în acest caz aplicația va transmite din "spate" datele către platforme. Acest tip de urmărire oferă mai multă acuratețe și fiabilitate.
+Pagina unui magazin are un meniu de secțiuni. La un **Site Startscale** secțiunile sunt grupate:
 
-#### Token API conversii Meta
-Introdu token-ul API pentru conversii Facebook.
+- **Prezentare**
+- grupul **Site**: **Aspect**, **Pagini de produs**, **Pagini statice**, **Antet & Subsol**, **Categorii**, **Pagina de mulțumire**, **Media**, **Retururi**
+- grupul **Configurare**: **Domeniu**, **Tracking**, **Setări**
 
-<Info>
-**Momentan urmărirea server-side este disponibilă doar pentru platforma Meta (Facebook).**
-</Info>
-
-#### Urmărire server-side activată
-Bifează această opțiune pentru a activa urmărirea server-side prin API-ul de conversii Meta.
+La un **Site propriu** lipsesc secțiunile de conținut, așa că vezi doar **Prezentare**, **Pagini de produs**, **Domeniu**, **Tracking** și **Setări**, fără grupuri.
 
 <Note>
-TikTok urmărire server-side va fi disponibilă în curând.
+Secțiunile de conținut ale unui Site Startscale apar doar dacă rolul tău are permisiunea **Editează site-ul (CMS)**. Vezi [Roluri](/crm/roles).
 </Note>
 
-## Client-side vs Server-side
+Butonul **Deschide site-ul** din antetul paginii deschide site-ul live.
 
-### Urmărire doar prin Pixel (Client-side)
+### Prezentare
 
-**Avantaje:**
-- Configurare simplă și rapidă
-- Nu necesită token-uri API
-- Funcționează imediat după instalare
+**Prezentare** arată ce mai ai de făcut și cifrele magazinului.
 
-**Dezavantaje:**
-- Poate fi blocată de ad-blockers
-- Dependentă de browser-ul clientului
-- Mai puțin precisă în anumite cazuri
+Lista de pași apare până când toți sunt bifați:
 
-### Urmărire prin Conversion API (Server-side)
+- la un Site Startscale, **Pune site-ul online**: **Conectează domeniul**, **Adaugă primul landing page**, **Publică un landing page**;
+- la un site propriu, **Începe să primești comenzi**: **Adaugă primul landing page** și **Pune formularul pe site-ul tău**. Al doilea pas se bifează la prima comandă.
 
-**Avantaje:**
-- Nu poate fi blocată de ad-blockers
-- Mai multă acuratețe în raportarea conversiilor
-- Platformele primesc mai multe informații despre client
-- Mai fiabilă pentru optimizarea campaniilor
+Sub listă vezi trei carduri:
 
-**Dezavantaje:**
-- Necesită configurare suplimentară (token API)
-- Disponibilă doar pentru Meta momentan
+- **Landing pages**: câte landing page-uri are magazinul. La un Site Startscale vezi și câte sunt publicate și câte sunt ciorne.
+- **Comenzi**: comenzile din ultimele 30 de zile.
+- **Tracking**: starea pentru **Pixel Meta**, **Conversions API**, **Pixel TikTok** și **TikTok Events API**. Fiecare apare **Activ**, **Oprit** (completat, dar cu trimiterea oprită) sau **Nesetat**. Linkul **Configurează** te duce la secțiunea **Tracking**.
+
+Jos sunt detaliile care nu se editează: **Țară**, **Monedă** și **Adăugat pe**.
+
+### Secțiunile Site
+
+Secțiunile grupului **Site** construiesc conținutul unui Site Startscale. Fiecare are pagina ei de documentație:
+
+| Secțiune | Ce faci acolo | Documentație |
+|----------|---------------|--------------|
+| **Aspect** | Logo, culori, font, setările site-ului | [Design](/cms/design) |
+| **Pagini de produs** | Landing page-urile magazinului | [Pagini de produs](/cms/pagini-produs) |
+| **Pagini statice** | Termeni, confidențialitate, retur și alte pagini | [Pagini statice](/cms/pagini-statice) |
+| **Antet & Subsol** | Meniul și linkurile din subsol | [Antet & Subsol](/cms/header-footer) |
+| **Categorii** | Gruparea produselor în catalog | [Categorii](/cms/categorii) |
+| **Pagina de mulțumire** | Ce vede clientul după comandă | [Pagina de mulțumire](/cms/pagina-de-multumire) |
+| **Media** | Imaginile magazinului | [Media](/cms/media) |
+| **Retururi** | Cererile trimise din formularul de retur | [Cereri de retur](/cms/cereri-retur) |
+
+Partea comercială a unui landing page (oferta, prețurile, formularul, upsell-urile) este în [Landing pages](/crm/landing-pages).
+
+## Domeniu și DNS
+
+Secțiunea **Domeniu** arată adresa magazinului și, la un Site Startscale, tot ce ține de punerea lui online.
+
+### Adresa de test
+
+Un Site Startscale se deschide imediat pe o adresă de test, fără nicio setare DNS. O vezi în caseta **Adresă de test**, cu buton de copiere.
+
+Pe adresa de test site-ul nu apare în Google. După ce domeniul funcționează, adresa de test duce automat la domeniu, iar caseta dispare.
 
 <Tip>
-**Recomandare:** În principiu, urmărirea doar prin pixel ar trebui să fie suficientă, dar constituie un avantaj adăugarea urmăririi prin Conversion API de la Meta deoarece platforma va primi și mai multe informații despre client, iar în anumite cazuri poate crește acuratețea raportării conversiilor.
+Construiește și verifică site-ul pe adresa de test. Setează DNS-ul când ești gata să primești vizitatori.
 </Tip>
 
-## Configurare optimă
+### Ce domeniu poți folosi
 
-Pentru cele mai bune rezultate, recomandăm următoarea configurare:
+- un domeniu (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`);
+- niciodată cu `www` în față: dacă scrii `www.magazinul-meu.ro`, primești mesajul **Scrie domeniul fără www**;
+- doar domeniul, fără `https://` și fără alte pagini;
+- un domeniu pe care nu îl folosește alt magazin din cont.
 
-### Setup minim (suficient pentru majoritatea cazurilor)
-1. Configurează **ID Facebook Pixel**
-2. Configurează **ID TikTok Pixel**
-3. Activează **Urmărire client-side**
+DNS-ul domeniului trebuie să fie în Cloudflare. Dacă domeniul e cumpărat de la alt furnizor, mută-i întâi DNS-ul în Cloudflare, ca mai jos.
 
-### Setup avansat (recomandat pentru performanță maximă)
-1. Configurează **ID Facebook Pixel**
-2. Configurează **Token API conversii Meta**
-3. Activează **Urmărire client-side**
-4. Activează **Urmărire server-side**
-5. Configurează **ID TikTok Pixel**
+### Mută DNS-ul domeniului în Cloudflare
+
+Faci asta o singură dată pentru fiecare domeniu. Planul gratuit Cloudflare este suficient.
+
+<Steps>
+  <Step title="Creează un cont Cloudflare">
+    Intră pe [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up) și creează un cont nou sau autentifică-te cu Google, Apple sau GitHub.
+  </Step>
+  <Step title="Adaugă domeniul">
+    În Cloudflare, deschide **Domains** → **Overview** și apasă **Onboard Domain**. Scrie domeniul (de exemplu `magazinul-meu.ro`), alege planul **Free** și confirmă înregistrările DNS găsite cu **Continue activation**.
+    <Frame>
+      ![Butonul Onboard Domain din Cloudflare](/images/cloudflare-onboard-domain.png)
+    </Frame>
+  </Step>
+  <Step title="Copiază cele două nameservere">
+    La final, Cloudflare îți dă două **nameservere**. Ai nevoie de ele la pasul următor.
+    <Frame>
+      ![Nameserverele generate de Cloudflare](/images/cloudflare-nameservers.png)
+    </Frame>
+  </Step>
+  <Step title="Schimbă nameserverele la furnizorul domeniului">
+    În contul de la furnizorul de la care ai cumpărat domeniul, înlocuiește nameserverele cu cele două de la Cloudflare și salvează. De exemplu, la CyberFolks: **Domenii** → ⚙️ lângă domeniu → **Nameservere** → **Modificare nameservere**.
+    <Frame>
+      ![Configurarea nameserverelor în CyberFolks](/images/cyberfolks-nameservers-config.png)
+    </Frame>
+  </Step>
+</Steps>
+
+<Info>
+Schimbarea nameserverelor poate dura de la câteva minute până la 24 de ore. Cloudflare îți trimite un email când domeniul e activ. Abia apoi adaugi înregistrarea DNS de mai jos.
+</Info>
+
+### Înregistrarea DNS
+
+Caseta **Înregistrare DNS** arată o singură înregistrare, cu butoane de copiere pentru fiecare valoare:
+
+| Tip | Nume | Valoare |
+|-----|------|---------|
+| `CNAME` | `@` pentru domeniu, sau partea din față pentru un subdomeniu (de exemplu `shop`) | `shops.eeu-ecom.app` |
+
+<Steps>
+  <Step title="Deschide DNS-ul domeniului în Cloudflare">
+    Intră în contul tău Cloudflare, alege domeniul și deschide **DNS**.
+  </Step>
+  <Step title="Adaugă înregistrarea">
+    Adaugă un record de tip `CNAME`, cu **Nume** și **Valoare** copiate din CMS. La **Nume** scrii „@” pentru domeniul în sine sau doar partea din fața domeniului principal pentru un subdomeniu.
+  </Step>
+  <Step title="Oprește proxy-ul">
+    Setează **Proxy status** pe oprit („DNS only”, norul gri) înainte să apeși **Save**.
+  </Step>
+  <Step title="Verifică">
+    Întoarce-te în CMS și apasă **Verifică DNS**.
+  </Step>
+</Steps>
 
 <Warning>
-Asigură-te că ai permisiunile necesare pentru a accesa token-urile API de la platformele respective. Aceste token-uri sunt sensibile și trebuie păstrate în siguranță.
+În Cloudflare, **Proxy status** e pornit implicit (norul portocaliu). Cu norul portocaliu nu putem verifica înregistrarea, iar setările din contul tău Cloudflare se pun peste ale noastre și pot opri site-ul. Lasă mereu norul gri.
 </Warning>
+
+Schimbările DNS pot dura de la câteva minute la câteva ore. Un domeniu care așteaptă DNS-ul este verificat din nou automat când deschizi secțiunea **Domeniu**. Sub înregistrare vezi și când a fost ultima verificare.
+
+După verificare, sub valoare apare rezultatul:
+
+- **Setat corect**: înregistrarea e bună;
+- **Nu e setat încă**: înregistrarea nu există încă sau nu s-a propagat;
+- **Acum indică spre ...**: înregistrarea există, dar are altă valoare;
+- un mesaj că domeniul răspunde prin Cloudflare: proxy-ul e pornit (norul portocaliu) sau o înregistrare wildcard `*` preia domeniul. Adaugă înregistrarea cu norul gri.
+
+### Stările domeniului
+
+| Stare | Ce înseamnă | Cine face ce |
+|-------|-------------|--------------|
+| **Domeniu activ** | Domeniul funcționează și afișează site-ul. | Nimic de făcut. |
+| **Așteaptă DNS-ul clientului** | Domeniul e pregătit la noi, dar înregistrarea DNS lipsește sau nu e corectă. | Tu adaugi înregistrarea în Cloudflare și apeși **Verifică DNS**. |
+| **Eroare la activare** | Magazinul e salvat, dar domeniul nu a putut fi activat pe server. Motivul apare în pagină. | Tu apeși **Reîncearcă**. Dacă eroarea persistă, scrie-ne. |
+| **Fără domeniu** | Domeniul nu a fost încă adăugat. | Tu apeși **Verifică DNS** ca să-l adaugi. |
+
+### Schimbarea domeniului
+
+Domeniul se schimbă din câmpul **Domeniu** al secțiunii, apoi **Salvează**. Adresa de test rămâne aceeași.
+
+Dacă site-ul e deja live, înainte de mutare se deschide fereastra **Muți site-ul pe ...?**, care verifică DNS-ul noului domeniu:
+
+- dacă noul domeniu indică deja spre Startscale, apeși **Mută site-ul**, iar site-ul se deschide pe el în câteva minute, cât se emite certificatul SSL;
+- dacă nu indică încă, vezi înregistrarea de adăugat. Adaug-o în Cloudflare și apasă **Verifică din nou**. Poți apăsa și **Mută oricum**, dar site-ul nu se va deschide pe noul domeniu până setezi DNS-ul.
+
+<Warning>
+După mutare, vechiul domeniu nu mai deschide site-ul. Ca linkurile vechi să ducă pe noul domeniu, fă în Cloudflare o regulă de redirect de pe vechiul domeniu spre cel nou.
+</Warning>
+
+La un **Site propriu**, secțiunea **Domeniu** are doar adresa site-ului. Site-ul tău rămâne unde e, iar formularul de comandă îl adaugi din secțiunea de embed a fiecărui landing page.
+
+### Magazine de pe CMS-ul vechi
+
+Un magazin care încă rulează pe CMS-ul vechi are eticheta **Pe CMS-ul vechi**. Pentru el, secțiunea **Domeniu** nu are nimic de setat, iar DNS-ul rămâne cum e. Domeniul se mută din panoul de migrare din **Prezentare**. Pașii sunt în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+
+## Seria comenzilor
+
+**Seria comenzilor** apare în fața numărului fiecărei comenzi trimise la Helpship, ca să recunoști din ce magazin vine comanda.
+
+**Format:** `{serie}-COD-{id}`
+
+**Exemple:**
+- magazin cu seria **MGM**, comanda cu ID 144: `MGM-COD-144`;
+- magazin cu seria **CLO**, comanda cu ID 89: `CLO-COD-89`.
+
+La adăugarea magazinului, CMS-ul îți propune o serie de trei litere generată din domeniu, diferită de seriile celorlalte magazine. Seria are cel mult 4 caractere. O schimbi oricând din **Setări**.
+
+<Warning>
+Dacă schimbi seria, comenzile trimise deja rămân în Helpship cu seria veche. Ele nu mai pot fi găsite automat la resincronizare.
+</Warning>
+
+## Tracking
+
+Secțiunea **Tracking** conține pixelii și token-urile Meta și TikTok ale magazinului. Landing page-urile magazinului le folosesc, dacă nu au setările lor. Setările proprii ale unui landing page sunt în [Landing pages](/crm/landing-pages).
+
+Tracking-ul funcționează la fel pe Site Startscale și pe site propriu și este disponibil pe toate planurile.
+
+### Meta (Facebook și Instagram)
+
+- **ID Pixel Meta**: ID-ul pixelului tău Meta.
+- **Token Conversions API**: token-ul pentru trimiterea evenimentelor de pe server. Îl generezi în Events Manager, la setările Pixelului.
+
+### TikTok
+
+- **ID Pixel TikTok**: ID-ul pixelului tău TikTok.
+- **Token Events API**: token-ul pentru trimiterea evenimentelor TikTok de pe server. Îl generezi în TikTok Events Manager, la setările Pixelului (Events API).
+
+### Token-urile se pot doar scrie
+
+După salvare, un token nu mai este afișat niciodată. În câmp vezi doar că este setat. Ai două opțiuni:
+
+- **Înlocuiește**: scrii un token nou, care îl înlocuiește pe cel vechi la salvare;
+- **Șterge**: token-ul se șterge la salvare. Până salvezi, poți apăsa **Anulează**.
+
+### Trimiterea evenimentelor
+
+Două comutatoare decid cum ajung evenimentele la platforme:
+
+- **Din browser**: instalează automat Pixelul Meta și TikTok pe pagini.
+- **De pe server (Conversions API și Events API)**: trimite comenzile direct la Meta și TikTok, chiar dacă vizitatorul blochează reclamele.
+
+<Note>
+Evenimentele de pe server pleacă doar dacă **De pe server** este pornit atât pe magazin, cât și pe landing page.
+</Note>
+
+### Ce se trimite de pe server
+
+Fiecare platformă primește de pe server evenimentele vizitatorilor veniți din reclamele ei:
+
+- **Meta** (Conversions API): vizitatorii veniți dintr-o reclamă Facebook sau Instagram;
+- **TikTok** (Events API): vizitatorii veniți dintr-o reclamă TikTok, recunoscuți după parametrul `ttclid` din link.
+
+Pentru TikTok se trimit de pe server trei evenimente: **ViewContent** (vizitatorul deschide landing page-ul), **InitiateCheckout** (vizitatorul începe completarea formularului) și **Purchase** (comanda).
+
+Evenimentul **Purchase** pleacă la circa 6 minute după comandă, ca să includă și ofertele post-achiziție acceptate pe pagina de mulțumire.
+
+Și comenzile confirmate telefonic dintr-un checkout abandonat trimit un **Purchase**, către platforma de unde a venit vizitatorul. Opțiunea **Tracking conversie pentru parțiale confirmate** din [Setări](/crm/settings) le poate opri.
+
+### Fără conversii numărate de două ori
+
+Evenimentele din browser și cele de pe server au același identificator, așa că Meta și TikTok numără fiecare eveniment o singură dată.
+
+Când trimiterea de pe server este activă, formularul nu mai trimite **Purchase** din browser. Comanda ajunge la platformă doar de pe server, completă, cu tot cu upsell-uri.
+
+## Client-side vs server-side
+
+### Doar din browser (pixel)
+
+**Avantaje:**
+- configurare simplă și rapidă;
+- nu necesită token-uri;
+- funcționează imediat.
+
+**Dezavantaje:**
+- poate fi blocat de ad-blockere;
+- depinde de browserul clientului;
+- mai puțin precis în anumite cazuri.
+
+### Din browser și de pe server
+
+**Avantaje:**
+- comenzile ajung la platformă chiar dacă vizitatorul blochează reclamele;
+- raportarea conversiilor e mai precisă;
+- platformele primesc mai multe informații despre client;
+- optimizarea campaniilor e mai fiabilă.
+
+**Dezavantaje:**
+- necesită un token generat în Events Manager (Meta) sau în TikTok Events Manager.
+
+<Tip>
+**Recomandare:** pixelul singur poate fi suficient, dar e un avantaj să adaugi și trimiterea de pe server. Platformele primesc mai multe informații despre client, iar raportarea conversiilor devine mai precisă. Acum poți face asta și pentru Meta, și pentru TikTok.
+</Tip>
+
+### Configurare optimă
+
+**Setup minim:**
+1. Completează **ID Pixel Meta** și/sau **ID Pixel TikTok**.
+2. Pornește **Din browser**.
+
+**Setup recomandat:**
+1. Completează **ID Pixel Meta** și **Token Conversions API**.
+2. Completează **ID Pixel TikTok** și **Token Events API**, dacă rulezi reclame TikTok.
+3. Pornește **Din browser** și **De pe server**.
+
+<Warning>
+Token-urile sunt date sensibile. Generează-le doar din conturile tale de business și nu le trimite pe chat sau pe email.
+</Warning>
+
+## Setări
+
+Secțiunea **Setări** are:
+
+- **Seria comenzilor** (vezi [Seria comenzilor](#seria-comenzilor));
+- la un Site Startscale, **Motoare de căutare**: **Ascunde magazinul din Google** și **Nu urmări linkurile**. Cu ele pornite, magazinul pierde vizitatori din căutări, așa că folosește-le doar temporar;
+- **Culorile formularului de comandă**.
+
+### Culorile formularului de comandă (Site Startscale)
+
+La un Site Startscale, culorile formularului se setează din **Aspect**, împreună cu culorile site-ului. Implicit, formularul urmează culorile site-ului. Butonul **Deschide Aspect** te duce acolo. Detalii în [Design](/cms/design).
+
+### Culorile formularului de comandă (site propriu)
+
+La un site propriu alegi patru culori, cu previzualizare:
+
+- **Buton**: butonul de comandă;
+- **Accent (prețuri)**: prețurile, pachetul ales, marginile elementelor selectate;
+- **Fundal în jurul formularului**;
+- **Card formular (zona cu câmpuri)**.
+
+Culorile se scriu ca cod hex, de exemplu `#BA0202`. Landing page-urile magazinului le folosesc, dacă nu au culorile lor. Culorile formularului sunt disponibile începând cu planul **Starter**.
+
+<Warning>
+Așteaptă câteva minute ca modificările să apară pe site și reîmprospătează pagina fără cache (CMD/CTRL + SHIFT + R).
+</Warning>
+
+### Treci pe Site Startscale
+
+La un site propriu, în **Setări** apare cardul **Treci pe Site Startscale**. Construiești site-ul în CMS, pe același domeniu. Landing page-urile, comenzile și tracking-ul rămân la fel.
+
+<Steps>
+  <Step title="Convertește">
+    Apasă **Convertește** și confirmă.
+  </Step>
+  <Step title="Setează DNS-ul">
+    Ajungi în secțiunea **Domeniu**, unde vezi înregistrarea DNS. Până nu o setezi, domeniul afișează în continuare site-ul tău actual.
+  </Step>
+</Steps>
+
+<Warning>
+Conversia nu se poate anula. Un domeniu cu `www` în față nu poate fi convertit: schimbă-l întâi pe varianta fără `www` sau pe un subdomeniu.
+</Warning>
+
+## Ștergerea unui magazin
+
+Din **Setări**, în **Zonă periculoasă**, apasă **Șterge magazinul**. Ca să confirmi, scrii domeniul magazinului.
+
+La ștergere:
+
+- se șterg magazinul și landing page-urile lui;
+- la un Site Startscale, domeniul nu mai afișează site-ul;
+- comenzile rămân în CRM.
+
+Magazinul se poate restaura din fila **Șterse** a listei (vezi [Magazine șterse](#magazine-șterse)).
+
+Dacă ștergerea nu reușește, apare mesajul **Magazinul nu a fost șters**. Încearcă din nou, iar dacă tot nu merge, scrie-ne.
+
+## Limita de magazine pe plan
+
+| Plan | Magazine |
+|------|----------|
+| Starter, Bronze, Silver | 1 |
+| Gold | 3 |
+| Gold Plus | nelimitat |
+
+Se numără magazinele de ambele tipuri. Magazinele șterse nu se numără.
+
+Dacă ai deja mai multe magazine decât permite planul, le păstrezi pe toate. Doar adăugarea unui magazin nou (sau restaurarea unuia șters) este refuzată.
 
 ## Bune practici
 
-### Organizare magazine
-- Folosește serii de comenzi sugestive și ușor de reținut (ex: MGM pentru "Magazinul Meu")
-- Păstrează o convenție consistentă pentru denumirea seriilor
-- Documentează ce serie aparține fiecărui magazin
+### Organizare
+- Folosește serii de comenzi sugestive și ușor de reținut (de exemplu MGM pentru „Magazinul Meu”).
+- Nu schimba seria unui magazin care a trimis deja comenzi la Helpship.
+
+### Domeniu
+- Construiește site-ul pe adresa de test și setează DNS-ul când ești gata de lansare.
+- Lasă înregistrarea DNS pe „DNS only” (norul gri) și după ce domeniul devine activ.
 
 ### Personalizare vizuală
-- Alege culori care se potrivesc cu brandul tău
-- Testează schema de culori pe diferite dispozitive
-- Asigură-te că textul este lizibil pe fundalul ales
+- Alege culori care se potrivesc cu brandul tău.
+- Verifică formularul pe telefon și pe desktop.
+- Asigură-te că textul se citește ușor pe fundalul ales.
 
 ### Urmărire conversii
-- Verifică că pixelii funcționează corect folosind extensiile de browser (Facebook Pixel Helper, TikTok Pixel Helper)
-- Testează conversiile înainte de a lansa campanii
-- Monitorizează calitatea datelor în platformele de advertising
-- Activează urmărirea server-side pentru Meta dacă vrei acuratețe maximă
-
-<Info>
-Pentru a obține token-ul API de conversii Meta, accesează Business Manager → Setări → Evenimente de date → Selectează pixelul → API Conversii → Generează token de acces.
-</Info>
+- Verifică pixelii cu extensiile de browser (Meta Pixel Helper, TikTok Pixel Helper).
+- Testează o comandă înainte să lansezi campaniile.
+- Urmărește calitatea datelor în Events Manager (Meta) și în TikTok Events Manager.
+- Activează trimiterea de pe server pentru platformele pe care rulezi reclame.

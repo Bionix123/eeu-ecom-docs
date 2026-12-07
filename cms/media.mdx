@@ -1,0 +1,107 @@
+---
+title: "Media"
+description: "Biblioteca de imagini și clipuri a magazinului: încărcare, formate acceptate, optimizare, filtre și ștergerea fișierelor nefolosite."
+icon: "images"
+---
+
+Secțiunea **Media** este biblioteca de imagini și clipuri a magazinului. Aici ajung toate fișierele site-ului: logo-ul, imaginile paginilor de produs, pozele din recenziile scrise în editor, imaginile categoriilor și cele din paginile statice.
+
+Fiecare magazin are biblioteca lui. Fișierele unui magazin nu apar în alt magazin.
+
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Media**.
+
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
+
+## Cum sunt organizate fișierele
+
+Fișierele sunt grupate după locul în care au fost încărcate:
+
+- **Generale**: fișierele comune ale site-ului (logo, favicon, imaginile categoriilor, imaginile din paginile statice...);
+- fiecare pagină de produs, cu imaginile ei;
+- recenziile fiecărei pagini de produs, cu pozele din recenziile scrise în editor.
+
+O pagină de produs poate avea cel mult 40 de imagini proprii și 40 de poze în recenzii.
+
+## Filtre
+
+- **Pagina**: **Toate paginile**, **Generale** sau o anumită pagină de produs. O pagină ștearsă apare cu mențiunea „(ștearsă)”.
+- **Tip**: **Toate**, **Imagini de pagină** sau **Recenzii din pagină**.
+- **Nefolosite**: arată doar fișierele care nu apar nicăieri. Nici în paginile de produs (inclusiv recenziile din conținut), nici în paginile statice, categorii sau setările magazinului.
+
+## Încarcă fișiere
+
+Apasă **Încarcă fișiere** sau trage fișierele direct în pagină. Poți încărca mai multe deodată și vezi progresul fiecăruia.
+
+Fișierele ajung în locul pe care l-ai filtrat. De exemplu, cu filtrul pe o pagină de produs, butonul devine „Încarcă în” urmat de adresa paginii. Într-o pagină ștearsă nu mai poți încărca fișiere.
+
+### Formate acceptate
+
+| Format | Ce se întâmplă la încărcare |
+| --- | --- |
+| **JPG**, **PNG**, **WEBP** | Imaginile mari sunt optimizate. |
+| **GIF** | Rămâne cum este, cu animația păstrată. |
+| **MP4** | Clipul rămâne cum este. |
+| **AVIF**, **HEIC** | Se transformă automat în JPG, înainte de încărcare. Așa poți urca direct pozele de pe iPhone. |
+| **ICO** | Doar pentru favicon, în **Aspect**. Rămâne cum este. |
+
+Un fișier poate avea cel mult 1,5 MB.
+
+Un format neacceptat este refuzat cu un mesaj care îți spune ce tip are fișierul, de exemplu „Fișierul e SVG. Folosește JPG, PNG, WEBP, GIF sau MP4.”
+
+<Note>
+Unele browsere nu pot citi pozele HEIC. Dacă primești acest mesaj, deschide poza în Safari sau salveaz-o ca JPG, apoi încarc-o din nou.
+</Note>
+
+### Optimizarea imaginilor
+
+Imaginile sunt optimizate chiar la încărcare, ca paginile să se deschidă repede:
+
+- o imagine mai mare de aproximativ 75 KB este micșorată ca să încapă în 1280 × 1280 px și este salvată din nou, mai ușoară;
+- dacă optimizarea nu reduce vizibil mărimea, imaginea rămâne cum era;
+- lista de încărcare îți arată cu cât a fost optimizată fiecare imagine („optimizată cu” urmat de procent);
+- pe telefon, vizitatorii primesc o variantă mai mică a imaginilor mari.
+
+Logo-ul încărcat ca PNG rămâne PNG, cu fundalul transparent. Optimizează-l tu înainte de încărcare (de exemplu cu TinyPNG). Favicon-ul se micșorează la cel mult 180 × 180 px. Detalii în [Aspect](/cms/design).
+
+## Detaliile unui fișier
+
+Click pe un fișier deschide **Detalii fișier**:
+
+- **Adresa**, cu buton de copiere;
+- **Pagina** și **Tip**;
+- **Mărime**, **Dimensiuni** și data încărcării;
+- **Folosită în**: paginile de produs, paginile statice, categoriile sau setările de aspect în care apare fișierul.
+
+Din meniul fiecărui fișier ai și **Copiază adresa**, **Deschide** și **Șterge**.
+
+## Ștergerea fișierelor
+
+Când ștergi un fișier, CMS-ul verifică întâi unde e folosit. Dacă apare undeva, îți arată locurile care vor rămâne fără imagine. Nu poți anula.
+
+Ca să faci curat, pornește filtrul **Nefolosite**. Apoi bifează fișierele (sau **Selectează tot**) și apasă **Șterge selectate**. Fișierele nefolosite nu apar nicăieri în magazin, așa că le poți șterge fără grijă.
+
+## Alegerea unei imagini din bibliotecă
+
+Câmpurile de imagine din editor (pagini de produs, categorii, aspect) au butonul **Alege**. El deschide **Alege din Media**, cu trei taburi:
+
+- **Generale**;
+- **Această pagină**, când editezi o pagină de produs;
+- **Toate fișierele**, cu filtru după pagină și tip.
+
+Din aceeași fereastră poți încărca un fișier nou și îl alegi pe loc. Fereastra îți spune unde ajunge fișierul încărcat: în **Generale**, în pagina pe care o editezi sau în recenziile ei.
+
+În textul paginilor statice și în mesajul paginii de mulțumire, imaginile vin tot din bibliotecă. O imagine lipită sau trasă în text se încarcă automat în **Generale**. Detalii în [Pagini statice](/cms/pagini-statice).
+
+## Imaginile din recenzii, upsell-uri și produse
+
+Pozele recenziilor din widget, imaginile upsell-urilor, ale produselor și ale pachetelor nu sunt în biblioteca site-ului. Ele aparțin înregistrărilor din CRM și au câmpurile lor de fișier.
+
+În aceste câmpuri poți:
+
+- încărca un fișier sau lipi o imagine din clipboard (Ctrl + V);
+- folosi **Lipește un link**, cu adresa unei imagini (`https://...`);
+- folosi **Alege din existente**, ca să refolosești o imagine deja încărcată în CRM (de exemplu poza produsului sau imaginea altei recenzii).
+
+Fișierul ales din existente se copiază pentru elementul respectiv când salvezi. Originalul rămâne neschimbat.

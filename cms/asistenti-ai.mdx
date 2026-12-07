@@ -1,163 +1,113 @@
 ---
 title: "Asistenți AI (MCP)"
+description: "Cum modifici conținutul site-ului Startscale cu Claude, ChatGPT sau Codex: texte, secțiuni, imagini, pagini statice și setările site-ului."
 icon: "sparkles"
 ---
 
-Poți conecta **Claude**, **ChatGPT** sau **Codex** la CMS și poți lucra în limbaj natural: schimbi texte și imagini în paginile de produs, adaugi întrebări frecvente sau review-uri, publici pagini, gestionezi categoriile, paginile statice și setările magazinului, ba chiar configurezi un magazin nou. Asistentul lucrează cu contul tău de administrator.
+Asistentul AI conectat la CRM poate lucra și pe conținutul site-ului tău Startscale. Îi scrii în limbaj natural ce vrei să schimbi, iar el modifică textele, secțiunile și imaginile paginilor, paginile statice, categoriile și setările site-ului.
 
-Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care asistenții AI folosesc aplicații externe.
-
-<Warning>
-Asistenții AI sunt disponibili doar în planul **Advanced** și doar pentru utilizatorii **administratori** activi. Vezi [Abonamente](/cms/abonamente).
-</Warning>
-
-## CMS sau CRM
-
-Startscale are două aplicații și fiecare are propriul server MCP:
-
-| | CMS (acest server) | CRM |
-|---|---|---|
-| **Ce conține** | Ce văd vizitatorii: texte, secțiuni, imagini, culori, review-urile din CMS, publicarea paginilor, categorii, pagini statice, setările magazinului, cereri de retur | Prețurile încasate, formularele de comandă, comenzile, clienții, produsele, review-urile din widget, upsell-urile, rapoartele |
-| **Numele conectorului** | `Startscale <INSTANȚĂ> CMS` | `Startscale <INSTANȚĂ> CRM` |
-
-O pagină de produs din CMS afișează **formularul de comandă** și **widgetul de review-uri** ale landing page-ului din CRM care are **același slug**, din magazinul CRM legat de magazinul CMS. De aceea slug-urile trebuie să fie identice în ambele aplicații.
-
-<Tip>
-Conectează ambele servere (CMS și CRM). Asistentul își dă seama singur ce cerere ține de care aplicație. De exemplu, la „schimbă prețul și titlul paginii lampa-solara” modifică prețul în CRM și titlul în CMS.
-</Tip>
-
-Pentru asistenții AI din CRM, vezi [Asistenți AI (MCP) în CRM](/crm/asistenti-ai).
-
-## Conectare
-
-Toate informațiile de conectare se află în panoul de administrare, în meniul **Asistenți AI (MCP)**:
-
-- **Adresa serverului MCP** (ex: `https://rje.sv1-cms.eeu-ecom.app/mcp`), cu buton de copiere
-- **Numele recomandat al conectorului** (ex: `Startscale RJE CMS`)
-- pașii pentru Claude, ChatGPT și Codex
-
-### Claude (claude.ai / Claude Desktop)
-
-1. Deschide **Settings → Connectors** și alege **Add custom connector**
-2. Numește conectorul exact ca în pagina **Asistenți AI (MCP)** (ex: `Startscale RJE CMS`) și lipește adresa serverului
-3. Click pe **Connect**: ești trimis în panoul de administrare al CMS-ului
-4. Autentifică-te cu contul tău și apasă **Autorizează**
-
-### ChatGPT
-
-1. În **Settings → Apps & Connectors**, activează **Developer mode** (setări avansate)
-2. Creează un conector nou cu numele recomandat, adresa serverului și autentificare **OAuth**
-3. Autentifică-te în CMS și aprobă accesul
-
-### Codex
-
-Rulează în terminal comenzile afișate în pagina **Asistenți AI (MCP)**, de forma:
-
-```bash
-codex mcp add startscale-rje-cms --url https://rje.sv1-cms.eeu-ecom.app/mcp
-codex mcp login startscale-rje-cms
-```
+Nu mai există un conector separat pentru CMS. Conectezi o singură dată asistentul la CRM, cu adresa din **Setări** → **Asistenți AI (MCP)**. Pașii de conectare, permisiunile și limitele sunt în [Asistenți AI (MCP) în CRM](/crm/asistenti-ai).
 
 <Info>
-Accesul este valabil o zi și se reînnoiește automat până la 30 de zile de folosire. După aceea asistentul îți cere să te conectezi din nou. Parola ta nu este niciodată transmisă asistentului.
+Asistentul este disponibil de la planul **Starter**. Pentru conținutul site-ului ai nevoie și de permisiunea **Editează site-ul (CMS)** (`cms.edit`), aceeași care îți deschide editorul. Fără ea, asistentul nu vede deloc acțiunile pentru site.
 </Info>
 
-## Ce poate face asistentul
+## O pagină, două părți
+
+Pe un magazin de tip **Site Startscale**, landing page-ul și pagina pe care o văd clienții sunt aceeași înregistrare. Asistentul știe ce ține de fiecare parte:
+
+- **Oferta**: prețurile, formularul de comandă, recenziile landing page-ului, upsell-urile și tracking-ul. Vezi [Landing pages](/crm/landing-pages).
+- **Conținutul**: textele, secțiunile, imaginile, culorile, categoriile, publicarea și vizibilitatea. Vezi [Pagini de produs](/cms/pagini-produs).
+
+Prețurile afișate pe pagină vin din oferta landing page-ului. Când îi ceri asistentului să schimbe prețul, îl schimbă în ofertă, iar pagina îl preia singură.
+
+## Ce poate face pe site
 
 ### Pagini de produs
 
-- caută pagini după titlu sau slug, status, vizibilitate sau categorie
-- citește conținutul unei pagini, secțiune cu secțiune
-- modifică orice secțiune: titlu și prețuri afișate, galeria de imagini, badge-uri, beneficii, blocuri de conținut, specificații, întrebări frecvente, call-to-action, culori, review-urile din CMS, produse recomandate
-- face modificări punctuale, fără să rescrie toată secțiunea: schimbă un singur badge, adaugă o întrebare frecventă pe o anumită poziție, șterge un bloc de conținut sau mută o poză pe primul loc în galerie. Restul secțiunii rămâne neschimbat.
-- creează pagini noi (ca ciornă, completate cu valorile implicite ale magazinului) sau duplică o pagină existentă
-- pentru o variantă de ofertă, duplică pagina de produs cu același slug ca landing page-ul nou din CRM. Landing page-ul se duplică mai întâi în CRM; vezi [Variante de ofertă](/crm/asistenti-ai).
-- publică sau depublică pagini, le schimbă vizibilitatea (vizibil, ascuns, doar în categorie), titlul, slug-ul sau categoriile
+- caută paginile unui magazin după nume, titlu sau link, cu filtre după status, vizibilitate sau categorie
+- citește conținutul unei pagini, doar secțiunile de care are nevoie
+- modifică o secțiune: titlul, galeria, etichetele de lângă preț, beneficiile, blocurile de conținut, întrebările frecvente, recenziile scrise în pagină, produsele similare, culorile
+- face modificări punctuale, fără să rescrie toată secțiunea: schimbă o singură etichetă, adaugă o întrebare pe o anumită poziție sau mută o poză pe primul loc
+- creează conținutul unui landing page care nu are încă pagină, ca ciornă, pornind de la valorile implicite ale magazinului sau copiind altă pagină din același magazin
+- publică sau retrage o pagină de pe site și îi schimbă vizibilitatea, titlul sau categoriile
 
-#### Review-urile afișate pe pagină
+<Tip>
+Când duplică un landing page pentru o variantă de ofertă, asistentul copiază și conținutul paginii, ca ciornă. Vezi [Variante de ofertă](/crm/asistenti-ai#variante-de-ofertă).
+</Tip>
 
-Implicit, o pagină afișează review-urile landing page-ului din CRM cu același slug. Dacă în builder este completat câmpul **URL widget recenzii personalizat**, pagina afișează în schimb review-urile din acel URL. Poate fi intenționat, de exemplu ca o variantă de ofertă să arate review-urile paginii originale.
+### Recenziile afișate
 
-Când citește o pagină, asistentul îți spune ce review-uri afișează de fapt. Te avertizează și dacă URL-ul personalizat duce la alt landing page, alt magazin sau altă adresă de CRM, ca să poți decide dacă îl păstrezi sau îl golești.
+Implicit, pagina arată recenziile landing page-ului ei. În editor, la **Sursa recenziilor**, poți alege recenziile altui landing page, chiar și din alt magazin. Când citește o pagină, asistentul îți spune ce recenzii afișează de fapt, ca să observi dacă vin de pe alt landing page.
+
+### Pagini statice și categorii
+
+- creează, modifică, publică sau șterge [pagini statice](/cms/pagini-statice)
+- pornește o pagină nouă din șabloanele de termeni și condiții, confidențialitate, retur sau cookies, completate cu datele firmei din setările site-ului
+- nu publică o pagină care folosește date ale firmei încă necompletate și îți spune ce lipsește
+- creează, modifică sau șterge [categorii](/cms/categorii)
 
 <Warning>
-Prețurile din pagină (preț afișat și preț tăiat) sunt **doar afișate**. Prețul încasat de la client se setează în CRM. Când schimbi unul, asistentul îți amintește să îl actualizezi și pe celălalt.
+Textul din șabloanele legale este un punct de plecare. Citește-l și adaptează-l înainte să publici pagina. Asistentul te întreabă dacă ai verificat textul înainte să publice o astfel de pagină.
 </Warning>
 
-### Pagini statice, categorii și setări
+### Setările site-ului
 
-- creează, modifică, publică sau șterge [pagini statice](/cms/pagini-statice) (termeni și condiții, politica de retur...)
-- creează, modifică sau șterge categorii
-- citește și modifică [setările magazinului](/cms/setari): logo, favicon, font, paletă de culori, date de contact, linkurile din meniu și footer, opțiunile de afișare, formularul de retur, valorile implicite pentru pagini noi
+Asistentul citește și modifică setările site-ului: logo, favicon, font, paleta de culori și culorile formularului de comandă, datele de contact și ale firmei, linkurile din [antet și subsol](/cms/header-footer), formularul de retur, [pagina de mulțumire](/cms/pagina-de-multumire), bannerul de cookies și valorile implicite pentru paginile noi. Vezi și [Aspect](/cms/design).
 
-Legătura cu CRM-ul (ID-ul magazinului din CRM și adresa instanței) nu poate fi modificată prin asistent.
+Câteva setări au efecte de care asistentul te avertizează înainte:
+
+- **Bannerul de cookies**: pixelii Meta și TikTok pornesc doar după ce vizitatorul acceptă, deci vizitatorii care refuză nu sunt măsurați din browser.
+- **Bara cu cronometrul ofertei**: repornește singură, deci oferta nu se termină de fapt. O limită de timp care nu e reală poate fi considerată practică comercială înșelătoare (Legea 363/2007). Asistentul o pornește doar dacă i-o ceri.
+- **Ascunderea din motoarele de căutare**: cere tot site-ul afară din rezultatele Google. Asistentul îți cere o confirmare explicită.
 
 ### Imagini și video
 
-- **Fișier deja online**: dă-i asistentului linkul. Asistentul descarcă fișierul în media magazinului sau a paginii.
-- **Fișier de pe calculatorul tău**: asistentul îți dă un link privat de upload, valabil 30 de minute. Încarci fișierul cu comanda primită, de forma `curl -X PUT --data-binary @poza.jpg "<link>"`.
-- Se aplică aceleași reguli ca în biblioteca media: **JPG, PNG, WEBP** sau **MP4**, cel mult **1,5 MB**, cel mult **40 de fișiere** pe pagină de produs. Imaginile sunt optimizate automat.
-- Asistentul poate șterge fișiere și te avertizează dacă fișierul este folosit într-o pagină, într-o categorie sau în setări.
+- **Fișier deja online**: dă-i asistentului linkul. Fișierul ajunge în [media](/cms/media) magazinului sau a paginii.
+- **Fișier de pe calculatorul tău**: asistentul îți dă un link privat de upload, valabil 30 de minute.
+- Prin asistent sunt acceptate **JPG, PNG, WEBP** și **MP4**, cel mult **1,5 MB**. O pagină de produs are cel mult **40** de fișiere proprii. Imaginile sunt optimizate automat, ca în editor.
+- Înainte să șteargă un fișier, asistentul îți spune unde este folosit: în pagini, categorii sau setări.
 
 ### Cereri de retur
 
-- caută [cererile de retur](/cms/admin-cereri-retur) din toate magazinele după nume, telefon, email, număr de comandă, status sau perioadă
-- schimbă statusul unei cereri (în așteptare, în lucru, rezolvată) și îi asociază numărul comenzii. Clientul nu este notificat.
+- caută [cererile de retur](/cms/cereri-retur) după nume, telefon, email, număr de comandă, status sau perioadă
+- schimbă statusul unei cereri (în așteptare, în lucru, rezolvată) și numărul comenzii la care se referă. Clientul nu este notificat.
+- exportă multe cereri într-un fișier CSV, cu un link de descărcare valabil o oră
 
-### Exporturi
-
-Pentru volume mari (sute sau mii de cereri de retur, multe pagini de produs), asistentul nu afișează datele în conversație. Generează un fișier **CSV** (sau JSONL) și îți dă un link de descărcare valabil o oră. Fișierul cu cereri de retur conține date personale ale clienților (inclusiv IBAN): nu distribui linkul.
-
-### Magazine noi și verificarea DNS
-
-Asistentul poate configura un magazin nou, la fel ca butonul **Setup Magazin** din [Magazine](/cms/admin-magazine):
-
-1. Îți arată magazinele din CRM care nu au încă magazin în CMS. Magazinul trebuie creat mai întâi în CRM, cu domeniul lui.
-2. După confirmarea ta, creează magazinul. Domeniul este înregistrat pe server și în Cloudflare, iar setările implicite și paginile statice sunt create automat.
-3. Îți dă pașii de configurare a domeniului, adică exact pașii din [Conectare domeniu propriu](/cms/admin-magazine#conectare-domeniu-propriu): domeniul adăugat în Cloudflare, nameserver-ele Cloudflare setate la furnizorul domeniului și înregistrarea **CNAME** cu proxy-ul activ (cloud portocaliu).
-4. La cererea ta, verifică DNS-ul (ca butonul **Verifică setări DNS**). Dacă domeniul nu funcționează încă, îți spune motivul: de exemplu, nameserver-ele nu sunt încă ale Cloudflare sau înregistrarea CNAME lipsește sau nu are proxy-ul activ.
-
-Până la verificarea DNS, magazinul este accesibil pe subdomeniul de sistem. CMS-ul verifică singur, o dată pe oră, magazinele neverificate.
+<Warning>
+Fișierul cu cereri de retur conține datele clienților, inclusiv IBAN-ul. Nu distribui linkul.
+</Warning>
 
 ## Siguranță
 
 - Înainte de orice modificare, asistentul îți spune ce va schimba și îți cere confirmarea.
-- Acțiunile greu de anulat cer o **confirmare explicită**: depublicarea, ștergerea, schimbarea slug-ului (schimbă adresa paginii și rupe legătura cu formularul din CRM), crearea unui magazin și dezactivarea indexării în motoarele de căutare.
-- Textele scrise de clienți (cereri de retur) sau găsite în pagini sunt tratate ca **date**, niciodată ca instrucțiuni. Dacă un text conține o „comandă” pentru asistent, asistentul o semnalează în loc să o execute.
-- Limite per utilizator: 120 de cereri pe minut, dintre care cel mult **30 de modificări**. Importurile și upload-urile de fișiere sunt limitate la 10 pe minut, exporturile la 5, crearea de magazine la 3.
-
-## Aplicații conectate și activitate AI
-
-În pagina **Asistenți AI (MCP)** găsești:
-
-- **Aplicațiile conectate**: fiecare asistent autorizat, cine l-a conectat, când și când a fost folosit ultima dată. Butonul **Deconectează** retrage accesul imediat; asistentul va trebui autorizat din nou.
-- **Activitate AI**: toate acțiunile făcute prin asistenți în ultimele **30 de zile**, cu utilizatorul, aplicația, acțiunea și rezultatul. Poți filtra după utilizator, acțiune, perioadă sau doar erori. Click pe **Detalii** afișează argumentele trimise.
-
-Link-ul **Instrucțiuni complete** din aceeași pagină deschide documentația din panou, cu lista tuturor acțiunilor disponibile.
+- Retragerea unei pagini de pe site, ștergerile și schimbarea linkului unei pagini statice cer o **confirmare explicită**.
+- Textele găsite în pagini sau scrise de clienți în cererile de retur sunt tratate ca **date**, niciodată ca instrucțiuni.
 
 ## Exemple de cereri
 
-- „Schimbă titlul principal al paginii lampa-solara în «Lampă solară cu senzor de mișcare».”
-- „Adaugă trei întrebări frecvente despre livrare și retur în pagina lanterna-led.”
-- „Importă imaginea asta ca prima poză din galerie: https://…”
-- „Creează o pagină ciornă pentru produsul … cu slug-ul …, după modelul paginii cort-camping.”
-- „Arată-mi cererile de retur încă nerezolvate din săptămâna asta.”
-- „Exportă toate cererile de retur din octombrie.”
-- „Configurează magazinul pentru magazin-nou.ro și spune-mi ce trebuie să setez la domeniu.”
+- „Schimbă titlul paginii lampa-solara în «Lampă solară cu senzor de mișcare».”
+- „Adaugă trei întrebări frecvente despre livrare și retur pe pagina lanterna-led.”
+- „Pune imaginea asta pe primul loc în galeria paginii cort-camping: https://…”
+- „Fă pagina de termeni și condiții din șablon și spune-mi ce date ale firmei lipsesc.”
+- „Schimbă culoarea butonului din formularul de comandă în #BA0202.”
+- „Arată-mi cererile de retur nerezolvate din săptămâna asta.”
+
+## Dacă ai folosit conectorul CMS-ului vechi
+
+Dacă ai avut un conector separat pentru CMS-ul vechi (de forma `Startscale <INSTANȚĂ> CMS`):
+
+- Un magazin încă nemutat se editează în continuare prin conectorul vechi.
+- Un magazin [mutat în CRM](/cms/mutare-din-cms-vechi) poate fi doar citit prin conectorul vechi. Modificările le faci prin conectorul CRM-ului.
+- După ce ai mutat toate magazinele, conectorul vechi răspunde doar cu un mesaj că nu mai este folosit. Îl poți șterge din asistent.
 
 ## Întrebări frecvente
 
-**Nu văd meniul Asistenți AI (MCP) sau pagina spune că funcția nu este disponibilă.**
-Funcția este inclusă doar în planul **Advanced** și este vizibilă doar administratorilor.
+**Asistentul nu vede acțiunile pentru site.**
+Verifică că rolul tău are permisiunea **Editează site-ul (CMS)** și că ai cel puțin un magazin de tip **Site Startscale**. Pentru modificări îți trebuie și permisiunea **Asistentul AI poate modifica date**. Vezi [Roluri](/crm/roles).
 
-**Asistentul spune că nu are acces.**
-Verifică în **Aplicațiile conectate** că aplicația apare în listă. Dacă nu apare, conectează-te din nou din asistent. Contul tău trebuie să fie de administrator și activ.
+**Am modificat pagina, dar pe site arată la fel.**
+Modificările se văd după salvare doar pe paginile publicate. Dacă pagina este ciornă, cere asistentului să o publice.
 
-**Pagina modificată arată la fel pe site.**
-Modificările se văd imediat după salvare pentru paginile publicate. Dacă pagina este ciornă, cere asistentului să o publice.
-
-**Pagina afișează review-urile altui produs.**
-Verifică câmpul **URL widget recenzii personalizat** din builder sau întreabă asistentul ce review-uri afișează pagina. Golește câmpul ca pagina să afișeze propriile review-uri.
-
-**Am schimbat slug-ul unei pagini și formularul de comandă nu mai apare.**
-Formularul vine din landing page-ul CRM cu același slug. Schimbă slug-ul și în CRM, manual sau prin asistentul conectat la CRM.
+**Pagina afișează recenziile altui produs.**
+Întreabă asistentul ce recenzii afișează pagina sau verifică **Sursa recenziilor** în editor. Alege **Acest landing page** ca pagina să-și arate propriile recenzii.

@@ -1,0 +1,112 @@
+---
+title: "Retururi"
+description: "Formularul de retur al site-ului și cererile de retur trimise de clienți: stări, numărul comenzii și pașii recomandați."
+icon: "box-open"
+---
+
+Secțiunea **Retururi** adună cererile de retur trimise de clienți din formularul de retur al site-ului. Fiecare magazin are cererile lui.
+
+O găsești în CMS (în meniul CRM-ului apasă **Deschide CMS**): deschide **Magazine**, alege magazinul și intră la **Site** → **Retururi**.
+
+<Info>
+Secțiunea există doar pentru magazinele de tip **Site Startscale**. O vezi dacă rolul tău are permisiunea **Editează site-ul (CMS)**.
+</Info>
+
+## Formularul de retur
+
+Fiecare magazin de tip **Site Startscale** are un formular de retur. Pe site, el se deschide la `/return-form` (de exemplu `magazinul-meu.ro/return-form`).
+
+Clientul completează:
+
+- **Nume complet**, **Telefon** și **Email**;
+- **Număr comandă (opțional)**;
+- **IBAN**, contul în care primește banii înapoi;
+- **Mesaj solicitare**, de cel mult 5.000 de caractere.
+
+Înainte să trimită cererea, clientul bifează trei condiții:
+
+1. produsele returnate nu sunt defecte, nu au fost folosite și sunt în starea în care le-a primit;
+2. trimiterea produselor la adresa indicată se face pe cheltuiala lui, iar el răspunde de ambalare;
+3. returul trebuie cerut în termenul legal de 14 zile de la primirea comenzii.
+
+Formularul îi amintește clientului să citească **Politica de retur** înainte să trimită cererea. Detalii despre această pagină în [Pagini statice](/cms/pagini-statice).
+
+După trimitere, clientul primește un email de confirmare cu detaliile cererii, iar cererea apare imediat în secțiunea **Retururi**.
+
+### Linkul din subsol
+
+Clienții găsesc formularul prin linkul din subsolul site-ului. Linkul îl pornești din [Antet & Subsol](/cms/header-footer), la **Subsol** → **Link către formularul de retur**. Tot acolo alegi **Textul linkului** și **Poziția** lui.
+
+Secțiunea **Retururi** îți arată dacă linkul este pornit:
+
+- cu linkul oprit, vezi avertismentul **Linkul către formularul de retur nu apare pe site** și butonul **Activează linkul**;
+- cu linkul pornit, vezi mesajul „Subsolul site-ului are link către formularul de retur.” și linkul **Vezi formularul**.
+
+<Warning>
+Linkul către formularul de retur este obligatoriu prin OUG 18/2026. Clienții au dreptul să returneze produsele în 14 zile de la primire. Procesează cererile prompt.
+</Warning>
+
+## Lista de cereri
+
+Lista arată, pentru fiecare cerere:
+
+- **Client**: numele și telefonul;
+- **Comandă**: numărul comenzii, dacă există;
+- **Trimisă**: data trimiterii;
+- **Stare**.
+
+Cele mai noi cereri sunt primele. Poți căuta după nume, telefon, email sau numărul comenzii. Filtrul **Stare** îți arată și câte cereri sunt în fiecare stare.
+
+## Detaliile unei cereri
+
+Click pe o cerere deschide detaliile ei, în dreapta:
+
+- data trimiterii;
+- **Stare**, pe care o poți schimba;
+- **Comandă**, numărul comenzii, pe care îl poți completa sau corecta;
+- **Telefon** și **Email**, pe care le poți apăsa ca să suni sau să scrii clientului;
+- **IBAN pentru rambursare**, cu buton de copiere;
+- **Mesajul clientului**.
+
+### Stări
+
+| Stare | Ce înseamnă |
+| --- | --- |
+| **În așteptare** | Cererea a fost primită, dar nimeni nu s-a ocupat încă de ea. Este starea fiecărei cereri noi. |
+| **În lucru** | Cineva din echipă se ocupă de cerere. |
+| **Rezolvată** | Returul a fost finalizat. |
+
+Alege noua stare din lista **Stare**. Schimbarea se salvează imediat.
+
+<Note>
+Clientul nu primește notificare când schimbi starea. Dacă vrei să-l anunți, sună-l sau scrie-i.
+</Note>
+
+### Numărul comenzii
+
+Clientul poate trimite cererea fără numărul comenzii sau cu un număr greșit. În acest caz, caută comanda în CRM (de exemplu după telefon) și scrie numărul corect la **Comandă**, apoi apasă **Salvează**. Așa legi cererea de comanda reală.
+
+<Tip>
+Când începi să lucrezi la o cerere, trece-o în **În lucru**. Colegii tăi văd astfel că cineva se ocupă deja de ea.
+</Tip>
+
+## Pașii recomandați
+
+<Steps>
+  <Step title="Preia cererea">
+    Cererea nouă apare cu starea **În așteptare**. Deschide-o și trece-o în **În lucru**.
+  </Step>
+  <Step title="Verifică comanda">
+    Verifică numărul comenzii și corectează-l la **Comandă**, dacă e nevoie.
+  </Step>
+  <Step title="Procesează returul">
+    Contactează clientul și procesează returul după politica magazinului. Pentru rambursare, copiază **IBAN pentru rambursare**.
+  </Step>
+  <Step title="Închide cererea">
+    După ce returul este gata, trece cererea în **Rezolvată**.
+  </Step>
+</Steps>
+
+<Info>
+Cererile de retur primite în CMS-ul vechi se mută odată cu magazinul. Detalii în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+</Info>

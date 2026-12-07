@@ -1,362 +1,255 @@
 ---
 title: "Reguli de atașare"
+description: "Adaugă automat un produs gratuit în comenzile care îndeplinesc o condiție: cadou la 2 bucăți, mostră la orice comandă, oferte 2+1."
 icon: "link"
 ---
 
-Pagina **Reguli de atașare** îți permite să configurezi reguli automate pentru adăugarea de produse suplimentare la comenzi în funcție de anumite condiții.
+O **regulă de atașare** adaugă automat un produs gratuit în comenzile care îndeplinesc o condiție. De exemplu: un cadou la 2 bucăți, o mostră la orice comandă sau o ofertă de tip 2+1. Produsul apare în comandă cu preț 0 și pleacă în colet.
+
+Regulile se gestionează în CMS. În meniul lateral al CRM-ului apasă **Deschide CMS**, apoi **Reguli de atașare**. Regulile care acoperă un anumit landing page le vezi și în pagina lui, la secțiunea **Reguli de atașare**.
 
 <Info>
-Această funcționalitate este disponibilă începând cu planul **Silver**.
+Regulile de atașare sunt disponibile de la planul **Silver**.
 </Info>
 
-## Ce sunt regulile de atașare?
+## Când folosești o regulă
 
-Regulile de atașare sunt reguli automate care adaugă produse bonus sau suplimentare la comenzi atunci când sunt îndeplinite anumite condiții (cantitate, SKU-uri specifice, etc.).
-
-### Cazuri de utilizare
-
-- **Produse complementare** - Atașează automat produse complementare (ex: zgardă la pandantiv anti-dăunători)
-- **Oferte 2+1, 3+2, 4+3** - Oferă produse gratuite la achiziționarea unui număr specific de unități
-- **Cumpără X, primești Y gratis** - Oferă produse bonus la anumite cantități achiziționate
-- **Campanii promoționale** - Configurează oferte speciale pentru perioade limitate
-- **Upsell automat** - Adaugă produse suplimentare pentru a crește valoarea comenzii
+- **Produse complementare**: atașezi automat un produs care completează comanda (de exemplu o zgardă la un pandantiv anti-dăunători)
+- **Oferte 2+1, 3+2**: clientul primește bucăți gratuite la un anumit număr de bucăți comandate
+- **Cadou la o cantitate**: un produs bonus doar la pachetele mai mari
+- **Campanii cu perioadă limitată**: Black Friday, Crăciun etc.
 
 <Info>
-Mare parte din aceste oferte pot fi realizate și cu pachete (bundles) sau multiplicator cantități, dar există situații în care regulile de atașare sunt mult mai ușor de configurat și gestionat.
+Multe dintre aceste oferte se pot face și cu [pachete](/crm/bundles) sau cu multiplicatorul ofertei din [landing page](/crm/landing-pages#multiplicatorul-ofertei). Regulile de atașare sunt mai simple când vrei să adaugi un produs diferit sau când condiția e mai complicată.
 </Info>
 
-## Tabel reguli de atașare
+## Lista de reguli
 
-Tabelul afișează toate regulile de atașare configurate cu următoarele informații:
+Fiecare regulă este scrisă ca o propoziție. De exemplu:
 
-### Coloane disponibile
+> **Dacă** comanda are **exact 2 buc.** din **Creion Roz** sau **Creion Nude**
+> **Atunci** primește gratuit **1 × Creion Roz**
 
-- **ID** - ID-ul unic al regulii în sistem
-- **Nume** - Numele descriptiv al regulii
-- **Pagini de destinație** - Paginile pe care se aplică regula
-- **Aplică la upsell-uri** - Dacă regula se aplică și la upsell-uri
-- **Cantitate minimă** - Cantitatea minimă pentru care se aplică regula
-- **Cantitate maximă** - Cantitatea maximă pentru care se aplică regula
-- **Conține SKU-uri variante** - SKU-urile produselor care declanșează regula
-- **Regulă de comparație** - Tipul de comparație (ȘI sau SAU)
-- **SKU variantă atașată** - SKU-ul produsului care va fi atașat
-- **Cantitate atașată** - Cantitatea produsului atașat
-- **Dată început** - Data de la care regula devine activă
-- **Dată sfârșit** - Data până la care regula este activă
-- **Activ** - Statusul regulii (activă/inactivă)
-- **Acțiuni** - Opțiuni pentru editare și ștergere
+Sub propoziție vezi unde se aplică regula (**Pe toate landing page-urile** sau pe câte pagini), perioada și dacă **numără și upsell-urile**.
 
-## Creare regulă de atașare
+Lângă numele regulii apar statusul și o explicație scurtă:
 
-<Frame caption="Formular creare regulă de atașare">
-![Attachment Rule Form](/images/attachment-rule-create.png)
-</Frame>
+| Status | Ce înseamnă |
+| --- | --- |
+| **Activ** | **Se aplică acum comenzilor noi.** |
+| **Programat** | Începe la data de început a regulii. |
+| **Expirat** | Data de sfârșit a trecut. |
+| **Inactiv** | **Oprită: nu se aplică.** |
 
-Pentru a crea o regulă de atașare nouă, apasă butonul **"Creează Regulă de atașare"** și completează formularul.
+Deasupra listei, filele **Toate**, **Active**, **Programate**, **Expirate** și **Oprite** arată câte reguli are fiecare status. Apar doar filele care au reguli. Caseta **Caută după nume sau SKU** caută în numele regulii, în produsele care o declanșează și în cadou.
 
-### Câmpuri formular
+Pe fiecare rând ai:
 
-#### Nume
-Introdu un nume descriptiv pentru regulă care să te ajute să o identifici rapid.
+- comutatorul care pornește sau oprește regula
+- meniul **…** cu **Editează**, **Duplică** și **Șterge**
+
+Click pe o regulă o deschide pentru editare.
+
+## Creează o regulă
+
+Apasă **Regulă nouă**. Regula se completează în patru pași scurți. În dreapta, caseta **Pe scurt** arată propoziția regulii pe măsură ce o completezi.
+
+### Numele regulii
+
+Numele este doar pentru tine, clientul nu îl vede. Se completează automat din produse și cadou (de exemplu „Încărcător gratuit la Lampă solară”) până îl schimbi.
 
 <Tip>
-Folosește nume sugestive care descriu oferta (ex: "Zgardă gratis la pandantiv", "Ofertă 2+1 Creion sprâncene", "Black Friday - 3+2 gratis").
+Folosește nume care descriu oferta: „Zgardă gratis la pandantiv”, „Ofertă 2+1 Creion sprâncene”, „Black Friday - 3+2 gratis”.
 </Tip>
 
-#### Pagini de destinație
+### 1. Când se aplică
 
-Selectează paginile de destinație pe care se aplică regula.
-
-<Info>
-**Dacă nu se selectează nicio pagină de destinație**, regula se va aplica pe **orice pagină** pe care se vinde produsul/produsele selectate în câmpul "Conține SKU-uri variante".
-</Info>
-
-#### Aplică la upsell-uri
-
-Bifează această opțiune dacă dorești ca regula să se aplice și la upsell-uri.
-
-<Info>
-Dacă este bifat, upsell-urile vor beneficia de aceeași regulă de atașare ca și produsele principale.
-</Info>
-
-#### Cantitate minimă
-
-Setează cantitatea minimă de produse pentru care se aplică regula.
-
-**Exemple:**
-- Pentru ofertă "2+1": setează **2**
-- Pentru ofertă "3+2": setează **3**
-- Pentru ofertă "Cumpără 3, primești 1 gratis": setează **3**
-
-#### Cantitate maximă
-
-Setează cantitatea maximă de produse pentru care se aplică regula.
-
-<Info>
-**Dacă vrei să faci o regulă care să se aplice doar la 2 bucăți**, trebuie să pui minim **2** și maxim **2**.
-
-**Dacă vrei să oferi un singur produs ca atașament indiferent de cantitatea achizitionată**, atunci setează minim **1** și maxim **3** (sau care este cantitatea maximă din oferta de pe pagina de produs).
-</Info>
-
-**Exemple:**
-- Pentru ofertă care se aplică doar la 2 bucăți: minim **2**, maxim **2**
-- Pentru ofertă care se aplică de la 1 la 3 bucăți: minim **1**, maxim **3**
-- Pentru ofertă nelimitată: minim **1**, maxim **999**
-
-#### Conține SKU-uri variante
-
-Selectează toate variantele de produs care trebuie să fie în comandă pentru a declanșa regula.
-
-<Info>
-Selectați toate variantele de produs care trebuie să declanșeze această regulă de atașare. Pentru a selecta mai multe SKU-uri, ține apăsată tasta **Ctrl** (sau **Cmd** pe Mac) și click pe fiecare SKU.
-</Info>
-
-<Tip>
-Poți selecta mai multe SKU-uri dacă oferta se aplică la mai multe produse diferite.
-</Tip>
-
-#### Regulă de comparație
-
-Selectează tipul de comparație pentru SKU-urile selectate:
-
-- **ȘI** - Comanda trebuie să conțină **TOATE** SKU-urile selectate anterior pentru a adăuga atașamentul
-- **SAU** - Comanda trebuie să conțină **DOAR UNUL** din SKU-urile selectate anterior pentru a adăuga atașamentul
-
-<Info>
-**Dacă regula de comparație este ȘI**, va necesita ca **toate** produsele de mai sus să fie prezente în comandă pentru ca regula să se aplice.
-
-**Dacă este SAU**, va aplica regula dacă **oricare** dintre cele de mai sus este selectat.
-</Info>
-
-**Exemple:**
-
-**Regulă ȘI:**
-- SKU-uri: Creion Roz + Creion Nude
-- Regula se aplică **doar** dacă comanda conține **ambele** produse
-
-**Regulă SAU:**
-- SKU-uri: Creion Roz, Creion Nude, Creion Roșu
-- Regula se aplică dacă comanda conține **oricare** dintre aceste produse
-
-#### SKU variantă atașată
-
-Selectează SKU-ul produsului care va fi adăugat automat ca atașament.
-
-<Tip>
-Acesta este produsul "bonus" sau "gratuit" care va fi adăugat la comandă când condițiile sunt îndeplinite.
-</Tip>
-
-#### Cantitate atașată
-
-Setează cantitatea produsului atașat care va fi adăugată.
-
-**Exemple:**
-- Pentru "2+1": cantitate atașată **1**
-- Pentru "3+2": cantitate atașată **2**
-- Pentru "Cumpără 3, primești 2 gratis": cantitate atașată **2**
-
-#### Dată început
-
-Selectează data de la care regula devine activă.
-
-#### Dată sfârșit
-
-Selectează data până la care regula rămâne activă.
-
-<Info>
-**Datele de început și sfârșit se folosesc doar dacă vrei ca regula să se aplice într-o anumită perioadă.**
-
-Pentru o perioadă nelimitată, selectează data de azi și o dată cu mult în viitor (ex: 01.01.2050).
-</Info>
-
-<Tip>
-Folosește perioade limitate pentru campanii sezoniere (Black Friday, Crăciun, etc.) și perioade nelimitate pentru oferte permanente.
-</Tip>
-
-#### Activ
-
-Bifează această căsuță pentru a activa regula.
+- **Produse din comandă**: produsele care, comandate, aduc cadoul. Alegi una sau mai multe variante, căutând după produs, variantă sau SKU. Lângă fiecare vezi stocul.
+- **Dacă alegi mai multe produse**: apare doar când ai ales cel puțin două produse.
+  - **Oricare dintre ele**: ajunge unul singur în comandă.
+  - **Toate**: comanda trebuie să le aibă pe toate.
+- **Câte bucăți dintr-un produs**: **Minim** și **Maxim**. Lasă maximul gol pentru **Fără limită**.
+- **Numără și produsele luate din upsell-uri**: oprit, contează doar produsele din oferta principală a formularului. Pornit, contează și produsele adăugate din upsell-uri.
 
 <Warning>
-**Foarte important:** Asigură-te că regula este setată ca **activă** pentru a funcționa. O regulă inactivă nu va fi aplicată la comenzi, chiar dacă toate celelalte condiții sunt îndeplinite.
+Bucățile se numără pe fiecare produs în parte, nu adunat: 1 lampă neagră + 1 lampă albă nu fac „2 bucăți” dintr-un produs. Dacă formularul are mai multe variante și clientul alege variante diferite, fiecare se numără separat.
 </Warning>
+
+Exemple de cantități:
+
+| Vrei ca regula să se aplice... | Minim | Maxim |
+| --- | --- | --- |
+| doar la 2 bucăți | 2 | 2 |
+| la 1, 2 sau 3 bucăți | 1 | 3 |
+| la orice cantitate | 1 | gol |
+| de la 3 bucăți în sus | 3 | gol |
+
+### 2. Ce primește clientul
+
+- **Produs gratuit**: produsul adăugat gratuit în comandă
+- **Bucăți**: câte bucăți se adaugă (cel mult 100)
+
+Dacă produsul gratuit nu are stoc, apare un avertisment: comenzile îl vor primi oricum, așa că verifică stocul înainte să pornești regula. Când mai sunt puține bucăți, vezi câte au rămas. Dacă alegi ca dar același produs cu cel comandat, ai o ofertă de tip 2+1.
+
+### 3. Unde se aplică
+
+- **Pe toate landing page-urile**: inclusiv paginile pe care le creezi de acum înainte
+- **Doar pe anumite landing page-uri**: comenzile din alte pagini nu primesc cadoul. Alegi paginile din **Landing page-uri**, căutând după nume, link (slug) sau domeniu. Lângă paginile care vând unul dintre produsele regulii scrie **vinde produsul**.
+
+### 4. Perioadă și stare
+
+- **Începe pe**: gol înseamnă **Imediat**
+- **Se termină pe**: gol înseamnă **Fără dată de sfârșit**
+- **Regula e pornită**: o poți opri oricând, fără să o ștergi
+
+Datele includ toată ziua: o regulă care se termină pe 31 decembrie se aplică și pe 31.
+
+La final apasă **Creează regula**.
+
+<Tip>
+Pentru o ofertă permanentă, lasă ambele date goale. Pentru campanii sezoniere, setează începutul și sfârșitul: regula apare ca **Programat** până începe și ca **Expirat** după ce se termină.
+</Tip>
+
+### Testează o comandă
+
+Sub **Pe scurt**, caseta **Testează o comandă** îți arată dacă o comandă primește cadoul, înainte să salvezi. Apasă **Adaugă un produs** și alege pentru fiecare linie **Produs**, **Bucăți** și **Din** (**Oferta principală**, **Upsell în formular** sau **Upsell după comandă**). Rezultatul apare imediat: **Comanda primește gratuit ...** sau **Comanda nu primește cadoul.**
+
+<Tip>
+Testează mereu regula cu o comandă care ar trebui să primească cadoul și cu una care nu ar trebui.
+</Tip>
+
+## Reguli pe un landing page
+
+În pagina unui landing page, secțiunea **Reguli de atașare** are două părți.
+
+**Ce primește clientul la fiecare ofertă** arată, pentru fiecare pachet al formularului (1, 2 și 3 bucăți), ce produse gratuite primește clientul de la toate regulile active împreună. Dacă pagina are multiplicator, vezi și câte bucăți conține pachetul (de exemplu 2 × 2 = 4 buc.). Se calculează pentru varianta preselectată a formularului. Un pachet fără cadou arată **Nimic gratuit**.
+
+**Reguli care acoperă pagina** listează regulile paginii și pe cele aplicate pe toate paginile (marcate **toate paginile**). Pentru fiecare regulă vezi propoziția, statusul și **Oferte cu cadou**: pachetele care primesc cadoul. Comutatorul pornește sau oprește regula.
+
+- **Regulă pentru această pagină** creează o regulă nouă doar pentru această pagină, cu produsul paginii ca declanșator și minim 2 bucăți. Le poți schimba înainte să salvezi.
+- **Toate regulile** deschide lista completă de reguli.
 
 ## Exemple de configurare
 
-### Exemplu 1: Ofertă 2+1 (Cumpără 2, primești 1 gratis)
+### Exemplu 1: Ofertă 2+1 (cumperi 2, primești 1 gratis)
 
-**Configurare:**
-- **Nume:** "Ofertă 2+1 Creion sprâncene"
-- **Pagini de destinație:** (necompletat - se aplică pe toate paginile)
-- **Aplică la upsell-uri:** ✓ (bifat)
-- **Cantitate minimă:** 2
-- **Cantitate maximă:** 2
-- **Conține SKU-uri variante:** Creion Roz, Creion Nude, Creion Roșu
-- **Regulă de comparație:** SAU
-- **SKU variantă atașată:** Creion Roz (sau oricare variantă)
-- **Cantitate atașată:** 1
-- **Dată început:** 01.01.2026
-- **Dată sfârșit:** 31.12.2050
-- **Activ:** ✓
+- **Numele regulii**: „Ofertă 2+1 Creion sprâncene”
+- **Produse din comandă**: Creion Roz, Creion Nude, Creion Roșu
+- **Dacă alegi mai multe produse**: **Oricare dintre ele**
+- **Câte bucăți dintr-un produs**: minim 2, maxim 2
+- **Numără și produsele luate din upsell-uri**: pornit
+- **Produs gratuit**: Creion Roz, **Bucăți**: 1
+- **Unde se aplică**: **Pe toate landing page-urile**
+- **Perioadă**: ambele date goale
 
-**Rezultat:** Când clientul cumpără 2 creioane (oricare culoare), primește automat 1 creion gratis.
+**Rezultat**: când clientul comandă 2 creioane de aceeași culoare, primește automat 1 creion gratis.
 
-### Exemplu 2: Produs complementar (Zgardă gratis la pandantiv)
+### Exemplu 2: Produs complementar (zgardă gratis la pandantiv)
 
-**Configurare:**
-- **Nume:** "Zgardă gratis la pandantiv anti-dăunători"
-- **Pagini de destinație:** Pagina Pandantiv
-- **Aplică la upsell-uri:** ✗ (nebifat)
-- **Cantitate minimă:** 1
-- **Cantitate maximă:** 3
-- **Conține SKU-uri variante:** Pandantiv Anti-Dăunători
-- **Regulă de comparație:** ȘI
-- **SKU variantă atașată:** Zgardă
-- **Cantitate atașată:** 1
-- **Dată început:** 01.01.2026
-- **Dată sfârșit:** 31.12.2050
-- **Activ:** ✓
+- **Numele regulii**: „Zgardă gratis la pandantiv anti-dăunători”
+- **Produse din comandă**: Pandantiv Anti-Dăunători
+- **Câte bucăți dintr-un produs**: minim 1, maxim 3
+- **Numără și produsele luate din upsell-uri**: oprit
+- **Produs gratuit**: Zgardă, **Bucăți**: 1
+- **Unde se aplică**: **Doar pe anumite landing page-uri** → pagina pandantivului
+- **Perioadă**: ambele date goale
 
-**Rezultat:** Când clientul cumpără pandantivul, primește automat o zgardă gratis (indiferent dacă cumpără 1, 2 sau 3 pandantive).
+**Rezultat**: când clientul comandă pandantivul pe această pagină, primește automat o zgardă gratis, indiferent dacă ia 1, 2 sau 3 pandantive.
 
-### Exemplu 3: Ofertă 3+2 (Cumpără 3, primești 2 gratis)
+### Exemplu 3: Black Friday 3+2 (cumperi 3, primești 2 gratis)
 
-**Configurare:**
-- **Nume:** "Black Friday - 3+2 gratis"
-- **Pagini de destinație:** (necompletat)
-- **Aplică la upsell-uri:** ✓
-- **Cantitate minimă:** 3
-- **Cantitate maximă:** 3
-- **Conține SKU-uri variante:** Produs X
-- **Regulă de comparație:** SAU
-- **SKU variantă atașată:** Produs X
-- **Cantitate atașată:** 2
-- **Dată început:** 25.11.2026
-- **Dată sfârșit:** 30.11.2026
-- **Activ:** ✓
+- **Numele regulii**: „Black Friday - 3+2 gratis”
+- **Produse din comandă**: Produs X
+- **Câte bucăți dintr-un produs**: minim 3, maxim 3
+- **Numără și produsele luate din upsell-uri**: pornit
+- **Produs gratuit**: Produs X, **Bucăți**: 2
+- **Unde se aplică**: **Pe toate landing page-urile**
+- **Începe pe**: 25.11.2026, **Se termină pe**: 30.11.2026
 
-**Rezultat:** În perioada Black Friday, când clientul cumpără 3 produse, primește automat 2 produse gratis.
+**Rezultat**: în perioada Black Friday, când clientul comandă 3 bucăți, primește automat încă 2 gratis.
 
-### Exemplu 4: Set complet (Cumpără toate culorile, primești bonus)
+### Exemplu 4: Set complet (toate culorile, plus un bonus)
 
-**Configurare:**
-- **Nume:** "Set complet - Bonus perie"
-- **Pagini de destinație:** (necompletat)
-- **Aplică la upsell-uri:** ✗
-- **Cantitate minimă:** 1
-- **Cantitate maximă:** 1
-- **Conține SKU-uri variante:** Creion Roz, Creion Nude, Creion Roșu
-- **Regulă de comparație:** ȘI
-- **SKU variantă atașată:** Perie sprâncene
-- **Cantitate atașată:** 1
-- **Dată început:** 01.01.2026
-- **Dată sfârșit:** 31.12.2050
-- **Activ:** ✓
+- **Numele regulii**: „Set complet - Bonus perie”
+- **Produse din comandă**: Creion Roz, Creion Nude, Creion Roșu
+- **Dacă alegi mai multe produse**: **Toate**
+- **Câte bucăți dintr-un produs**: minim 1, maxim gol
+- **Numără și produsele luate din upsell-uri**: oprit
+- **Produs gratuit**: Perie sprâncene, **Bucăți**: 1
+- **Unde se aplică**: **Pe toate landing page-urile**
+- **Perioadă**: ambele date goale
 
-**Rezultat:** Când clientul cumpără toate cele 3 culori de creion, primește automat o perie pentru sprâncene gratis.
+**Rezultat**: când comanda conține toate cele 3 culori de creion, clientul primește automat o perie de sprâncene gratis.
 
-## Gestionare reguli
+## Gestionarea regulilor
 
-### Editare regulă
+### Editează o regulă
 
-Pentru a edita o regulă existentă:
-1. Găsește regula în tabel
-2. Apasă pe iconița **creion** din coloana Acțiuni
-3. Modifică câmpurile dorite
-4. Salvează modificările
+Click pe regulă sau alege **Editează** din meniul **…**. Modifică ce vrei și salvează.
 
-### Ștergere regulă
+### Duplică o regulă
 
-Pentru a șterge o regulă:
-1. Găsește regula în tabel
-2. Apasă pe iconița **ștergere** din coloana Acțiuni
-3. Confirmă ștergerea
+**Duplică** deschide o regulă nouă cu aceleași setări și numele „... (copie)”. Copia pornește oprită, ca să o poți ajusta înainte să se aplice.
 
-<Warning>
-Ștergerea unei reguli este permanentă. Comenzile plasate anterior cu această regulă nu vor fi afectate, dar comenzile noi nu vor mai beneficia de ofertă.
-</Warning>
+### Oprește temporar o regulă
 
-### Dezactivare temporară
-
-Dacă vrei să oprești temporar o regulă fără să o ștergi:
-1. Editează regula
-2. Debifează căsuța **Activ**
-3. Salvează modificările
+Folosește comutatorul de pe rândul regulii. Regula oprită nu se mai aplică, dar o poți porni oricând, fără să o refaci.
 
 <Tip>
-Dezactivarea este utilă pentru oferte sezoniere pe care vrei să le reactivezi mai târziu fără să le recreezi.
+Oprirea este utilă pentru ofertele sezoniere pe care vrei să le refolosești mai târziu.
 </Tip>
+
+### Șterge o regulă
+
+Alege **Șterge** din meniul **…** și confirmă cu **Șterge regula**.
+
+<Warning>
+După ștergere, comenzile noi nu mai primesc produsul gratuit. Comenzile deja create rămân cum sunt. Dacă vrei doar o pauză, oprește regula în loc să o ștergi.
+</Warning>
 
 ## Bune practici
 
-### Denumire reguli
-- Folosește nume descriptive care includ tipul ofertei
-- Menționează produsele sau perioada în nume
-- Exemplu: "Black Friday 2026 - 3+2 Creion sprâncene"
+### Denumire
+- Folosește nume care spun tipul ofertei, produsele și, dacă e cazul, perioada
+- Exemplu: „Black Friday 2026 - 3+2 Creion sprâncene”
 
-### Configurare cantități
-- Verifică că intervalul minim-maxim este corect
-- Pentru oferte fixe (doar la 2 buc), setează minim = maxim
-- Pentru oferte flexibile, setează un interval larg
+### Cantități
+- Pentru oferte fixe (doar la 2 bucăți), pune minimul egal cu maximul
+- Pentru oferte flexibile, lasă maximul gol
+- Ține minte că bucățile se numără pe fiecare produs în parte
 
-### Reguli de comparație
-- Folosește **ȘI** pentru seturi complete (toate produsele necesare)
-- Folosește **SAU** pentru oferte pe orice variantă
-- Testează regula după creare pentru a verifica comportamentul
+### Produse
+- Folosește **Oricare dintre ele** pentru oferte pe orice variantă
+- Folosește **Toate** pentru seturi complete
+- Verifică stocul produsului gratuit înainte să pornești regula
 
-### Perioade de valabilitate
-- Setează date precise pentru campanii limitate
-- Folosește date îndepărtate (2050) pentru oferte permanente
-- Verifică că data de început este corectă înainte de lansare
+### Perioade
+- Setează date precise pentru campaniile limitate
+- Lasă datele goale pentru ofertele permanente
+- Verifică data de început înainte de lansare
 
-### Testare
-- Testează fiecare regulă după creare
-- Verifică că produsul atașat apare corect în coș
-- Confirmă că cantitățile sunt corecte
-- Testează pe diferite pagini de destinație
+### Testare și monitorizare
+- Testează fiecare regulă cu **Testează o comandă** după ce o creezi
+- Verifică în pagina landing page-ului ce primește clientul la fiecare ofertă
+- Șterge regulile vechi ca lista să rămână ușor de citit
 
-### Monitorizare
-- Verifică regulat că regulile active funcționează corect
-- Dezactivează regulile expirate
-- Șterge regulile vechi pentru a menține tabelul organizat
+## Reguli, pachete sau multiplicator?
 
-### Combinare cu alte funcționalități
-- Regulile de atașare pot fi combinate cu pachete (bundles)
-- Pot fi folosite împreună cu multiplicatorul de cantități
-- Alege metoda cea mai simplă pentru fiecare caz
+### Reguli de atașare
+- Adaugă un produs diferit, gratuit
+- Potrivite pentru oferte condiționate și cadouri
+- Se aplică automat comenzilor noi
+- Pot avea perioadă de valabilitate
 
-<Info>
-Dacă o ofertă poate fi realizată atât cu reguli de atașare, cât și cu pachete, alege varianta care este mai ușor de configurat și gestionat pentru cazul tău specific.
-</Info>
-
-## Diferențe față de alte funcționalități
-
-### Reguli de atașare vs Pachete (Bundles)
-
-**Reguli de atașare:**
-- Flexibile pentru oferte condiționale
-- Ideale pentru produse bonus/gratuite
-- Se aplică automat la checkout
-- Mai ușor de configurat pentru oferte simple
-
-**Pachete:**
-- Vizibile ca oferte separate
-- Prețuri fixe pentru set
-- Mai bune pentru seturi predefinite
+### Pachete
+- Apar ca opțiuni separate în formular, la unul dintre prețurile ofertei (vezi [Pachete](/crm/bundles#preț-în-formular))
+- Potrivite pentru seturi predefinite sau două variante diferite în aceeași ofertă
 - Mai vizibile pentru clienți
 
-### Reguli de atașare vs Multiplicator cantități
-
-**Reguli de atașare:**
-- Permit adăugarea de produse diferite
-- Flexibile pentru oferte complexe
-- Pot avea condiții multiple
-
-**Multiplicator cantități:**
-- Simplu pentru oferte de tipul "1+1 / 2+2 / 3+3"
-- Mai rapid de configurat pentru oferte simple
-- Tipuri de ofertă limitate deoarece multiplicatorul se aplică la toate ofertele de pe pagină
+### Multiplicatorul ofertei
+- Simplu pentru oferte de tipul 1+1 / 2+2 / 3+3 cu același produs
+- Se aplică tuturor pachetelor de pe pagină, deci tipurile de ofertă sunt limitate
 
 <Tip>
-Alege **reguli de atașare** când vrei să adaugi produse diferite sau când ai condiții complexe. Alege **pachete** când vrei să prezinți oferte ca produse separate sau când vrei sa oferi 2 variații diferite ale produsului în aceeași ofertă. Alege **multiplicator** pentru oferte simple de același produs.
+Alege **reguli de atașare** când adaugi un produs diferit sau ai condiții mai complicate. Alege **pachete** când vrei să prezinți oferta ca produs separat sau să oferi două variante diferite în aceeași ofertă. Alege **multiplicatorul** pentru oferte simple cu același produs.
 </Tip>
