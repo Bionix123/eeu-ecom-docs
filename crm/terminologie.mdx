@@ -1,9 +1,10 @@
 ---
 title: "Terminologie"
+description: "Glosar cu termenii folosiți în CRM și în aplicația CMS: comenzi, produse, tracking, site, domeniu și planuri."
 icon: "book"
 ---
 
-Acest glosar conține explicații simple pentru termenii tehnici și conceptele folosite în documentația CRM-ului Startscale.
+Acest glosar conține explicații simple pentru termenii tehnici și conceptele folosite în documentația Startscale: CRM-ul și aplicația CMS, unde îți construiești site-ul.
 
 ---
 
@@ -15,14 +16,20 @@ Contul de publicitate de pe platforme precum Meta (Facebook/Instagram) sau TikTo
 ### Addon
 Funcționalitate premium opțională care poate fi activată în CRM pentru a automatiza anumite procese. Exemple: Recuperare comenzi GLS, Corectare adrese cu AI.
 
+### Adresă de test
+Adresa pe care se deschide un **Site Startscale** imediat după ce adaugi magazinul, fără nicio setare DNS. Site-ul nu apare în Google cât e pe adresa de test. După ce domeniul funcționează, adresa de test duce la domeniu. Detalii în [Magazine](/crm/stores).
+
 ### API (Application Programming Interface)
 O interfață care permite comunicarea între două aplicații software. De exemplu, API-ul de conversii Meta permite trimiterea datelor de conversie direct către Meta pentru tracking mai precis.
 
 ### API key (Cheie API)
-Cheie secretă cu care o aplicație externă accesează API-ul CRM-ului. Se creează din **Setări** → **API și Webhooks**, este afișată o singură dată și poate avea acces **Doar citire** sau **Citire și scriere**. Detalii în [API și integrări](/crm/api).
+Cheie secretă cu care o aplicație externă accesează API-ul CRM-ului. Se creează din **Setări** → **API și Webhooks**, de la planul **Gold**. Este afișată o singură dată și poate avea acces **Doar citire** sau **Citire și scriere**. Detalii în [API și integrări](/crm/api).
 
 ### API Conversii (Conversions API)
-Sistem de tracking server-side oferit de Meta care trimite datele de conversie direct de pe server către Meta, fără a depinde de browser-ul utilizatorului. Mai precis decât tracking-ul client-side.
+Sistem de tracking server-side oferit de Meta care trimite datele de conversie direct de pe server către Meta, fără a depinde de browser-ul utilizatorului. Mai precis decât tracking-ul client-side. Tokenul se completează la magazin, în secțiunea **Tracking**, câmpul **Token Conversions API**.
+
+### Asistent AI (MCP)
+Claude, ChatGPT sau Codex conectat la CRM prin **MCP** (Model Context Protocol). Lucrezi cu el în limbaj natural: comenzi, landing page-uri, rapoarte și conținutul site-ului. Disponibil de la planul **Starter**. Detalii în [Asistenți AI (MCP)](/crm/asistenti-ai).
 
 ### Attachment Rules (Reguli de atașare)
 Reguli automate care adaugă produse bonus sau suplimentare la comenzi când sunt îndeplinite anumite condiții (ex: oferte 2+1, 3+2, produse complementare gratuite).
@@ -45,8 +52,17 @@ ROAS-ul la care profitul unei pagini este zero: venituri ÷ profit înainte de r
 
 ## C
 
+### Ciornă
+Pagină salvată, dar nepublicată. Vizitatorii nu o văd până nu o publici din editor.
+
+### Cloudflare
+Serviciu prin care trece DNS-ul domeniului. Pentru un **Site Startscale**, DNS-ul domeniului trebuie să fie în Cloudflare, unde adaugi o singură înregistrare DNS.
+
 ### CMS (Content Management System)
-Sistem de gestionare a conținutului care permite crearea și editarea paginilor web fără a scrie cod. CMS-ul Startscale este optimizat pentru crearea rapidă de landing page-uri de vânzare.
+Sistem de gestionare a conținutului care permite crearea și editarea paginilor web fără a scrie cod. La Startscale, CMS-ul face parte din CRM: îl deschizi din meniul **Deschide CMS**, cu același cont și aceleași roluri. Acolo gestionezi magazinele, landing page-urile, produsele, pachetele și regulile de atașare și construiești paginile unui **Site Startscale**. Detalii în [Ce este un CMS?](/cms/ce-este-un-cms).
+
+### CMS-ul vechi
+Aplicația separată folosită înainte pentru site-uri, cu propriul abonament și propriii utilizatori. Magazinele de pe CMS-ul vechi se mută în aplicația CMS din pagina magazinului. Detalii în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
 
 ### Comandă deschisă
 Comandă care nu este încă nici plătită, nici returnată. În rapoartele de profit, rezultatul ei este estimat până la finalizare.
@@ -69,6 +85,9 @@ Model de business în care produci sau vinzi produse direct către consumatori f
 
 ### Display Order (Ordine de afișare)
 Numărul care determină ordinea în care apar elementele (oferte, produse, etc.). Elementele cu Display Order mai mic apar mai sus.
+
+### Domeniu
+Adresa site-ului magazinului. Pentru un **Site Startscale** poate fi un domeniu (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`), niciodată cu `www`.
 
 ---
 
@@ -100,6 +119,13 @@ Companie de curierat internațională care operează și în România. CRM-ul of
 
 ### Helpship
 Platformă de gestionare a livrărilor care se integrează cu mai mulți curieri din România (GLS, FanCourier, Cargus, etc.). CRM-ul se sincronizează automat cu Helpship pentru expediere.
+
+---
+
+## I
+
+### Înregistrare DNS
+Setarea din DNS-ul domeniului care trimite vizitatorii către site. Un **Site Startscale** are nevoie de o singură înregistrare DNS, adăugată în Cloudflare cu proxy-ul oprit (**DNS only**, norul gri). Valorile exacte apar în secțiunea **Domeniu** a magazinului.
 
 ---
 
@@ -148,6 +174,9 @@ Reprogramarea automată în GLS a livrărilor nereușite (addon Gold Plus). Deta
 
 ## P
 
+### Pagină statică
+Pagină de text a site-ului, fără ofertă: termeni și condiții, politica de confidențialitate, politica de retur. Detalii în [Pagini statice](/cms/pagini-statice).
+
 ### Pixel
 Cod de tracking plasat pe site pentru urmărirea acțiunilor vizitatorilor. Exemple: Facebook Pixel, TikTok Pixel.
 
@@ -186,8 +215,17 @@ Rentabilitatea investiției în publicitate. Formula: vânzări generate / chelt
 
 ## S
 
+### Seria comenzilor
+Prefixul de cel mult 4 caractere pus în fața numărului fiecărei comenzi trimise în Helpship (ex: VIN-COD-1234), ca să recunoști din ce magazin vine comanda. La un magazin nou, aplicația propune o serie de 3 litere făcută din domeniu, diferită de a celorlalte magazine.
+
 ### Server-side tracking
 Tracking care se face de pe server, nu din browser-ul utilizatorului. Mai precis și mai sigur decât tracking-ul client-side, mai ales după restricțiile iOS 14+.
+
+### Site propriu
+Tip de magazin pentru care ai deja un site (WordPress, Shopify sau altul). Pui pe el formularul de comandă cu codul din secțiunea **Cod pentru site** a landing page-ului. Un site propriu poate fi trecut mai târziu pe **Site Startscale**.
+
+### Site Startscale
+Tip de magazin al cărui site îl găzduim noi, iar tu îl construiești în aplicația CMS: aspect, pagini statice, antet și subsol, landing page-uri. Formularul de comandă este deja pe pagină. Vezi [CMS sau WordPress?](/crm/cms-sau-wordpress).
 
 ### SKU (Stock Keeping Unit)
 Cod unic care identifică o variantă specifică de produs. De exemplu, dacă ai un creion în 3 culori, vei avea 3 SKU-uri diferite (unul pentru fiecare culoare).
@@ -196,7 +234,7 @@ Cod unic care identifică o variantă specifică de produs. De exemplu, dacă ai
 Variantă care reprezintă un serviciu vândut cu SKU doar pentru fulfillment și factură. Nu are stoc fizic, deci nu intră în valoarea stocului, în estimările de stoc și în alertele de stoc mic.
 
 ### Slug
-Partea finală a URL-ului unei pagini. De exemplu, pentru URL-ul "magazin.ro/creion-sprancene", slug-ul este "creion-sprancene".
+Partea finală a URL-ului unei pagini. De exemplu, pentru URL-ul "magazin.ro/creion-sprancene", slug-ul este "creion-sprancene". În aplicația CMS, câmpul se numește **Link**.
 
 ### Split testing (A/B testing)
 Testarea a două variante diferite ale aceleiași pagini sau oferte pentru a vedea care performează mai bine.
@@ -219,6 +257,9 @@ Cantitatea disponibilă dintr-un produs în depozit.
 
 ### Thank You Page (Pagină de mulțumire)
 Pagina pe care clientul o vede după ce a plasat comanda cu succes. Aici pot fi afișate oferte post-achiziție.
+
+### TikTok Events API
+Echivalentul TikTok al API-ului de conversii Meta: trimite comenzile, checkout-urile începute și vizualizările vizitatorilor veniți din reclamele TikTok direct de pe server. Tokenul se completează la magazin, în secțiunea **Tracking**, câmpul **Token Events API**.
 
 ### TikTok Pixel
 Cod de tracking plasat pe site care urmărește acțiunile vizitatorilor și trimite datele către TikTok pentru optimizarea campaniilor publicitare.
@@ -325,19 +366,19 @@ Fiecare plan include tot ce au planurile de sub el. Comparația completă este �
 Păstrează contul și datele, dar nu primește și nu procesează comenzi.
 
 ### Starter
-Aceleași funcționalități ca Bronze, cu o limită de 300 de comenzi pe lună.
+Aceleași funcționalități ca Bronze, cu o limită de 300 de comenzi pe lună. Include un magazin și asistentul AI.
 
 ### Bronze
-Planul de bază, cu o limită de 1.000 de comenzi pe lună.
+Planul de bază, cu o limită de 1.000 de comenzi pe lună și un magazin.
 
 ### Silver
 Adaugă detectarea duplicatelor, lista neagră, statusuri avansate pentru parțiale, programarea comenzilor, reguli de atașare, utilizatori și roluri.
 
 ### Gold
-Adaugă ofertele pre și post-achiziție, magazine nelimitate, webhook-uri și mai multe țări.
+Adaugă ofertele pre și post-achiziție, până la 3 magazine, webhook-uri, chei API și mai multe țări.
 
 ### Gold Plus
-Planul complet: toate dashboard-urile din General și Analiză, conturi publicitare, sincronizare zilnică cu Helpship, asistenți AI și addon-urile avansate.
+Planul complet: magazine nelimitate, toate dashboard-urile din General și Analiză, conturi publicitare, sincronizare zilnică cu Helpship, prognoza de stoc, rapoartele prin asistentul AI și addon-urile avansate.
 
 ---
 

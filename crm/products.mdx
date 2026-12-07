@@ -1,125 +1,239 @@
 ---
 title: "Produse"
+description: "Catalogul de produse și variante: stoc, valoarea inventarului, prognoza de stoc și vânzările fiecărui produs."
 icon: "box"
 ---
 
-Pagina **Produse** este locul unde adaugi și gestionezi produsele tale. Aici poți seta **prețul unitar**, **statusul** (Activ, Testare, etc.), și defini **variantele** acestora. În plus, poți urmări **cantitățile disponibile**, **estimările stocului**, și **statusul disponibilității variantelor**.
+Pagina **Produse** este locul unde adaugi și gestionezi produsele tale și variantele lor. Aici vezi stocul fiecărei variante, valoarea inventarului și, pe planul **Gold Plus**, câte zile mai ajunge stocul și cum se vinde fiecare produs.
 
-## Statusuri disponibile
-
-Fiecare produs poate avea unul dintre următoarele statusuri:
-
-### Paused
-Produs inactiv pe care nu îl mai vinzi sau pe care l-ai testat și nu a funcționat.
-
-### Testing
-Produs în stadiul de testare. Comenzile primite pe produse cu status **Testing** nu vor intra în platforma de trimitere colete (Helpship).
-
-### Active
-Produs activ pe care încă îl vinzi și pentru care încă rulezi reclame.
-
-### Leftover
-Produs activ pentru care nu mai rulezi reclame dar încă mai ai stoc și vrei să îl vinzi în continuare ca upsell.
+O găsești în CMS: în meniul lateral al CRM-ului apasă **Deschide CMS**, apoi **Produse**. Pagina a înlocuit vechiul ecran de produse din CRM, iar link-urile vechi te duc automat aici.
 
 <Info>
-Statusul **Leftover** te ajută să identifici rapid produsele pentru care nu mai rulezi reclame dar le vinzi ca upsell sau ai încă stoc disponibil.
+Stocul nu se modifică din această pagină. El vine din Helpship, partenerul de fulfillment.
 </Info>
 
-## Gestionarea stocurilor
+## Statusuri
 
-<Note>
-Anumite părți din această funcționalitate sunt disponibile doar la planul **Gold Plus**.
-</Note>
+Fiecare produs are unul dintre aceste statusuri:
 
-### Sincronizare inventar
-
-Prin apăsarea butonului **Sync Inventory** poți sincroniza manual cantitățile produselor pe baza datelor de la centrul de fulfillment.
+| Status | Când îl folosești |
+| --- | --- |
+| **Activ** | Produsul se vinde constant și rulezi reclame pentru el. |
+| **În testare** | Testezi produsul cu reclame înainte să-l vinzi constant. |
+| **Stoc rămas** | Nu mai rulezi reclame, dar mai ai stoc și îl vinzi în continuare, de exemplu ca upsell. |
+| **Pe pauză** | Nu mai vinzi produsul sau l-ai testat și nu a funcționat. |
 
 <Warning>
-Sincronizarea nu ia în calcul cantitățile "On Order".
+Comenzile cu un produs **În testare** sau **Pe pauză** primesc statusul **Test** și nu ajung în Helpship. Vezi [Comenzi](/crm/orders).
 </Warning>
 
-### Metrici importante
+Un produs **În testare** are stocul afișat 0 și nu intră în valoarea inventarului. Produsele **Pe pauză** nu pot fi puse în pachete noi.
 
-#### Cererea medie
-Bucățile vândute în ultimele N zile ÷ N (N se setează în **Setări** → **Stoc**), fără comenzile anulate, de test sau cu eroare. Pentru o variantă adăugată mai recent, se împarte la zilele de când există.
+## Lista de produse
 
-#### Punctul de reaprovizionare
-Cantitatea la care ar trebui să comanzi stoc nou: cererea medie × timpul maxim de livrare. Include un stoc de siguranță pentru zilele cu care livrarea poate întârzia față de timpul estimat.
+### Valoarea inventarului
 
-<Info>
-Pentru a modifica numărul de zile pentru calculul cererii medii sau a punctului de reaprovizionare, mergeți la **Setari** → **Stoc** și modificați valorile aferente.
-</Info>
+Deasupra listei vezi valoarea stocului la prețul de achiziție:
 
-#### Zile rămase
-Numărul de zile până când se va epuiza stocul.
+- **Valoare totală inventar (fără TVA)**: stoc × preț unitar, pentru toate produsele, fără cele în testare.
+- **Din care produse active**: partea produselor **Activ**.
+- **Din care produse cu stoc rămas**: partea produselor **Stoc rămas**.
+- **TVA plătit**: TVA-ul plătit pe acest stoc, calculat cu cota de TVA a fiecărui produs.
 
-### Coduri de culoare pentru variante
+Un produs cu stoc, dar fără **Preț unitar**, nu intră în aceste sume. Sub ele apare câte astfel de produse ai, ca să le completezi prețul.
 
-Variantele produselor sunt colorate în funcție de statusul stocului:
+### Căutare și filtre
 
-- 🔵 **Albastru** - Produsul nu este activ
-- 🟢 **Verde** - Stoc suficient
-- 🟡 **Galben** - 1-3 zile până la atingerea punctului de reaprovizionare
-- 🔴 **Roșu** - Cantitatea disponibilă ≤ Punctul de reaprovizionare
-- ⚪ **Gri** - Varianta unui produs activ fără vânzări în perioada de calcul: nu este marcată pentru reaprovizionare, nici măcar cu stoc 0
+- Caută după nume sau SKU.
+- Filtrează după **Status** și după **Stoc** (**În stoc**, **Stoc redus**, **Fără stoc**).
 
 <Note>
-Estimările pe variantă (cerere medie, punct de reaprovizionare, zile rămase) apar pe planul **Gold Plus**. Pe celelalte planuri vezi doar cantitatea disponibilă. Analiza completă a stocului este în [Inventar produse](/crm/products-inventory).
+Lista se deschide filtrată pe produsele **Activ**. Schimbă sau șterge filtrul ca să vezi și celelalte produse.
 </Note>
 
-## Variante de produs
+### Coloane
 
-Fiecare **produs** poate avea una sau mai multe **variante**. De exemplu, dacă ai un produs care vine în 2 culori diferite, vei avea 2 SKU-uri, ceea ce înseamnă că ai 2 variante. Fiecare variantă va avea propriul SKU și ambele vor aparține aceluiași produs.
+| Coloană | Ce arată |
+| --- | --- |
+| **Produs** | Imaginea, numele și SKU-urile variantelor. |
+| **Stoc** | Stocul tuturor variantelor, cu eticheta **Stoc redus** sau **Fără stoc** când e cazul. |
+| **Cerere / zi** | Bucățile vândute pe zi de toate variantele (**Gold Plus**). |
+| **Zile rămase** | Cele mai puține zile de stoc dintre variantele care se vând (**Gold Plus**). |
+| **Preț unitar** | Prețul de achiziție al unei bucăți, fără TVA, sau **Nesetat**. |
+| **Valoare inventar** | Stocul × prețul unitar. |
+| **Status** | Statusul produsului. |
+
+Poți ordona lista după **Produs**, **Stoc**, **Cerere / zi**, **Zile rămase** și **Valoare inventar**, cu un click pe capul coloanei.
+
+Din meniul fiecărui rând poți **Adaugă variantă**, **Vezi landing pages** (dacă produsul e folosit pe vreo pagină) sau **Șterge produsul**.
+
+### Sincronizarea stocului
+
+Din meniul paginii, **Sincronizează stocul** aduce imediat cantitățile din Helpship.
+
+Pe planul **Gold Plus**, **Gestionează stocul în CRM** deschide [Inventar produse](/crm/products-inventory), cu analiza completă a stocului.
+
+## Adaugă un produs
+
+Apasă **Adaugă produs**. Ghidul are doi pași:
+
+<Steps>
+  <Step title="Produs">
+    Scrie **Nume** și alege statusul: **În testare** (îl testezi cu reclame) sau **Activ** (se vinde deja constant).
+  </Step>
+  <Step title="Prima variantă">
+    Alege **Imagine**, scrie **Variantă** (de exemplu „Negru” sau „Mărimea M”) și verifică **SKU**. Opțional, completezi **Dimensiuni și greutate** sau marchezi varianta ca **Serviciu**.
+  </Step>
+</Steps>
+
+La final apasă **Adaugă produsul**. Pe pagina produsului primești apoi link-uri rapide către **Adaugă variante** și **Adaugă landing page**.
+
+Produsul nou primește cota de TVA standard, 21%. O schimbi din secțiunea **Setări** a produsului.
+
+### SKU-ul sugerat
+
+SKU-ul se completează singur din numele produsului: „Lampă solară” devine `LAMPA-SOLARA`. Cât timp produsul este **În testare**, SKU-ul primește prefixul `TEST-`, de exemplu `TEST-LAMPA-SOLARA`. Sugestia se oprește când scrii tu SKU-ul.
+
+Reguli pentru SKU:
+
+- doar litere mari, cifre și cratime între ele (de exemplu `LAMPA-ROSU`);
+- diacriticele se elimină și spațiile devin cratime pe măsură ce scrii;
+- trebuie să fie unic printre produse și pachete.
 
 <Tip>
-Dacă produsul tău vine într-o singură culoare/mărime/variantă (un singur SKU), atunci vei avea doar o variantă.
+La o variantă nouă a unui produs care are deja variante, sugestia include și numele variantei: „Lampă” + „Roșu” devine `LAMPA-ROSU`.
 </Tip>
 
-### Cum atașezi variante
+## Pagina produsului
 
-1. După ce creezi produsul, navighează înapoi la pagina de index (vizualizarea tabelului)
-2. Apasă pe **ID-ul** acestuia (evidențiat în albastru)
-3. Acum te afli pe "pagina detaliilor" produsului
-4. Aici poți vedea butonul **Create product variant**
-5. Poți edita variantele existente
+Un click pe un produs deschide pagina lui, cu trei secțiuni: **Prezentare**, **Variante** și **Setări**. Din antet poți porni direct **Adaugă landing page** pentru acest produs.
 
-### SKU virtual (serviciu)
+### Prezentare
 
-Bifează **SKU virtual (serviciu)** pe o variantă care reprezintă un serviciu vândut cu SKU doar pentru fulfillment și factură (de exemplu asigurare sau livrare prioritară). O astfel de variantă nu are stoc fizic, așa că:
+- **Stoc pe variante**: stocul fiecărei variante și, pe **Gold Plus**, prognoza de stoc.
+- **Vânzări**: evoluția vânzărilor (**Gold Plus**, vezi mai jos).
+- **Landing pages**: primele 5 pagini care vând produsul și link-ul **Vezi toate**.
+- **Imagini**: imaginile variantelor.
+- **Inventar**: **Stoc total**, **Cost unitar** și **Valoare stoc**. Dacă prețul unitar lipsește, link-ul **Setează** te duce la setări.
+- **Rată de retur**: rata de retur a produsului (**Gold Plus**).
 
-- nu intră în valoarea stocului și în estimările de stoc;
-- nu apare în [Inventar produse](/crm/products-inventory) și în calculul stocului din [Profit](/crm/profit);
-- nu declanșează alerte de stoc scăzut.
+### Variante
 
-În lista de produse, varianta apare cu gri și eticheta **SKU virtual (serviciu)** în locul cifrelor de stoc.
+Fiecare produs are una sau mai multe variante. Dacă produsul vine în 2 culori, ai 2 variante, fiecare cu SKU-ul ei.
 
-### Dimensiuni și greutate
+<Tip>
+Dacă produsul are o singură culoare, mărime sau model, are o singură variantă.
+</Tip>
 
-Fiecare variantă are câmpurile **Lungime (cm)**, **Lățime (cm)**, **Înălțime (cm)** și **Greutate (g)**, pentru o bucată. Ele sunt folosite la volumul și greutatea stocului din tab-ul **Volum și greutate** al paginii [Inventar produse](/crm/products-inventory#volum-și-greutate).
+Tabelul arată pentru fiecare variantă **Variantă**, **SKU**, **Stoc**, **Dimensiuni** și, pe **Gold Plus**, **Cerere / zi**, **Punct reaprovizionare** și **Zile rămase**.
+
+- **Adaugă variantă** deschide un panou cu aceleași câmpuri ca în ghid.
+- Un click pe o variantă o deschide pentru editare. Stocul ei apare doar pentru citire.
+- **Șterge** scoate varianta: SKU-ul ei nu mai poate fi ales în formulare și pachete. Variantele șterse apar sub tabel, unde le poți **Restaurează**.
+
+Imaginea unei variante o încarci de pe calculator, o alegi dintre imaginile altor variante cu **Alege din existente** sau o iei dintr-un link cu **Lipește un link**. Sunt acceptate JPG, PNG, WEBP și GIF; pozele AVIF și HEIC se transformă automat în JPG.
+
+#### Serviciu
+
+Activează **Serviciu** pe o variantă fără stoc fizic, de exemplu montaj sau garanție extinsă. O astfel de variantă:
+
+- nu intră în stoc și în valoarea stocului;
+- nu intră în prognoza de stoc și în alertele de stoc;
+- nu apare în [Inventar produse](/crm/products-inventory).
+
+În liste, varianta apare cu eticheta **Serviciu** în locul cifrelor de stoc.
+
+#### Dimensiuni și greutate
+
+Fiecare variantă are, opțional, **Lungime (cm)**, **Lățime (cm)**, **Înălțime (cm)** și **Greutate (g)**, pentru o bucată. Ele sunt folosite la volumul și greutatea stocului din tab-ul **Volum și greutate** al paginii [Inventar produse](/crm/products-inventory#volum-și-greutate).
 
 <Info>
-Sincronizarea cu Helpship completează doar valorile goale; ce ai introdus tu nu este suprascris.
+Sincronizarea cu Helpship completează doar valorile goale. Ce ai introdus tu nu este suprascris.
 </Info>
 
-### Gestionarea SKU-urilor
+### Setări
 
-#### În timpul testării
+- **Nume** și **Status**.
+- **Cotă TVA**: scrii orice cotă între 0 și 100 sau alegi una dintre cotele uzuale, **21%** și **11%**. Se folosește la calculul costurilor și profitului.
+- **Preț unitar**: prețul de achiziție al unei bucăți, fără TVA, în RON. Se folosește la valoarea stocului și la profit.
 
-În timp ce testezi produsul, poți folosi orice SKU unic dorești. Îți sugerăm să-l prefixezi cu cuvântul "TEST".
+Tot aici, în **Zonă periculoasă**, găsești **Șterge produsul**.
 
-**Exemplu:** `TEST-CERCEI-AURII`
+## Prognoza de stoc
 
-#### După validarea produsului
+<Note>
+Prognoza de stoc este disponibilă pe planul **Gold Plus**. Pe celelalte planuri vezi doar stocul.
+</Note>
 
-Să presupunem că produsul tău a fost un succes, l-ai comandat, partenerul logistic ți-a dat un SKU pentru el și acum te pregătești să-l vinzi.
+Pentru fiecare variantă vezi:
 
-**Primul lucru pe care ar trebui să-l faci:**
+- **Cerere / zi**: bucățile vândute în ultimele N zile ÷ N, fără comenzile anulate, de test sau cu eroare. N se setează în [Setări → Stoc](/crm/settings#stoc).
+- **Punct reaprovizionare**: cantitatea la care ar trebui să comanzi stoc nou. Este cererea pe zi × timpul maxim de livrare, deci include un stoc de siguranță pentru zilele de întârziere.
+- **Zile rămase**: în câte zile se termină stocul la cererea actuală. O variantă fără vânzări apare cu „—” sau **Fără vânzări**.
 
-1. **Schimbă fiecare SKU al variantei** cu cel nou pe care l-ai primit de la partenerul logistic
-2. Setează **statusul produsului** pe **Active**
-3. Asigură-te că SKU-urile sunt disponibile în Helpship
+La produsele **Activ**, zilele rămase sunt colorate când trebuie să comanzi:
+
+| Etichetă | Când |
+| --- | --- |
+| **Pe terminate** (galben) | Stocul ajunge la punctul de reaprovizionare în zilele de alertă din [Setări → Stoc](/crm/settings#stoc). |
+| **De comandat** (roșu) | Stocul a ajuns la punctul de reaprovizionare sau mai are cel mult o zi până acolo. |
+| **Fără stoc** (roșu) | Stocul este 0. |
+
+<Note>
+O variantă fără vânzări în perioada de calcul nu este marcată niciodată ca **De comandat**, nici măcar cu stoc 0.
+</Note>
+
+## Vânzările produsului
+
+<Note>
+Cardurile **Vânzări** și **Rată de retur** sunt disponibile pe planul **Gold Plus**.
+</Note>
+
+### Vânzări
+
+Graficul arată bucățile vândute pe zi, împărțite pe variante. Alegi perioada: **7z**, **14z**, **30z** (implicit), **60z**, **90z** sau **Tot**. La **Tot**, bucățile sunt grupate pe luni.
+
+Deasupra graficului vezi totalul bucăților vândute și, la perioadele în zile, media pe zi. La un produs cu mai multe variante, lista **Cererea pe variante** arată câte bucăți și ce procent din total a vândut fiecare variantă, inclusiv variantele șterse care s-au vândut în perioadă.
+
+Se numără bucățile din toate comenzile, fără cele anulate, de test sau cu eroare.
+
+### Rată de retur
+
+Rata de retur = comenzi returnate ÷ comenzi finalizate (plătite sau returnate), pentru comenzile trimise la livrare. Vezi două rate:
+
+- pentru ultimele 30 de zile, care se termină acum 7 zile, ca majoritatea comenzilor să fie deja finalizate;
+- de la început până la aceeași zi.
+
+Sub fiecare rată vezi din ce s-a calculat, de exemplu „4 returnate din 20 finalizate (16 plătite)”. Comenzile încă pe drum (confirmate) nu intră în rată și sunt afișate separat.
+
+## Produse șterse
+
+Când ștergi un produs, se șterg și variantele lui. Landing page-urile care îl folosesc nu se modifică.
+
+Produsele șterse apar în tab-ul **Șterse** de deasupra listei. Le poți deschide și le poți **Restaurează** oricând, din listă sau din pagina produsului.
+
+## Gestionarea SKU-urilor
+
+### În timpul testării
+
+Cât timp testezi produsul, folosește SKU-ul sugerat cu prefixul `TEST-`, de exemplu `TEST-CERCEI-AURII`.
+
+### După validarea produsului
+
+Când produsul a mers bine, l-ai comandat și partenerul logistic ți-a dat SKU-ul lui:
+
+<Steps>
+  <Step title="Schimbă SKU-ul fiecărei variante">
+    În secțiunea **Variante**, deschide fiecare variantă și scrie SKU-ul primit de la partenerul logistic.
+  </Step>
+  <Step title="Treci produsul pe Activ">
+    În secțiunea **Setări**, schimbă **Status** pe **Activ**.
+  </Step>
+  <Step title="Verifică SKU-urile în Helpship">
+    Asigură-te că SKU-urile există în Helpship.
+  </Step>
+</Steps>
 
 <Warning>
-Este esențial să actualizezi SKU-urile înainte de a trece produsul în status Active pentru a evita erorile de sincronizare cu Helpship.
+Actualizează SKU-urile înainte să treci produsul pe **Activ**, ca să eviți erorile de sincronizare cu Helpship.
 </Warning>

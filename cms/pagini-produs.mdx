@@ -1,478 +1,274 @@
 ---
-title: "Pagini produs"
+title: "Pagini de produs"
+description: "Editorul de conținut al unui landing page: texte, imagini, secțiuni, recenzii, produse similare, publicare și vizibilitate."
 icon: "box-dollar"
 ---
 
-Secțiunea **Pagini produs** permite crearea și administrarea paginilor de produs (landing page-uri).
+Pe un magazin de tip **Site Startscale**, fiecare landing page are două părți:
 
-Din această secțiune se pot:
+- partea comercială: oferta, prețurile, formularul de comandă, upsell-urile, recenziile din widget și tracking-ul. Le găsești în [Landing pages](/crm/landing-pages).
+- conținutul: textele, imaginile și secțiunile pe care le vede clientul. Le construiești în editorul de conținut, descris pe această pagină.
 
-- crea pagini de produs noi
-- edita pagini existente
-- duplica pagini existente
-- publica / ascunde pagini
-- controla vizibilitatea paginilor (vizibil, ascuns, sau categorie)
-- seta prețul afișat și prețul tăiat
-- încărca materiale media specifice produsului prezentat
-- adăuga secțiuni (imagini, texte, beneficii, etc.)
-- adăuga întrebări și răspunsuri pentru secțiunea de întrebari frecvente
+Ambele părți sunt pe același landing page. Nu mai ai de creat o pagină separată sau de potrivit linkul în două aplicații.
 
-**Aceasta este una dintre cele mai importante secțiuni ale platformei.**
+## Unde găsești editorul
 
-## Creare pagină produs
+Deschide CMS-ul (în meniul CRM-ului apasă **Deschide CMS**) și alege una dintre variante:
 
-Pentru a crea o pagină de produs (Landing Page), click pe butonul verde din cardul "Crează o pagină de produs nouă" ce se afla pe pagina principală din panoul de administrare.
+- **Landing pages** → deschide pagina → secțiunea **Conținut**;
+- **Landing pages** → meniul paginii din listă → **Construiește pagina**;
+- **Magazine** → alege magazinul → **Site** → **Pagini de produs**: aceeași listă, doar cu paginile magazinului.
 
-<Frame>
-  ![Butonul pentru crearea unei pagini de produs noi](/images/create-product-page-button.png)
-</Frame>
-
----
-
-## Vizibilitate pagină produs
-
-Fiecare pagină de produs are un **badge colorat** care indică vizibilitatea sa și un buton **Vizibilitate** în meniul de acțiuni pentru a schimba setarea.
-
-### Opțiuni de vizibilitate
-
-**Vizibil** (badge verde)
-- Pagina apare pe homepage-ul magazinului
-- Clienții pot accesa pagina direct de pe pagina principală
-- Aceasta este setarea implicită pentru paginile noi
-
-**Ascuns** (badge gri)
-- Pagina nu apare nicăieri pe site
-- Pagina poate fi accesată doar prin link direct
-- Util pentru pagini în lucru sau campanii speciale
-
-**Doar în categorie** (badge albastru)
-- Pagina va apărea doar în pagina de categorie (funcționalitate viitoare)
-- Momentan, această opțiune nu afișează pagina pe homepage
-- Această funcționalitate va fi extinsă în viitor
+Editorul se deschide pe tot ecranul. Butonul cu săgeată din stânga sus te duce înapoi la landing page.
 
 <Info>
-Pentru a schimba vizibilitatea unei pagini:
-1. Click pe butonul **⋮** (trei puncte) din card-ul paginii
-2. Selectează **Vizibilitate**
-3. Alege opțiunea dorită din modal
-4. Confirmă schimbarea
+Editorul există doar pentru paginile unui magazin de tip **Site Startscale**. Ai nevoie de permisiunea **Editează site-ul (CMS)**. Un landing page șters trebuie restaurat înainte să-i editezi conținutul.
 </Info>
 
+O pagină nouă pornește cu textele setate în **Aspect** → **Texte pentru paginile noi** (avantajele de lângă preț, bannerul pentru comenzi telefonice, separatoarele, îndemnul final și avantajele din subsol). Detalii în [Aspect](/cms/design).
+
+## Cum arată editorul
+
+Editorul are trei zone:
+
+1. **Secțiunile paginii**, în stânga. Grupul **Conținut** urmează ordinea paginii, de sus în jos. Grupul **Pagină** are setările întregii pagini.
+2. Câmpurile secțiunii alese, la mijloc.
+3. **Previzualizare**, în dreapta. Se actualizează pe loc, pe măsură ce scrii.
+
+În bara de sus găsești:
+
+- starea salvării: **Salvat**, **Modificări nesalvate** sau **Se salvează…**;
+- dispozitivul previzualizării: **Desktop**, **Tabletă** sau **Telefon**;
+- **Vezi live**, care deschide pagina de pe site (doar după ce o publici);
+- comutatorul de publicare (**Publicată** / **Ciornă**);
+- **Salvează**.
+
+Un singur **Salvează** păstrează tot: conținutul și categoriile. Poți salva și cu Ctrl + S (Cmd + S pe Mac). Dacă vrei să pleci cu modificări nesalvate, editorul te întreabă înainte.
+
 <Tip>
-Folosește opțiunea **Ascuns** pentru a pregăti pagini noi fără să le afișezi clienților până când sunt gata. Odată finalizate, schimbă vizibilitatea la **Vizibil** pentru a le afișa pe homepage.
+Trage de marginea dintre câmpuri și previzualizare ca să schimbi lățimea previzualizării. Dublu clic pe margine o readuce la normal. Pe ecranele mai mici, comuți între **Editare** și **Previzualizare** din bara de sus.
 </Tip>
 
----
+În previzualizare, formularul de comandă și widgetul de recenzii apar ca spații rezervate („Formularul de comandă apare aici”). Pe site, în locul lor apar formularul și recenziile reale.
 
-## Setări pagină produs
+### Lucruri valabile în toate secțiunile
 
-### I. Produs
+- O secțiune cu comutatorul **Pe pagină** se poate ascunde fără să-i ștergi conținutul.
+- Elementele unei liste (imagini, beneficii, întrebări...) se reordonează cu **Mută mai sus** și **Mută mai jos** și se șterg cu **Elimină**.
+- Un câmp cu limită de caractere arată numărul de caractere folosite. Dacă un text e prea lung, editorul îl marchează și nu salvează până îl scurtezi.
 
-Această secțiune permite configurarea **detaliilor principale ale produsului, prețurilor și slug-ului paginii**.
+## Produs
 
-În această zonă poți seta:
+**Numele produsului** este titlul mare al paginii. Câmpul este obligatoriu. Nu îl confunda cu **Nume** din setările landing page-ului, care apare doar în CRM și în rapoarte.
 
-- **Numele produsului**
-- **Slug-ul paginii**
-- **Prețul afișat**
-- **Prețul vechi (tăiat / reducere)**
-- **Denumire valută (monedă)**
-- **Procentul de reducere**
-- **Numărul de telefon pentru comenzi (dacă este cazul)**
+**Prețuri** arată **Preț**, **Preț vechi** și **Reducere**, în moneda magazinului. Nu le poți schimba aici: vin din oferta landing page-ului. Ca să le modifici, apasă **Modifică în Ofertă**.
 
-**Slug-ul** reprezintă partea din URL a paginii produsului (de exemplu: `site.ro/produs-nume`).\
-Slug-ul trebuie să fie **unic**, deoarece identifică pagina produsului în sistem și este folosit pentru generarea link-ului către landing page.
-
-⚠️ **ATENȚIE**: Pentru ca formularul de comandă să fie afișat corect pe site, este necesar ca **slug-ul** Landing Page-ului (pagina produs) din **CMS** (aplicația curentă) să coincidă cu exactitate cu slug-ul Landing Page-ului creat în aplicația principală - **CRM**.
-
-Informațiile introduse aici vor fi folosite în secțiunile paginii unde apar titlul produsului, prețul, oferta și link-ul paginii.
+Când prețul tăiat este egal cu prețul unei bucăți (sau mai mic), prețul vechi și etichetele de reducere nu se afișează.
 
 <Warning>
-**Prețul afișat** și **prețul tăiat** din CMS sunt doar informative. Clientul plătește prețurile din formularul de comandă, setate pe landing page-ul din [CRM](/crm/landing-pages). Când schimbi prețul într-o aplicație, actualizează-l și în cealaltă.
+Prin lege, prețul tăiat trebuie să fie cel mai mic preț la care ai vândut produsul în ultimele 30 de zile dinaintea reducerii.
 </Warning>
 
-### II. Media
+## Galerie și preț
 
-Această secțiune permite **încărcarea, gestionarea și utilizarea imaginilor și videoclipurilor** folosite în pagina de prezentare.
+Secțiunea acoperă partea de sus a paginii, primul ecran pe care îl vede clientul.
 
-În această zonă poți:
+| Câmp | Ce face |
+| --- | --- |
+| **Imagini** | Galeria produsului. Prima imagine apare și în catalog. |
+| **Etichete lângă preț** | Etichete scurte, de exemplu „Transport gratuit” sau „Stoc limitat”. La **Culoare** alegi **Secundară**, **Principală**, **Închis** (din paleta paginii) sau **Personalizat** (fundal și text alese de tine). |
+| **Linie de informații** | Un rând scurt, de exemplu „Peste 3.000 de clienți mulțumiți”. |
+| **Avantaje lângă preț** | Lista scurtă de sub butonul de comandă, fiecare cu iconița ei. |
+| **Buton de comandă** | **Textul butonului**, cel mult 60 de caractere. Gol înseamnă „Comandă acum!”. |
+| **Banner comenzi telefonice** | **Telefon pentru comenzi**, **Text principal** și **Text secundar**. Fără număr de telefon, bannerul nu apare. |
+| **Insignă specială** | O imagine sub zona de preț, de exemplu o garanție sau o ofertă. Este oprită implicit. |
 
-- **Încărca imagini și videoclipuri** (JPG, PNG, WebP, MP4)
-- Vedea toate fișierele media încărcate
-- **Copia rapid link-ul (URL)** al unei imagini pentru a o folosi în secțiunile paginii
-- Gestiona materialele vizuale ale produsului (poze, bannere, videoclipuri)
+## Blocuri de conținut
 
-Este biblioteca de fișiere media din care alegi imaginile și videoclipurile pentru landing page.
+Corpul paginii, în ordinea în care apare pe site.
 
-### III. Culori
+### Beneficii
 
-Această secțiune permite **personalizarea culorilor brandului și ale paginii**, astfel încât landing page-ul să se potrivească cu identitatea vizuală a magazinului.
+O bandă cu iconițe, sub galerie. Poți avea cel mult 3 beneficii, fiecare cu un text de cel mult 35 de caractere. Sub ele poți scrie un **Text sub beneficii**, de cel mult 100 de caractere.
 
-Aici poți seta:
+### Separatoare de secțiune
 
-- Culorile principale ale brandului
-- Culorile pentru prețuri (reducere / preț normal)
-- Culorile pentru butoane, elemente accent și badge-uri
-- Culori secundare precum gri sau galben
+Mesaje scurte, cu iconiță, între secțiunile paginii. Poți avea cel mult 3. Locul lor depinde de poziția din listă:
 
-Aceste culori vor fi folosite automat în toată pagina pentru butoane, texte, etichete, prețuri și alte elemente vizuale.
+1. primul apare după beneficii;
+2. al doilea apare înainte de formularul de comandă;
+3. al treilea apare după formularul de comandă.
 
-**ℹ️ Culorile din această secțiune vor fi precompletate în baza setărilor generale la nivel de magazin.**
+Pentru fiecare alegi textul, iconița și **Poziția iconiței** (**Stânga** sau **Dreapta**).
 
-### IV. Hero
+### Imagine și text
 
-O **secțiune hero** este **prima secțiune mare din partea de sus a unui site web**, vizibilă imediat când intri pe pagină, fără să dai scroll. Este zona principală care atrage atenția utilizatorului.
+Blocuri cu imagine și text care alternează stânga-dreapta. Fiecare bloc are:
 
-In această secțiune clientul poate regăsi instant, din primul ecran, fară a mai da scroll următoarele informații:
+- **Arată blocul**, ca să-l ascunzi fără să-l ștergi;
+- **Imagine sau clip**, opțional (fără imagine, textul ocupă toată lățimea);
+- **Titlu**;
+- **Text**, un text formatat.
 
-- Denumirea produsului
-- Prețul produsului
-- Imaginea principală sau galeria de imagini
-- Buton de acționare (CTA) cu link către formularul de comandă
-- Informații adiționale ce trebuie să iasă cât mai devreme în evidență
+Textul unui bloc poate avea îngroșat, cursiv, subliniat, tăiat, liste, linkuri, blocuri de cod și aliniere. Imaginea blocului se alege din câmpul **Imagine sau clip**, nu din text.
 
-### V. Conținut
+### Buton de comandă
 
-#### Attention Grabbers
+Un buton care duce la formularul de comandă, sub blocurile cu imagine și text. **Textul butonului** are cel mult 60 de caractere.
 
-Această secțiune permite adăugarea unor **mesaje scurte de tip alertă / beneficii / notificări**, care atrag atenția utilizatorilor și evidențiază avantajele produsului sau ale magazinului.
+### Specificații și Conținutul pachetului
 
-Pentru fiecare attention grabber poți seta:
+**Specificații** este o listă de perechi **Caracteristică** / **Valoare** (de exemplu Material / Aluminiu).
 
-- **Iconița**
-- **Textul mesajului**
-- **Poziția iconiței** (stânga sau dreapta)
+**Conținutul pachetului** listează ce primește clientul în colet (de exemplu „1 × lampă solară”). Clientul știe exact ce primește, așa că pui mai puține întrebări la telefon și ai mai puține retururi.
 
-Aceste mesaje sunt folosite de obicei pentru lucruri precum:
+## Recenzii
 
-- livrare rapidă
-- garanție / retur
-- stoc limitat
-- persoane care vizionează produsul
-- oferte speciale
+### Afișare
 
-**Rolul acestei secțiuni este să crească încrederea și conversia prin evidențierea rapidă a beneficiilor importante.**
+**Poziția pe pagină** poate fi **După formularul de comandă** (implicit), **Înainte de formularul de comandă** sau **Ascunse**.
 
-#### Beneficii Produs
+**Ce recenzii arăți** are două variante:
 
-Această secțiune permite adăugarea **beneficiilor principale ale produsului** care vor fi afișate pe pagina de prezentare.
+- **Recenziile landing page-ului**: widgetul de recenzii în stil Facebook. Le gestionezi în secțiunea **Recenzii** a landing page-ului (linkul **Mergi la Recenzii**). Detalii în [Landing pages](/crm/landing-pages).
+- **Recenzii scrise aici**: recenzii pe care le scrii în editor, doar pentru această pagină.
 
-În această zonă poți:
+La **Recenziile landing page-ului** poți alege și **Sursa recenziilor**. Implicit sunt recenziile acestui landing page. Poți folosi și recenziile altui landing page, chiar și din alt magazin. Caută-l după nume, adresă sau magazin.
 
-- Adăuga un **text suplimentar** (descriere, prezentare sau text promoțional)
-- Adăuga până la **3 beneficii**, fiecare cu: **→ Icon → Text (label)**
-- Schimba ordinea beneficiilor sau le poți șterge
+<Note>
+O pagină mutată din CMS-ul vechi poate folosi încă o **Adresă de widget personalizată**. Alege un landing page la **Sursa recenziilor** ca s-o înlocuiești. Detalii în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+</Note>
 
-Beneficiile sunt folosite pentru a evidenția rapid avantajele produsului, de exemplu:
-
-- ușor de folosit
-- livrare rapidă
-- material premium
-- garanție
-- economisire de timp/bani
-
-**Această secțiune ajută utilizatorii să înțeleagă rapid de ce produsul este util și valoros.**
-
-#### Blocuri de conținut
-
-Această secțiune permite crearea unor **blocuri de conținut cu imagini și text**, folosite pentru prezentarea detaliată a produsului, a beneficiilor sau a modului de utilizare.
-
-Pentru fiecare bloc de conținut poți adăuga:
-
-- **Imagine sau video**
-- **Titlu (Heading)**
-- **Paragrafe de text**
-- Poți adăuga mai multe paragrafe
-- Poți schimba ordinea blocurilor sau le poți ascunde
-
-Aceste blocuri sunt folosite de obicei pentru:
-
-- descrierea produsului
-- prezentarea beneficiilor
-- explicații despre cum se folosește produsul
-- comparații înainte/după
-- informații detaliate
-
-**Această secțiune te ajută să construiești conținutul principal al paginii de vânzare.**
-
-#### Specificații
-
-Această secțiune permite adăugarea **specificațiilor tehnice și detaliilor produsului**, sub formă de listă cu etichete și valori.
-
-În această zonă poți:
-
-- Adăuga specificații (ex: Material, Dimensiuni, Greutate, Culoare, Putere etc.)
-- Pentru fiecare specificație setezi: **→ Label** – numele specificației, **→ Valoare** – descrierea specificației
-- Poți adăuga mai multe specificații, le poți reordona sau șterge
-- Poți afișa sau ascunde secțiunea din pagină
-
-**Această secțiune este folosită pentru a afișa informațiile tehnice ale produsului într-un mod clar și organizat.**
-
-#### Conținutul pachetului
-
-Această secțiune permite listarea **produselor sau accesoriilor incluse în pachet**, astfel încât clientul să știe exact ce primește la comandă.
-
-În această zonă poți:
-
-- Adăuga elementele incluse în pachet
-- Adăuga mai multe produse sau componente
-- Schimba ordinea elementelor sau le poți șterge
-- Afișa sau ascunde secțiunea din pagină
-
-Exemple de conținut pachet:
-
-- 1 × Produs principal
-- 1 × Cablu USB
-- 1 × Manual utilizare
-- 1 × Cutie transport
-
-**Această secțiune ajută la clarificarea conținutului comenzii și reduce întrebările sau retururile.**
-
-#### Secțiunea de apel la acțiune din josul paginii (Bottom CTA)
-
-Această secțiune permite configurarea **mesajului de apel la acțiune (CTA) de la finalul paginii**, unde utilizatorul este încurajat să plaseze comanda.
-
-În această zonă poți seta:
-
-- **Titlul principal (CTA Heading)** – mesajul principal de vânzare
-- **Textul principal (Primary Text)** – explicație sau mesaj de urgență
-- **Textul secundar (Secondary Text)** – ofertă limitată, bonusuri, urgență etc.
-
-Această secțiune apare de obicei la finalul paginii și are rolul de a:
-
-- încuraja utilizatorul să comande
-- crea sentiment de urgență
-- crește rata de conversie
-
-**Este ultima secțiune cu buton de către formularul de comandă din pagină.**
-
-#### Avantaje principale (USPs) din josul paginii
-
-Această secțiune permite adăugarea **avantajelor principale (USP – Unique Selling Points)** care apar în partea de jos a paginii, de obicei sub formularul de comandă sau la finalul paginii.
-
-Pentru fiecare USP poți seta:
-
-- **Icon**
-- **Titlu (Heading)**
-- **Descriere**
-- Poți adăuga mai multe USP-uri, le poți reordona sau șterge
-- Poți afișa sau ascunde secțiunea
-
-Exemple de USP-uri:
-
-- Livrare rapidă
-- Plată la livrare
-- Retur 14 zile
-- Garanție
-- Suport clienți
-- Calitate premium
-
-**Această secțiune are rolul de a crește încrederea clientului și de a elimina ultimele obiecții înainte de cumpărare.**
-
-### VI. FAQ - Întrebări frecvente
-
-Această secțiune permite adăugarea **întrebărilor frecvente și a răspunsurilor** despre produs, livrare, plată sau garanție.
-
-În această zonă poți:
-
-- Adăuga întrebări și răspunsuri (FAQ)
-- Afișa sau ascunde secțiunea din pagină
-
-Secțiunea FAQ ajută clienții să găsească rapid răspunsuri la întrebările comune și poate crește rata de conversie.
-
-### VII. Recenzii
-
-Această secțiune permite gestionarea **recenziilor produsului** care vor fi afișate pe landing page pentru a crește încrederea clienților și rata de conversie.
-
-#### Setări recenzii
-
-**Sursă recenzii** - Alege de unde provin recenziile afișate pe pagină:
-
-**Widget extern**
-- Folosește widget-ul de recenzii creat în **CRM** (Facebook-style)
-- Recenziile sunt gestionate din aplicația principală CRM
-- Widget-ul se încarcă dintr-un URL personalizat
-- Ideal pentru sincronizare cu recenziile din CRM
-
-**Recenzii CMS**
-- Adaugă și gestionează recenzii direct din CMS
-- Control complet asupra recenziilor afișate pe această pagină
-- Recenzii independente pentru fiecare landing page
-- Ideal pentru recenzii personalizate per produs
-
-<Info>
-**Widget extern** este recomandat dacă ai deja recenzii create în CRM și vrei să le afișezi pe landing page. **Recenzii CMS** este util dacă vrei să gestionezi recenzii separate pentru fiecare produs direct din CMS.
-</Info>
-
-#### Configurare Widget extern
-
-Dacă alegi **Widget extern**, configurează:
-
-**Poziție secțiune:**
-- Selectează unde să apară secțiunea de recenzii pe pagină
-- Opțiuni: După formular checkout, După hero section, etc.
-
-**Număr recenzii afișat:**
-- Setează câte recenzii să fie vizibile în hero section și în secțiunea de recenzii
-- Acest număr controlează câte recenzii se încarcă din widget
-
-**URL widget recenzii personalizat:**
-- URL-ul către widget-ul de recenzii din CRM
-- Câmpul este read-only când sursa este setată pe "Recenzii CMS"
-
-<Tip>
-Poți genera URL-ul widget-ului din CRM accesând pagina de landing page și copiind link-ul către secțiunea de recenzii.
-</Tip>
-
-#### Gestionare Recenzii CMS
-
-Dacă alegi **Recenzii CMS**, poți adăuga și gestiona recenzii direct din această secțiune:
-
-**Adăugare recenzie nouă:**
-
-1. Click pe **"Adaugă recenzie"** în secțiunea "Recenzii CMS"
-2. Completează câmpurile:
-   - **Nume client** - Numele persoanei care lasă recenzia
-   - **Timestamp** - Data recenziei (ex: "acum 1 zi", "acum 2 săptămâni")
-   - **Stele (1-5)** - Rating-ul produsului de la 1 la 5 stele
-   - **Hearts** - Număr de reacții/aprecieri (hearts) pentru recenzie
-   - **Avatar URL** - Link către imaginea de profil a clientului (opțional)
-   - **Text recenzie** - Conținutul recenziei (max 5000 caractere)
-   - **Imagini recenzie** - Poți adăuga imagini la recenzie (opțional)
-
-3. Click pe **"Salvează"** pentru a adăuga recenzia
+**Număr de recenzii afișat** apare lângă stelele de sub preț („N recenzii verificate”) și în secțiunea de recenzii. Lasă câmpul gol dacă nu ai un număr real: rândul nu se mai afișează.
 
 <Warning>
-Recenziile adăugate în **Recenzii CMS** sunt specifice acestei pagini de produs și nu vor apărea pe alte landing pages.
+Numărul și mențiunea „verificate” trebuie să fie adevărate. Legea îți cere să spui dacă și cum verifici că recenziile vin de la clienți care au cumpărat produsul.
 </Warning>
 
-#### Afișare recenzii pe landing page
+### Recenzii scrise aici
 
-Recenziile apar pe landing page în funcție de configurare:
+Apasă **Adaugă recenzie** și completează:
 
-**Pentru Widget extern:**
-- Widget-ul se încarcă la poziția selectată
-- Afișează numărul de recenzii configurat
-- Design Facebook-style din CRM
+- **Nume client** și **Oraș** (butonul **Alt oraș** propune un alt oraș);
+- **Când**, de exemplu „acum 2 zile”;
+- **Stele** și **Reacții**;
+- **Recenzie**, textul recenziei;
+- **Poză de profil** și **Poze în recenzie**, opționale.
 
-**Pentru Recenzii CMS:**
-- Recenziile apar în ordinea adăugării
-- Fiecare recenzie afișează: avatar, nume, timestamp, stele, text, imagini (dacă există)
-- Hearts-urile sunt afișate ca număr de aprecieri
+Pozele recenziilor se încarcă separat de imaginile paginii, în recenziile paginii din [Media](/cms/media).
 
-<Tip>
-**Recomandări pentru recenzii:**
-- Adaugă **5-10 recenzii** pentru credibilitate optimă
-- Folosește **recenzii autentice** cu detalii specifice produsului
-- Include **imagini în recenzii** pentru impact vizual mai mare
-- Variază **rating-ul** (nu doar 5 stele) pentru autenticitate
-- Actualizează **timestamp-urile** să fie recente ("acum 2 zile", "acum 1 săptămână")
-</Tip>
+## Produse similare
 
-### VIII. Setări
+Un carusel cu alte produse publicate ale magazinului. Secțiunea este oprită implicit: pornește comutatorul **Pe pagină** ca s-o afișezi.
 
-Această secțiune permite configurarea informațiilor de bază ale paginii de prezentare (landing page), inclusiv identitatea vizuală și datele de contact ale magazinului.
+- **Poziția pe pagină**: **După zona de preț**, **Înainte de întrebări** (implicit) sau **După întrebări**.
+- **Ascunde când vizitatorul vine din alt produs**: așa nu trimiți vizitatorul înapoi de unde a venit.
+- **Produse**: bifează produsele dorite. Lista arată doar landing page-urile publicate ale magazinului.
 
-Include setări precum:
+Fiecare card din carusel arată imaginea, titlul, prețul și, dacă există reducere, prețul vechi.
 
-- **URL-ul magazinului**
-- **Logo-ul afișat**
-- **Date de contact** (telefon și email)
-- **Programul de funcționare**
-- Opțiunea de a activa un **buton CTA fix (sticky)** pe pagină
-
-Este zona principală unde definești informațiile esențiale vizibile pentru utilizatori.
-
-**ℹ️ Majoritatea informațiilor din acestă secțiune vor fi precompletate în baza setărilor generale la nivel de magazin.**
-
-### IX. Produse similare
-
-Această secțiune permite adăugarea și gestionarea **produselor similare** care vor fi afișate într-un carousel la finalul paginii de produs.
-
-#### Funcționalitate
-
-Produsele similare apar într-un **carousel infinit** cu următoarele caracteristici:
-
-**Design carousel:**
-- **3 carduri vizibile** simultan (stânga, centru, dreapta)
-- **Card central** - dimensiune completă (280-320px) cu toate detaliile produsului
-- **Carduri laterale** - preview-uri cu opacitate redusă (50%)
-- **Navigare** cu butoane săgeți (stânga/dreapta) în partea de jos
-- **Responsive** - optimizat pentru ecrane de la 375px în sus
-
-**Elemente afișate pe fiecare card:**
-- Imagine sau videoclip produs
-- Nume produs
-- Preț
-- Preț vechi (dacă există)
-- Buton "Vezi"
-
-**Navigare inteligentă:**
-- Click pe un produs similar deschide landing page-ul acelui produs
-- URL-ul include parametrul `?navigated_from={slug-produs-curent}` pentru tracking
-- Carousel-ul se actualizează automat cu produsele similare ale noului produs
-
-#### Configurare în admin
-
-Pentru a adăuga produse similare:
-
-1. Accesează secțiunea **"Produse similare"** din pagina edit a paginii de produs (Landing Page)
-2. Selectează produsele dorite din lista de landing pages disponibile
-
-<Info>
-Produsele similare pot fi orice alte landing pages create în magazin. Nu există restricții - poți adăuga produse din aceeași categorie, produse complementare, sau produse cu prețuri similare.
-</Info>
+Când vizitatorul deschide un produs din carusel, jos pe ecran apare bara „Vizualizezi un produs similar”, cu numele produsului inițial și butonul **Înapoi la produsul inițial**. Cât timp bara e afișată, butonul fix de comandă nu apare.
 
 <Tip>
-**Recomandări pentru produse similare:**
-- Adaugă **3-6 produse** pentru un carousel echilibrat
-- Alege produse din **aceeași categorie** sau cu **caracteristici similare**
+3-6 produse fac un carusel echilibrat. Alege produse din aceeași categorie sau produse complementare.
 </Tip>
 
-### X. JSON
+## Final de pagină
 
-Această secțiune permite **exportul, importul și editarea structurii paginii de landing în format JSON**.
+| Bloc | Ce conține |
+| --- | --- |
+| **Întrebări frecvente** | Perechi **Întrebare** / **Răspuns**. Apasă **Adaugă întrebare** pentru fiecare. |
+| **Îndemn final** | Ultimul buton de comandă, înainte de subsol: **Titlu**, **Text principal**, **Textul butonului** și **Text secundar** (apare sub buton). |
+| **Avantaje din subsol** | Avantaje cu **Iconiță**, **Titlu** și **Descriere** (de exemplu livrare rapidă, plată la livrare, retur în 14 zile). |
+| **Buton fix de comandă** | **Arată butonul fix pe telefon**: butonul rămâne jos pe ecran până la formularul de comandă. |
 
-În această zonă poți:
+## Setările paginii
 
-- Introduce un **JSON schema** existent pentru a importa rapid o pagină
-- Vedea **preview-ul configurației curente**
-- Copia schema JSON pentru backup sau duplicarea paginii
-- Importa setările unei alte pagini fără să configurezi totul manual
+### Categorii
 
-Această secțiune este utilă pentru **backup, duplicare pagini, migrare sau editare avansată a configurației landing page-ului**.
+Bifează categoriile în care apare produsul în catalogul magazinului. Dintre ele alegi **Categoria principală**, care apare în traseul de navigare al produsului („Acasă › Categorie › Produs”).
+
+Dacă magazinul nu are încă categorii, editorul îți arată linkul **Adaugă o categorie**. Detalii în [Categorii](/cms/categorii).
+
+### Culori
+
+Implicit, pagina folosește culorile magazinului din **Aspect** (comutatorul **Folosește culorile magazinului**). Când culorile magazinului se schimbă, se schimbă și pe pagină.
+
+Oprește comutatorul ca pagina să aibă culorile ei. Poți porni de la o paletă gata făcută sau poți schimba culorile una câte una. Când treci cu mouse-ul peste o culoare, previzualizarea îți arată unde e folosită. Culorile formularului de comandă fac parte tot din paleta paginii. Detalii în [Aspect](/cms/design).
+
+### Avansat
+
+- **Exportă conținutul** → **Copiază JSON**: copiază tot conținutul paginii, ca să-l refolosești în altă pagină.
+- **Importă conținut**: lipește conținutul copiat din altă pagină și apasă **Aplică**. Importul înlocuiește tot conținutul din editor. Salvează ca să-l păstrezi.
+
+## Imaginile paginii
+
+Lângă fiecare câmp de imagine ai butonul **Alege**, care deschide **Alege din Media**. Fereastra are trei taburi:
+
+- **Generale**: fișierele comune ale magazinului (logo, bannere...);
+- **Această pagină**: fișierele încărcate pentru pagina pe care o editezi;
+- **Toate fișierele**: toate fișierele magazinului.
+
+Poți încărca un fișier nou direct din fereastră, cu **Încarcă fișiere** sau prin tragere. Fișierele încărcate dintr-un câmp al paginii ajung în pagina aceasta. Pozele din recenzii ajung în recenziile paginii.
+
+Poți și lipi direct adresa unei imagini în câmp. **Golește** scoate imaginea din câmp, fără s-o ștergi din bibliotecă. Formate, limite și optimizare: vezi [Media](/cms/media).
+
+## Publicare și vizibilitate
+
+### Publicare
+
+O pagină nouă este o ciornă. Clienții nu o văd până o publici.
+
+Poți publica din două locuri:
+
+- din editor, cu comutatorul din bara de sus (**Ciornă** → **Publicată**). Dacă ai modificări nesalvate, ele se salvează odată cu publicarea, ca pe site să ajungă exact ce vezi;
+- din pagina landing page-ului: apasă eticheta de stare de lângă titlu și alege **Publică pagina** sau **Treci pagina în ciornă**.
+
+În pagina landing page-ului, o pagină care nu a fost încă construită are eticheta **Fără conținut**. De acolo nu o poți publica: meniul etichetei te trimite la **Construiește pagina**.
+
+### Unde apare
+
+O pagină publicată poate apărea în catalogul magazinului sau nu. Schimbi asta din eticheta de stare a landing page-ului, la **Unde apare**:
+
+- **În catalog** (implicit): apare în lista de produse a magazinului.
+- **Doar cu link**: nu apare în catalog. Ajungi la ea doar din reclame sau cu linkul.
+- **Doar în categorie**: apare doar pe pagina categoriei ei.
+
+<Tip>
+Folosește **Doar cu link** pentru paginile de test sau pentru campaniile pe care vrei să le vadă doar cei care vin din reclame.
+</Tip>
+
+### Linkul paginii
+
+Linkul (adresa) paginii se schimbă din secțiunea **Setări** a landing page-ului, nu din editor. Schimbarea linkului mută pagina la o adresă nouă, iar linkul vechi din reclame nu mai merge. Detalii în [Landing pages](/crm/landing-pages).
+
+Când duplici un landing page, conținutul paginii se copiază și el, ca ciornă.
+
+<Note>
+Asistentul AI conectat prin MCP poate edita și el conținutul paginilor: texte, secțiuni și imagini. Vezi [Asistenți AI](/cms/asistenti-ai).
+</Note>
 
 ---
 
-## Recomandări cu privire la conținutul paginii de produs (LP)
+## Recomandări pentru conținutul paginii
 
-Nu este necesar ca toate paginile de produs să conțină toate elementele de conținut pe care le oferă creatorul de pagini. Folosirea tuturor secțiunilor poate face ca pagina să pară **prea încărcată, greu de parcurs și obositoare pentru client**, ceea ce poate scădea rata de conversie.
+Nu e nevoie ca o pagină de produs să folosească toate secțiunile editorului. Prea multe secțiuni fac pagina **încărcată, greu de parcurs și obositoare**, iar asta poate scădea rata de conversie.
 
-De multe ori, cele mai bune rezultate se obțin cu **pagini simple și clare**, care merg direct la obiect și nu folosesc foarte multe elemente precum:
+De multe ori, cele mai bune rezultate vin din **pagini simple și clare**, care merg direct la obiect și nu folosesc multe elemente precum:
 
-- Attention Grabbers
-- Secțiune de beneficii
-- Specificații tehnice
-- Conținutul pachetului
-- Prea multe secțiuni de text
+- separatoare de secțiune;
+- beneficii;
+- specificații tehnice;
+- conținutul pachetului;
+- prea multe blocuri de text.
 
-În multe cazuri, o pagină eficientă se poate rezuma la:
+O pagină eficientă se poate rezuma la:
 
-- Secțiunea principală (hero)
-- Preț și ofertă
-- **Maximum 2–3 blocuri de conținut** cu imagini sau videoclipuri
-- Formular de comandă
-- Texte scurte, clare și convingătoare
+- zona de sus, cu imaginile, prețul și oferta;
+- **cel mult 2–3 blocuri** cu imagini sau clipuri;
+- formularul de comandă;
+- texte scurte, clare și convingătoare.
 
-Scopul unui landing page este ca **drumul clientului până la formularul de comandă să fie cât mai scurt**, dar în același timp clientul să primească suficiente informații pentru a fi convins să comande.
+Scopul unui landing page este ca **drumul clientului până la formularul de comandă să fie cât mai scurt**. În același timp, clientul trebuie să primească destule informații ca să fie convins să comande.
 
-Cu cât pagina este:
-
-- mai simplă,
-- mai ușor de parcurs,
-- mai clară,
-- fără informații inutile,
-
-cu atât șansele de conversie sunt, de multe ori, mai mari.
-
-Gândește landing page-ul ca un traseu: clientul trebuie să ajungă **rapid și convins** la formularul de comandă, fără să fie distras sau obosit de prea mult conținut.
+Gândește pagina ca un traseu: clientul trebuie să ajungă **repede și convins** la formular, fără să fie distras sau obosit de prea mult conținut.

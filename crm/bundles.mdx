@@ -1,79 +1,116 @@
 ---
 title: "Pachete"
+description: "Pachete de produse vândute sub un singur SKU: compoziția, prețul din formularul de comandă și imaginea."
 icon: "gift"
 ---
 
-Pagina **Pachete** (Bundles) permite definirea pachetelor de produse și setarea regulilor de preț pentru acestea. SKU-urile pachetelor sunt **interne** și nu trebuie să fie setate de partenerul logistic.
+Pagina **Pachete** (bundles) este locul unde creezi pachete: mai multe variante de produs vândute împreună, sub un singur SKU. Un pachet poate fi ales în formularul de comandă și în upsell-urile unui landing page.
+
+O găsești în CMS: în meniul lateral al CRM-ului apasă **Deschide CMS**, apoi **Pachete**. Pagina a înlocuit vechiul ecran de pachete din CRM, iar link-urile vechi te duc automat aici.
 
 <Note>
-Această funcționalitate este disponibilă începând cu planul **Starter**.
+Compoziția pachetelor și folosirea lor în formular sunt disponibile începând cu planul **Starter**.
 </Note>
 
-## Ce sunt pachetele?
+## Ce este un pachet
 
-Un **Bundle** (Pachet) este o colecție de produse vândute împreună. Poți defini reguli de preț personalizate pentru fiecare pachet în funcție de cantitatea comandată.
+Un pachet are:
 
-## Articole pachet (bundle items)
+- o **compoziție**: ce variante conține și câte bucăți din fiecare;
+- un **SKU** propriu, unic printre produse și pachete;
+- o regulă **Preț în formular**, care spune ce preț din oferta landing page-ului plătește clientul;
+- o **Imagine**, care apare în formularul de comandă și în upsells.
 
-Fiecare Pachet poate avea mai multe **Articole Pachet** (Bundle items). Fiecare Articol Pachet conține un produs și o cantitate.
+De exemplu, un pachet cu un ruj roz și un ruj nude are 2 variante, fiecare cu cantitatea 1.
 
-### Cum atașezi produse în pachet
+## Lista de pachete
 
-1. După ce creezi pachetul, navighează înapoi la pagina de index (vizualizarea tabelului)
-2. Apasă pe ID-ul pachetului (evidențiat în albastru)
-3. Acum te afli pe pagina "detaliilor" pachetului
-4. Aici poți vedea butonul **"Create bundle items"**
-5. Poți edita produsele existente incluse în pachet
+Caută după nume sau SKU. Lista are coloanele:
 
-<Tip>
-Poți atașa oricâte produse dorești într-un pachet. Sistemul va calcula automat prețul final în funcție de regulile de preț setate.
-</Tip>
+| Coloană | Ce arată |
+| --- | --- |
+| **Pachet** | Imaginea și numele. |
+| **SKU** | Codul pachetului. |
+| **Compoziție** | Ce conține, de exemplu „2× Lampă · Negru, 1× Ceas · Argintiu”. |
+| **Preț în formular** | Ce preț din oferta landing page-ului se aplică, de exemplu **Prețul „Două bucăți”**. |
+| **Stoc** | Câte pachete complete poți face din stocul variantelor. |
+| **Status** | **În vânzare** sau **Indisponibil**. |
 
-## Reguli de preț
+Un pachet este **Indisponibil** când nu are produse sau când un produs din el nu este **Activ**, **În testare** sau **Stoc rămas**. Un pachet indisponibil nu poate fi pus în formulare și upsells.
 
-Primele 3 opțiuni sunt destul de clare:
+## Adaugă un pachet
 
-- **Preț pentru 1** - Prețul ofertei 1 din formular
-- **Preț pentru 2** - Prețul ofertei 2 din formular
-- **Preț pentru 3** - Prețul ofertei 3 din formular
+Apasă **Adaugă pachet**. Ghidul are trei pași:
 
-### Reguli avansate pentru cantități mai mari
+<Steps>
+  <Step title="Compoziție">
+    Apasă **Adaugă produs** și caută după produs, variantă sau SKU. Pentru fiecare variantă alegi câte bucăți intră în pachet, cu butoanele plus și minus. Sub listă vezi **Bucăți în pachet** și **Stoc**, adică câte pachete complete permite stocul.
+  </Step>
+  <Step title="Detalii">
+    **Nume**, **SKU** și **Preț în formular** se completează singure din compoziție. Le poți schimba.
+  </Step>
+  <Step title="Imagine">
+    Alege imaginea pachetului. O încarci de pe calculator, o alegi dintre imaginile variantelor din pachet cu **Alege din existente** sau o iei dintr-un link cu **Lipește un link**.
+  </Step>
+</Steps>
 
-Următoarele opțiuni sunt explicate mai jos:
-
-- **Cantitatea Produselor Incluse în Pachet** = Suma cantităților calculate efectiv pentru fiecare Produs Inclus în Pachet
-- **Numărul de Produse Incluse în Pachet** = Numărul de Produse Incluse în Pachet din pachet
+La final apasă **Adaugă pachetul**. Pachetul poate fi ales imediat în formularul de comandă și în upsell-urile unui landing page. Vezi [Landing pages](/crm/landing-pages).
 
 <Info>
-Dacă Numărul de Produse Incluse în Pachet sau Cantitatea este mai mare de 3, prețul per produs va fi:
-- `(Preț_pentru_3 / 3 * Cantitate)` sau
-- `(Preț_pentru_3 / 3 * Număr)`
+În pachet poți pune doar variante ale produselor **Activ**, **În testare** sau **Stoc rămas**. Fiecare variantă apare o singură dată, cu cantitatea dorită.
 </Info>
 
-### Dependență de ofertele Landing Page
+### Sugestiile din ghid
 
-Prețurile pachetelor depind de ofertele de pe pagina principală de destinație pentru unul, două sau trei produse.
+- **Nume**: din produsele din pachet, de exemplu „Lampă solară x2”.
+- **SKU**: începe cu `BND` și conține SKU-urile variantelor și cantitățile.
+- **Preț în formular**: după numărul total de bucăți. La 1, 2 sau 3 bucăți se alege prețul „O bucată”, „Două bucăți” sau „Trei bucăți”. La mai multe bucăți se alege **După numărul de bucăți din pachet**.
+
+SKU-ul pachetului respectă aceleași reguli ca la produse: doar litere mari, cifre și cratime între ele.
+
+## Preț în formular
+
+Pachetul nu are preț propriu. În formularul de comandă costă cât unul dintre prețurile din oferta landing page-ului: „O bucată”, „Două bucăți” sau „Trei bucăți”. Prețurile ofertei le setezi pe landing page, vezi [Landing pages](/crm/landing-pages).
+
+| Regulă | Ce plătește clientul |
+| --- | --- |
+| **Prețul „O bucată”** | Prețul „O bucată” al ofertei, oricâte bucăți are pachetul. |
+| **Prețul „Două bucăți”** | Prețul „Două bucăți” al ofertei, oricâte bucăți are pachetul. |
+| **Prețul „Trei bucăți”** | Prețul „Trei bucăți” al ofertei, oricâte bucăți are pachetul. |
+| **După numărul de bucăți din pachet** | Se adună bucățile tuturor produselor. De exemplu, 2 + 1 = 3 bucăți înseamnă prețul „Trei bucăți”. |
+| **După numărul de produse din pachet** | Contează câte variante diferite are pachetul, indiferent de cantitate. De exemplu, 2 variante înseamnă prețul „Două bucăți”. |
+
+Peste 3 bucăți (sau peste 3 variante, la a doua regulă), prețul este prețul pe bucată din „Trei bucăți” × numărul de bucăți. De exemplu, dacă „Trei bucăți” costă 300 lei, un pachet de 4 bucăți costă 400 lei.
+
+<Tip>
+Lângă fiecare regulă vezi direct ce se aplică pachetului tău, de exemplu „Pentru acest pachet: Prețul „Două bucăți””.
+</Tip>
+
+## Pagina pachetului
+
+Un click pe un pachet deschide pagina lui, cu două secțiuni.
+
+### Compoziție
+
+Aici modifici ce conține pachetul: adaugi variante, schimbi cantitățile sau scoți o variantă cu **Scoate din pachet**. Modificările se salvează cu **Salvează** din bara de jos.
+
+Dacă pachetul este **Indisponibil**, un mesaj de deasupra îți spune de ce: nu are produse sau un produs din el nu se mai vinde.
+
+### Setări
+
+- **Nume** și **SKU**.
+- **Preț în formular**: regula de preț, explicată mai sus.
+- **Imagine**: imaginea din formularul de comandă și din upsells.
+
+Tot aici, în **Zonă periculoasă**, găsești **Șterge pachetul**.
+
+## Pachete șterse
+
+Când ștergi un pachet, SKU-ul lui nu mai poate fi ales în formulare și upsells. Pachetele șterse apar în tab-ul **Șterse** de deasupra listei. Le poți **Restaurează** oricând, din listă sau din pagina pachetului.
 
 ## Bune practici
 
-### Configurare pachete
-- Definește clar produsele incluse în fiecare pachet
-- Folosește un SKU intern **unic** inventat de tine care sa fie sugestiv (ex: BNDL-ROZ-NUDE)
-- Verifică faptul că toate produsele din pachet sunt active și disponibile
-- Folosește o poză sugestivă pentru pachet - aceasta va fi poza din formularul de comandă
-
-
-<Tip>
-Folosind pachete ai posibilitatea de a combina mai multe variații ale unui produs într-un singur pachet sau sa creezi oferte mai atractive pentru clienți.
-</Tip>
-
-## Cum arată un pachet setat corect
-
-- Acest pachet conține 2 rujuri, unul roz și unul nude. 
-- Prețul afișat la selectarea pachetului va fi cel de-al 2-lea preț setat în formular. 
-- Imaginea este sugestivă și clientul va ști exact ce cumpără.
-- Pachetul conține 2 articole (bundle items), fiecare cu cantitatea 1 și cu variația specificată.
-
-<Frame caption="Exemplu configurare pachet">
-![Bundle Example](/images/bundles.png)
-</Frame>
+- Dă pachetului un nume și un SKU sugestive, de exemplu `BND-RUJ-ROZ-NUDE`.
+- Verifică să fie **În vânzare** înainte să-l pui în formular.
+- Folosește o imagine care arată exact ce primește clientul. Aceasta este imaginea din formularul de comandă.
+- Alege regula de preț care se potrivește ofertei: un pachet de 2 bucăți se vinde de obicei la prețul „Două bucăți”.

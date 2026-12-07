@@ -1,14 +1,72 @@
 ---
 title: "Cum încep?"
+description: "De la un magazin nou la un site live: adaugi magazinul, îl verifici pe adresa de test, conectezi domeniul și publici primul landing page."
 icon: "arrow-pointer"
 ---
 
-Dacă nu ai făcut-o încă, pentru a începe să utilizezi CMS-ul nostru, trebuie să te abonezi din pagina **CMS** ce se regăsește în aplicația principală Startscale (CRM).
+CMS-ul face parte din CRM, deci nu ai nimic de activat. Îl deschizi din meniul CRM-ului, de la **Deschide CMS**, și te conectezi cu același cont.
 
-Alege planul potrivit (vezi [Abonamente](/cms/abonamente)). După efectuarea plății, de obicei în aproximativ 5 minute (cel mult 10), vei primi un e-mail cu link-ul și datele tale de conectare în [Master Admin](/cms/master-admin-vs-magazin).
+Pe pagina **Acasă** din CMS găsești lista **Primii pași**. Ea se bifează singură pe măsură ce avansezi: **Adaugă un magazin**, **Adaugă un produs**, **Adaugă un landing page**, **Publică landing page-ul**. Pașii de mai jos îți arată drumul complet pentru un Site Startscale.
 
-Pașii următori:
+<Note>
+Ai deja magazine în CMS-ul vechi? Nu le crea din nou. Le muți cu tot cu pagini și imagini: vezi [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+</Note>
 
-1. În Master Admin, creează magazinul și leagă-l de magazinul din CRM: vezi [Magazine](/cms/admin-magazine)
-2. Conectează domeniul (prin Cloudflare): vezi [Conectare domeniu propriu](/cms/admin-magazine#conectare-domeniu-propriu)
-3. Creează paginile de produs, cu același slug ca landing page-urile din CRM: vezi [Pagini de produs](/cms/pagini-produs)
+<Steps>
+  <Step title="Adaugă magazinul">
+    În **Magazine**, apasă **Adaugă magazin**.
+
+    - La **Tip de site** alegi **Site Startscale**.
+    - La **Identitate magazin** scrii domeniul (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`), fără `www`.
+    - Tot aici completezi **Seria comenzilor**, de cel mult 4 caractere. Îți propunem una de 3 litere, făcută din domeniu și diferită de a celorlalte magazine. O poți schimba.
+    - La **Tracking** poți completa Pixelul Meta și TikTok acum sau mai târziu.
+
+    Apasă **Adaugă magazinul**. Numărul de magazine depinde de plan: detaliile sunt în [Magazine](/crm/stores).
+  </Step>
+  <Step title="Deschide site-ul pe adresa de test">
+    Site-ul se deschide imediat pe o **Adresă de test**, fără să setezi nimic la DNS. Adresa de test nu apare în Google.
+
+    O folosești ca să construiești și să verifici site-ul înainte să meargă domeniul. După ce domeniul funcționează, adresa de test duce la domeniu.
+  </Step>
+  <Step title="Conectează domeniul">
+    Din secțiunea **Domeniu** a magazinului adaugi **o singură înregistrare DNS** în Cloudflare, apoi apeși **Verifică DNS**.
+
+    - DNS-ul domeniului trebuie să fie în Cloudflare.
+    - La înregistrare, oprește proxy-ul: **Proxy status** pe **DNS only** (norul gri).
+
+    Pașii exacți, cu exemple pentru domeniu și subdomeniu, sunt în [Magazine](/crm/stores). Schimbările DNS pot dura de la câteva minute la câteva ore.
+  </Step>
+  <Step title="Setează aspectul site-ului">
+    În **Aspect** încarci logo-ul și favicon-ul, alegi fontul și culorile. Culorile se aplică pe tot site-ul și în formularul de comandă. Vezi [Aspect](/cms/design).
+
+    În **Antet & Subsol** completezi datele de contact și datele firmei. Vezi [Antet & Subsol](/cms/header-footer).
+  </Step>
+  <Step title="Verifică paginile legale">
+    Magazinul nou are deja, ca ciorne, **Termeni și condiții**, **Politica de confidențialitate**, **Politica de retur** și **Politica de cookie-uri**, completate cu datele firmei. Le găsești în **Pagini statice**. Citește-le, adaptează-le și publică-le. Dacă lipsește una, o adaugi cu **Adaugă din șablon**. Vezi [Pagini statice](/cms/pagini-statice).
+  </Step>
+  <Step title="Adaugă produsul">
+    Un landing page vinde un produs, așa că ai nevoie întâi de produs. Îl adaugi din **Produse**, cu variantele lui. Vezi [Produse](/crm/products).
+  </Step>
+  <Step title="Adaugă primul landing page">
+    În **Landing pages**, apasă **Adaugă landing page**. Pașii sunt **Magazin**, **Produs**, **Nume și link**, **Ofertă** și **Formular**.
+
+    Aici setezi partea comercială: prețurile, livrarea și formularul de comandă. Detaliile sunt în [Landing pages](/crm/landing-pages).
+  </Step>
+  <Step title="Construiește pagina">
+    Apasă **Construiește pagina** ca să deschizi editorul. Aici adaugi textele, imaginile și secțiunile pe care le văd clienții. Formularul de comandă este deja pe pagină. Vezi [Pagini de produs](/cms/pagini-produs).
+  </Step>
+  <Step title="Publică pagina">
+    Până o publici, pagina este o **Ciornă** pe care o vezi doar tu. Când e gata, apasă **Publică pagina**. Linkul paginii funcționează de acum pe adresa de test și, după ce merge domeniul, pe domeniu.
+  </Step>
+</Steps>
+
+<Tip>
+Pe pagina **Prezentare** a magazinului, lista **Pune site-ul online** îți arată ce mai ai de făcut: **Conectează domeniul**, **Adaugă primul landing page** și **Publică un landing page**.
+</Tip>
+
+## După lansare
+
+- Pagina de după comandă se setează din **Pagina de mulțumire**. Vezi [Pagina de mulțumire](/cms/pagina-de-multumire).
+- Grupezi produsele în catalog din **Categorii**. Vezi [Categorii](/cms/categorii).
+- Cererile trimise din formularul de retur apar în **Retururi**. Vezi [Cereri de retur](/cms/cereri-retur).
+- Colegii tăi intră cu propriile conturi de CRM. Vezi [Utilizatori](/crm/users) și [Roluri](/crm/roles).

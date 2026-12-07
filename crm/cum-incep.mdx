@@ -1,9 +1,10 @@
 ---
 title: "Cum încep?"
+description: "Pașii de la alegerea planului până la prima comandă: magazinul, produsul, landing page-ul, site-ul și tracking-ul."
 icon: "rocket"
 ---
 
-Bine ai venit în ecosistemul Startscale! Această pagină te va ghida pas cu pas pentru a începe să folosești CRM-ul și CMS-ul pentru a-ți lansa primul produs.
+Bine ai venit în ecosistemul Startscale! Această pagină te ghidează pas cu pas prin CRM și aplicația CMS, de la alegerea planului până la primul produs lansat.
 
 <Info>
 **Recomandare importantă:** Pentru cea mai bună experiență de învățare, recomandăm utilizarea **în paralel** a acestei documentații împreună cu [tutorialul video pentru Starter & Bronze](https://vintage-word-a14.notion.site/NOU-Tutorial-introductiv-pentru-Starter-Bronze-1e5eedfbcfdb8074b060e6c581b2136b). Videoclipurile îți vor arăta exact cum să faci lucrurile, iar documentația îți va oferi referințe detaliate.
@@ -21,11 +22,11 @@ Fiecare plan include tot ce au planurile de sub el.
 
 | Plan | Comenzi / lună | Ce adaugă |
 |---|---|---|
-| **Starter** | 300 | Aceleași funcționalități ca Bronze, pentru început: un magazin, landing page-uri nelimitate, [pachete (bundles)](/crm/bundles), recenzii, scheme de culori, trimitere în Helpship, calculatoare |
+| **Starter** | 300 | Aceleași funcționalități ca Bronze, pentru început: un magazin (Site Startscale sau site propriu), landing page-uri nelimitate, [pachete (bundles)](/crm/bundles), recenzii, scheme de culori, trimitere în Helpship, calculatoare, [asistentul AI](/crm/asistenti-ai) |
 | **Bronze** | 1.000 | Ca Starter, cu o limită mai mare de comenzi |
 | **Silver** | 3.000 | Detectarea comenzilor duplicate (telefon și IP), validarea telefonului, listă neagră, note interne, statusuri avansate pentru parțiale, programarea și îmbinarea comenzilor, [reguli de atașare](/crm/attachment-rules), utilizatori și [roluri](/crm/roles) |
-| **Gold** | 5.000 | Oferte pre și post-achiziție, magazine nelimitate, [webhooks](/crm/webhooks), mai multe țări |
-| **Gold Plus** | nelimitat | Dashboard-urile din **General** și **Analiză** (Cost & Profit, Vânzări & ROAS, Hartă rată retur etc.), [conturi publicitare](/crm/ad-accounts), sincronizare zilnică cu Helpship (statusuri Paid / Returned), stoc și estimări de reaprovizionare, [Asistenți AI](/crm/asistenti-ai), addon-ul [recuperare comenzi GLS](/crm/addons#recuperarea-comenzilor-din-gls) |
+| **Gold** | 5.000 | Oferte pre și post-achiziție, până la 3 magazine, [webhooks](/crm/webhooks), [chei API](/crm/api), mai multe țări |
+| **Gold Plus** | nelimitat | Magazine nelimitate, dashboard-urile din **General** și **Analiză** (Cost & Profit, Vânzări & ROAS, Hartă rată retur etc.), [conturi publicitare](/crm/ad-accounts), sincronizare zilnică cu Helpship (statusuri Paid / Returned), stoc și estimări de reaprovizionare, rapoartele prin asistentul AI, addon-ul [recuperare comenzi GLS](/crm/addons#recuperarea-comenzilor-din-gls) |
 
 Planul **Pause** păstrează contul și datele, dar nu primește și nu procesează comenzi.
 
@@ -59,140 +60,109 @@ Ce acoperă tutorialul și cum îl folosești împreună cu această documentaț
 
 ---
 
-## Pasul 3: Creează magazinul în CRM
+## Pasul 3: Deschide CMS-ul și adaugă magazinul
 
-După ce ai urmărit tutorialul, începe configurarea:
-
-### 3.1. Creează magazinul în CRM
-
-**Important:** Magazinul se creează mai întâi în **CRM**, nu în CMS!
-
-1. Accesează pagina **[Magazine](/crm/stores)** din CRM
-2. Apasă **"Creează magazin"**
-3. Completează informațiile de bază:
-   - **URL** - domeniul magazinului (ex: `magazinulmeu.ro`)
-   - **Serie comenzi** - prefixul numerelor de comandă
-   - **Schemă de culori** (opțional)
+Magazinele, produsele și landing page-urile se gestionează în aplicația CMS, care face parte din CRM. O deschizi din meniul lateral al CRM-ului, cu **Deschide CMS**. Folosești același cont și aceleași roluri.
 
 <Info>
-Magazinul creat în CRM este baza pentru tot ce urmează. După ce creezi magazinul în CRM, vei putea:
-1. Crea **landing page-uri** în CRM (asociate acestui magazin)
-2. Accesa **CMS-ul** pentru setup-ul propriu-zis al website-ului (bazat pe magazinul din CRM)
+Pagina **Acasă** din aplicația CMS are lista **Primii pași**: adaugi un magazin, un produs, un landing page și publici landing page-ul. Bifele se pun singure pe măsură ce avansezi.
 </Info>
+
+### 3.1. Adaugă magazinul
+
+1. Mergi la **Magazine** și apasă **Adaugă magazin**.
+2. La **Tip de site**, alege:
+   - **Site Startscale**: noi găzduim site-ul, iar tu îl construiești aici, în CMS
+   - **Site propriu**: ai deja un site (WordPress, Shopify sau altul) și pui pe el formularul de comandă
+3. La **Identitate magazin**, completează:
+   - **Domeniu**: domeniul (`magazinul-meu.ro`) sau subdomeniul (`shop.magazinul-meu.ro`) magazinului, fără `www`
+   - **Seria comenzilor**: prefixul numerelor de comandă, de cel mult 4 caractere. Aplicația îți propune o serie de 3 litere, diferită de a celorlalte magazine.
+4. La **Tracking**, completează pixelii dacă îi ai deja. Pasul este opțional.
+5. Apasă **Adaugă magazinul**.
+
+Pentru un **Site Startscale**, site-ul se deschide imediat pe o **adresă de test**, care nu apare în Google. Ca să se deschidă pe domeniu, adaugi o singură înregistrare DNS în Cloudflare. Pașii exacți sunt în [Magazine](/crm/stores).
+
+<Warning>
+Numărul de magazine depinde de plan: un magazin pe **Starter**, **Bronze** și **Silver**, 3 pe **Gold**, nelimitate pe **Gold Plus**.
+</Warning>
 
 ### 3.2. Configurează tracking-ul (opțional pentru început)
 
-Dacă vrei să urmărești conversiile de la început:
-
-1. În pagina **[Magazine](/crm/stores)**, editează magazinul creat
-2. Adaugă:
-   - **ID Facebook Pixel** (dacă ai)
-   - **ID TikTok Pixel** (dacă ai)
-   - **Token API conversii Meta** (pentru tracking server-side)
+Dacă vrei să urmărești conversiile de la început, deschide magazinul și mergi la secțiunea **Tracking**. Detaliile sunt la [Pasul 9](#pasul-9-configurează-tracking-ul-conversiilor-opțional).
 
 <Tip>
-Poți configura tracking-ul și mai târziu. Pentru început, poți sări peste acest pas și să te concentrezi pe crearea primului produs și a primei landing page.
+Poți configura tracking-ul și mai târziu. Pentru început, poți sări peste acest pas și să te concentrezi pe primul produs și pe primul landing page.
 </Tip>
 
 ---
 
 ## Pasul 4: Adaugă primul produs
 
-### 4.1. Creează produsul în CRM
+### 4.1. Creează produsul
 
-1. Accesează pagina **[Produse](/crm/products)**
-2. Apasă **"Creează produs"**
-3. Completează:
-   - **Nume produs**
-   - **Preț unitar**
-   - **Status:** Setează **Testing** pentru început
+1. În aplicația CMS, mergi la **Produse** și apasă **Adaugă produs**.
+2. La **Produs**, completează **Nume** și alege **Status**: **În testare** pentru început.
+3. La **Prima variantă**, completează:
+   - **Variantă**: numele variantei (ex: „Roz”, „Mărimea M”)
+   - **SKU**: codul variantei în depozit. Pentru un produs în testare, aplicația propune un SKU cu prefixul `TEST` (ex: `TEST-CREION-ROZ`).
+   - **Imagine**
+4. Apasă **Adaugă produsul**.
 
 <Warning>
-Produsele cu status **Testing** nu sunt trimise automat în Helpship. Acest lucru îți permite să testezi fără să trimiți comenzi reale.
+Produsele **În testare** nu sunt trimise automat în Helpship. Așa poți testa fără să trimiți comenzi reale.
 </Warning>
 
-### 4.2. Adaugă variante de produs
+### 4.2. Adaugă celelalte variante și costul
 
-1. După ce ai creat produsul, apasă pe **ID-ul produsului** (evidențiat în albastru)
-2. Apasă **"Create product variant"**
-3. Pentru fiecare variantă, completează:
-   - **Nume variantă** (ex: "Roz", "Nude", "Roșu")
-   - **SKU:** Folosește un SKU temporar prefixat cu "TEST" (ex: "TEST-CREION-ROZ")
-   - **Imagine produs**
+- Alte culori sau mărimi le adaugi din secțiunea **Variante** a produsului, cu **Adaugă variantă**.
+- **Preț unitar** (prețul de achiziție al unei bucăți, fără TVA) și **Cotă TVA** le completezi în secțiunea **Setări** a produsului. Se folosesc la valoarea stocului și la profit.
 
 <Tip>
-Pentru început, folosește SKU-uri temporare cu prefix "TEST". După ce validezi produsul și îl comanzi, vei schimba SKU-urile cu cele reale primite de la partenerul logistic.
+Pentru început, folosește SKU-uri temporare cu prefixul `TEST`. După ce validezi produsul și îl comanzi, le schimbi cu SKU-urile reale primite de la partenerul logistic.
 </Tip>
+
+Detalii în [Produse](/crm/products).
 
 ---
 
-## Pasul 5: Creează prima landing page în CRM
+## Pasul 5: Creează primul landing page
 
-### 5.1. Creează pagina de destinație în CRM
-
-**Important:** Landing page-urile se creează în **CRM**, nu în CMS!
-
-1. Accesează pagina **[Pagini de destinație](/crm/landing-pages)** din CRM
-2. Apasă **"Creează pagină de destinație"**
-3. Completează informațiile de bază:
-   - **Produs:** Selectează produsul creat
-   - **Magazin:** Selectează magazinul creat în CRM
-   - **Nume:** Nume descriptiv (ex: "Creion sprâncene - Campanie Vara 2026")
-   - **Slug:** URL-ul paginii (ex: "creion-sprancene")
-
-### 5.2. Configurează ofertele și prețurile
-
-1. Setează **SKU principal** (varianta implicită)
-2. Configurează titlurile pentru cele 3 oferte:
-   - **Titlu Oferta 1:** "Cumpără 1"
-   - **Titlu Oferta 2:** "Cumpără 2"
-   - **Titlu Oferta 3:** "Cumpără 3"
-3. Setează **Numerale** (ex: "Un creion", "Două creioane", "Trei creioane")
-4. Configurează **Prețurile:**
-   - **Preț 1:** 49 lei
-   - **Preț 2:** 89 lei
-   - **Preț 3:** 120 lei
-5. Setează **Preț transport** (ex: 15 lei sau 0 pentru gratuit)
-
-### 5.3. Personalizează pagina
-
-1. Alege **Schemă de culori** (sau folosește cea de la magazin)
-2. Setează **Text Buton Comandă** (ex: "Comandă acum")
-3. Configurează **Calea paginii Thank You** (ex: "/multumim")
+1. În aplicația CMS, mergi la **Landing pages** și apasă **Adaugă landing page**.
+2. Parcurge pașii:
+   - **Magazin**: magazinul pe al cărui domeniu va fi pagina
+   - **Produs**: produsul vândut pe pagină
+   - **Nume și link**: **Nume** este doar pentru tine (apare în CRM și în rapoarte), iar **Link** este adresa paginii pe site (ex: `creion-sprancene`)
+   - **Ofertă**: prețul total pentru **O bucată**, **Două bucăți** și **Trei bucăți**, **Preț tăiat** și **Livrare** (0 = livrare gratuită)
+   - **Formular**: valorile obișnuite sunt deja puse
+3. Apasă **Adaugă landing page-ul**.
 
 <Info>
-Pentru detalii complete despre toate opțiunile de configurare, consultă documentația [Pagini de destinație](/crm/landing-pages).
+Pentru toate opțiunile ofertei, ale formularului de comandă, recenziilor și upsell-urilor, vezi [Landing pages](/crm/landing-pages).
 </Info>
 
 ---
 
-## Pasul 6: Setup magazin și landing pages în CMS
+## Pasul 6: Pune pagina pe site
 
-După ce ai creat magazinul și landing page-urile în CRM, acum poți accesa **CMS-ul** pentru setup-ul propriu-zis al website-ului.
+### Pe un Site Startscale
 
-### 6.1. Accesează CMS-ul
+1. După ce creezi landing page-ul, apasă **Construiește pagina**. Se deschide editorul.
+2. Completează textele, imaginile și secțiunile paginii. Prețurile și formularul de comandă vin din oferta landing page-ului.
+3. Publică pagina: în editor, comutatorul din bara de sus (**Ciornă** → **Publicată**) sau, în pagina landing page-ului, **Publică pagina**. Până atunci pagina este ciornă și o vezi doar tu.
 
-1. Accesează pagina **CMS** din meniul CRM
-2. Alege un plan CMS (abonamentul CMS se plătește separat de cel CRM, vezi [Abonamente CMS](/cms/abonamente)). Dacă ai deja o instanță CMS activă, pagina îți arată linkul către ea
-3. Primești pe email accesul în **Master Admin**, unde creezi magazinul CMS și îl legi de magazinul din CRM (vezi [Magazine CMS](/cms/admin-magazine))
+Aspectul întregului site îl setezi din pagina magazinului, grupul **Site**: **Aspect**, **Pagini statice**, **Antet & Subsol**, **Categorii**, **Pagina de mulțumire**. Vezi [Ce este un CMS?](/cms/ce-este-un-cms) și [Pagini de produs](/cms/pagini-produs).
 
-### 6.2. Configurează magazinul în CMS
+### Pe un site propriu
 
-În CMS vei putea configura:
-- **Design-ul magazinului** - Culori, logo, aspectul general
-- **Pagini statice** - Termeni și condiții, Politica de confidențialitate, etc.
-- **Setări avansate** - Configurări specifice pentru website
+Copiază codul din secțiunea **Cod pentru site** a landing page-ului și lipește-l pe pagina produsului de pe site-ul tău. Vezi [Landing pages](/crm/landing-pages).
 
 <Info>
 **Ordinea corectă:**
-1. **CRM** - Creezi magazinul (baza de date)
-2. **CRM** - Creezi landing page-uri (asociate magazinului)
-3. **CMS** - Configurezi aspectul și conținutul website-ului (bazat pe magazinul din CRM)
+1. Adaugi magazinul
+2. Adaugi produsul
+3. Adaugi landing page-ul
+4. Construiești și publici pagina (sau pui codul pe site-ul tău)
 </Info>
-
-<Tip>
-Pentru detalii complete despre configurarea în CMS, consultă documentația [CMS - Creator de magazine](/cms/ce-este-un-cms).
-</Tip>
 
 ---
 
@@ -200,19 +170,19 @@ Pentru detalii complete despre configurarea în CMS, consultă documentația [CM
 
 ### 7.1. Plasează o comandă de test
 
-1. Accesează landing page-ul creat (link-ul din coloana "Link-uri")
-2. Completează formularul cu date de test
-3. Plasează comanda
+1. Deschide pagina publicată, de exemplu cu **Vezi pagina live** din lista **Landing pages**. Cât timp domeniul nu e activ, pagina se deschide pe adresa de test.
+2. Completează formularul cu date de test.
+3. Plasează comanda.
 
 ### 7.2. Verifică comanda în CRM
 
 1. Accesează pagina **[Comenzi](/crm/orders)**
 2. Verifică că comanda apare cu:
-   - **Status:** Test (comenzile cu produse în Testing primesc automat acest status)
-   - **SYNC:** ❌ (normal pentru produse în Testing)
+   - **Status:** Test (comenzile cu produse în testare primesc automat acest status)
+   - **SYNC:** ❌ (normal pentru produse în testare)
 
 <Info>
-Comenzile cu produse în status **Testing** nu sunt trimise automat în Helpship. Acest lucru îți permite să testezi fluxul complet fără să generezi comenzi reale.
+Comenzile cu produse **În testare** nu sunt trimise automat în Helpship. Acest lucru îți permite să testezi fluxul complet fără să generezi comenzi reale.
 </Info>
 
 ---
@@ -223,11 +193,10 @@ Comenzile cu produse în status **Testing** nu sunt trimise automat în Helpship
 
 1. Comandă produsul de la furnizor
 2. Primește SKU-urile reale de la partenerul logistic (Helpship)
-3. Actualizează SKU-urile în CRM:
-   - Accesează **[Produse](/crm/products)**
-   - Apasă pe ID-ul produsului
-   - Editează fiecare variantă și înlocuiește SKU-ul "TEST-..." cu SKU-ul real
-4. Schimbă **Status produs** din **Testing** în **Active**
+3. Actualizează SKU-urile în aplicația CMS:
+   - Deschide produsul din **Produse**
+   - În secțiunea **Variante**, editează fiecare variantă și înlocuiește SKU-ul `TEST-...` cu SKU-ul real
+4. În secțiunea **Setări** a produsului, schimbă **Status** din **În testare** în **Activ**
 
 ### 8.2. Verifică sincronizarea
 
@@ -243,27 +212,20 @@ Asigură-te că SKU-urile din CRM sunt **identice** cu cele din Helpship. Orice 
 
 ## Pasul 9: Configurează tracking-ul conversiilor (opțional)
 
+Dacă vrei să urmărești conversiile pentru optimizarea campaniilor, deschide magazinul în aplicația CMS și mergi la secțiunea **Tracking**.
+
 ### 9.1. Adaugă pixelii
 
-Dacă vrei să urmărești conversiile pentru optimizarea campaniilor:
+1. Completează **ID Pixel Meta** și **ID Pixel TikTok**.
+2. Pornește **Din browser**: pixelii se instalează automat pe pagini.
 
-1. Accesează **[Magazine](/crm/stores)**
-2. Editează magazinul
-3. Adaugă:
-   - **ID Facebook Pixel**
-   - **ID TikTok Pixel**
-4. Bifează **"Urmărire client-side activată (Facebook & TikTok Pixel)"**
+### 9.2. Configurează trimiterea de pe server (recomandat)
 
-### 9.2. Configurează API Conversii (recomandat)
-
-Pentru tracking mai precis:
-
-1. Generează **Token API Conversii** din Meta Business Manager
-2. Adaugă token-ul în setările magazinului
-3. Bifează **"Urmărire server-side activată (API Conversii)"**
+1. Completează **Token Conversions API** (Meta) și **Token Events API** (TikTok). Le generezi în Events Manager-ul fiecărei platforme, la setările Pixelului.
+2. Pornește **De pe server (Conversions API și Events API)**: comenzile ajung la Meta și TikTok chiar dacă vizitatorul blochează reclamele.
 
 <Tip>
-Tracking-ul server-side este mult mai precis decât cel client-side, mai ales după restricțiile iOS 14+. Recomandăm configurarea ambelor pentru rezultate optime.
+Tracking-ul de pe server este mai precis decât cel din browser, mai ales după restricțiile iOS 14+. Recomandăm configurarea ambelor. Detalii în [Magazine](/crm/stores).
 </Tip>
 
 ---
@@ -292,8 +254,8 @@ După primele comenzi:
 ### Optimizează conversiile
 
 - Testează diferite prețuri pentru cele 3 oferte
-- Adaugă **[recenzii](/crm/landing-pages#recenzii)** pentru credibilitate (Starter+)
-- Configurează **[oferte upsell](/crm/landing-pages#oferte-pre-achiziție)** (Gold+)
+- Adaugă **[recenzii](/crm/landing-pages)** pentru credibilitate (Starter+)
+- Configurează **[oferte upsell](/crm/landing-pages)** (Gold+)
 - Creează **[reguli de atașare](/crm/attachment-rules)** pentru oferte automate (Silver+)
 
 ### Scalează business-ul
@@ -302,6 +264,7 @@ După primele comenzi:
 - Creează landing pages separate pentru fiecare campanie
 - Conectează **[conturi publicitare](/crm/ad-accounts)** pentru tracking automat (Gold Plus)
 - Activează **[recuperare comenzi GLS](/crm/addons)** (Gold Plus)
+- Conectează **[asistentul AI](/crm/asistenti-ai)** ca să lucrezi în limbaj natural cu comenzile, paginile și rapoartele (Starter+)
 
 ---
 
@@ -318,8 +281,9 @@ După primele comenzi:
 
 - **[Comenzi](/crm/orders)** - Gestionare comenzi
 - **[Produse](/crm/products)** - Gestionare produse
-- **[Pagini de destinație](/crm/landing-pages)** - Creare landing pages
-- **[Magazine](/crm/stores)** - Configurare magazine
+- **[Landing pages](/crm/landing-pages)** - Oferta și formularul de comandă
+- **[Magazine](/crm/stores)** - Domeniu, tracking și setări
+- **[Ce este un CMS?](/cms/ce-este-un-cms)** - Construirea site-ului
 - **[Addon-uri](/crm/addons)** - Funcționalități premium
 
 ### Suport
@@ -337,14 +301,14 @@ După primele comenzi:
 1. **Urmărește tutorialul video** pentru a vedea procesul complet
 2. **Folosește această documentație** ca referință în timp ce configurezi
 3. **Consultă documentația veche** pentru detalii suplimentare când ai nevoie
-4. **Testează tot** cu produse în status Testing înainte de a lansa
+4. **Testează tot** cu produse în testare înainte de a lansa
 5. **Cere ajutor** când întâmpini dificultăți - suntem aici să te ajutăm!
 </Tip>
 
 <Warning>
 **Atenție la detalii:**
 
-- Verifică că SKU-urile sunt corecte înainte de a trece produsul în Active
+- Verifică că SKU-urile sunt corecte înainte de a trece produsul în **Activ**
 - Testează întotdeauna cu comenzi de test înainte de a lansa campanii
 - Asigură-te că tracking-ul funcționează corect
 - Monitorizează comenzile zilnic, mai ales la început
@@ -358,9 +322,13 @@ După primele comenzi:
 
 Cu tutorialul video, configurarea completă (magazin + produs + landing page) durează **30-60 minute**.
 
+### Trebuie să plătesc separat pentru site?
+
+Nu. Aplicația CMS face parte din CRM, iar un **Site Startscale** este inclus în abonament, în limita de magazine a planului. Dacă ai magazine pe CMS-ul vechi, le muți din aplicația CMS. Vezi [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+
 ### Pot testa fără să plătesc pentru comenzi reale?
 
-Da! Folosește status **Testing** pentru produse. Comenzile nu vor fi trimise în Helpship și poți testa tot fluxul gratuit.
+Da! Folosește statusul **În testare** pentru produse. Comenzile nu vor fi trimise în Helpship și poți testa tot fluxul gratuit.
 
 ### Ce plan ar trebui să aleg pentru început?
 

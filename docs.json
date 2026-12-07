@@ -111,37 +111,23 @@
             "pages": [
               "cms/ce-este-un-cms",
               "cms/cum-incep",
-              "cms/terminologie"
+              "cms/terminologie",
+              "cms/noutati",
+              "cms/mutare-din-cms-vechi"
             ]
           },
           {
-            "group": "Informații",
-            "icon": "circle-info",
-            "pages": [
-              "cms/abonamente",
-              "cms/master-admin-vs-magazin",
-              "cms/noutati"
-            ]
-          },
-          {
-            "group": "Master Admin",
-            "icon": "computer",
-            "pages": [
-              "cms/admin-dashboard",
-              "cms/admin-magazine",
-              "cms/admin-utilizatori",
-              "cms/admin-cereri-retur"
-            ]
-          },
-          {
-            "group": "Magazin",
+            "group": "Site",
             "icon": "store",
             "pages": [
-              "cms/admin",
-              "cms/setari",
+              "cms/design",
               "cms/pagini-produs",
               "cms/pagini-statice",
-              "cms/pagina-de-multumire"
+              "cms/header-footer",
+              "cms/categorii",
+              "cms/pagina-de-multumire",
+              "cms/media",
+              "cms/cereri-retur"
             ]
           },
           {
@@ -163,6 +149,38 @@
     {
       "source": "/crm/inbound-calls",
       "destination": "/crm/orders"
+    },
+    {
+      "source": "/cms/abonamente",
+      "destination": "/crm/addons"
+    },
+    {
+      "source": "/cms/master-admin-vs-magazin",
+      "destination": "/cms/ce-este-un-cms"
+    },
+    {
+      "source": "/cms/admin-dashboard",
+      "destination": "/crm/home"
+    },
+    {
+      "source": "/cms/admin",
+      "destination": "/crm/home"
+    },
+    {
+      "source": "/cms/admin-magazine",
+      "destination": "/crm/stores"
+    },
+    {
+      "source": "/cms/admin-utilizatori",
+      "destination": "/crm/users"
+    },
+    {
+      "source": "/cms/setari",
+      "destination": "/cms/design"
+    },
+    {
+      "source": "/cms/admin-cereri-retur",
+      "destination": "/cms/cereri-retur"
     }
   ],
   "logo": {

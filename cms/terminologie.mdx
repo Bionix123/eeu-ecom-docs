@@ -1,228 +1,190 @@
 ---
 title: "Terminologie"
+description: "Termenii folosiți în CMS și în această documentație: magazin, site, landing page, domeniu, DNS, roluri și conținut."
 icon: "book"
 ---
 
-Acest ghid conține termenii și conceptele cheie folosite în platformă, pentru a facilita înțelegerea documentației și utilizarea aplicației.
+Aici găsești termenii folosiți în CMS și în această documentație. Pentru termenii din comenzi, produse și rapoarte, vezi și [Terminologia CRM](/crm/terminologie).
 
----
+## Aplicația
 
-## Termeni generali
+### CMS
 
-### CMS (Content Management System)
+Partea din CRM în care construiești site-ul magazinului: aspectul, paginile de produs, paginile statice, categoriile și imaginile. O deschizi din meniul CRM-ului, de la **Deschide CMS**. Vezi [Ce este CMS-ul?](/cms/ce-este-un-cms).
 
-Sistem de administrare a conținutului - o aplicație software care permite crearea, editarea și administrarea conținutului unui website fără a fi nevoie să scrii cod. În contextul platformei noastre, CMS-ul este optimizat pentru crearea rapidă de landing page-uri și pagini informative.
+### CRM
 
-### CRM (Customer Relationship Management)
+Aplicația principală Startscale, unde gestionezi comenzile, clienții, produsele și rapoartele. CMS-ul face parte din ea și folosește același cont.
 
-Aplicația principală Startscale care gestionează relațiile cu clienții, comenzile și abonamentele. Din CRM se accesează și se achiziționează abonamentul pentru CMS.
+### CMS-ul vechi
 
-### Master Admin
+Aplicația separată folosită înainte pentru site-uri, cu Master Admin, utilizatori și abonament propriu. A fost înlocuită de CMS-ul din CRM. Magazinele de acolo se mută din pagina fiecărui magazin: vezi [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
 
-Nivelul principal al contului unui client, de unde se pot administra toate magazinele, utilizatorii și setările generale ale contului. Este zona de management centralizat pentru toate magazinele unui client.
+### Acasă
+
+Prima pagină a CMS-ului. Îți arată **Primii pași** de configurare și ce **Necesită atenție**, de exemplu un domeniu fără DNS sau landing page-uri nepublicate.
+
+## Magazinul și site-ul
 
 ### Magazin
 
-Fiecare magazin are propria zonă de administrare separată unde se pot crea landing page-uri, pagini statice și se pot gestiona setările specifice magazinului. Conținutul unui magazin este separat de celelalte magazine.
+Un domeniu pe care vinzi. Fiecare magazin are propriile landing page-uri, propriul tracking și propria serie de comenzi. Conținutul unui magazin este separat de al celorlalte. Vezi [Magazine](/crm/stores).
 
----
+### Site Startscale
 
-## Tipuri de pagini
+Un magazin al cărui site îl găzduim noi și îl construiești în CMS. Formularul de comandă este deja pe pagini.
 
-### Landing Page / Pagină de produs
+### Site propriu
 
-Pagină de prezentare și vânzare pentru un singur produs. Conține elemente precum imagini, descrieri, prețuri, beneficii, specificații și formular de comandă. Este optimizată pentru conversie.
+Un magazin cu site-ul tău (WordPress, Shopify sau altul), pe care pui formularul de comandă copiind un cod. Un site propriu poate trece mai târziu pe Site Startscale, fără cale de întoarcere.
 
-### Pagini statice (CMS Pages)
+### Adresă de test
 
-Pagini informative necesare pentru magazin, precum:
-- Termeni și condiții
-- Politica de retur
-- Politica de confidențialitate
-- Livrare
-- Contact
-- Despre noi
+Adresa pe care se deschide un Site Startscale imediat după ce îl adaugi, fără DNS. Nu apare în Google. După ce domeniul funcționează, adresa de test duce la domeniu.
 
-### Thank You Page / Pagina de mulțumire
+### Domeniu și subdomeniu
 
-Pagina care apare după ce clientul a finalizat comanda. Confirmă că comanda a fost plasată cu succes și informează clientul despre următorii pași. Poate conține și oferte post-purchase pentru utilizatorii cu abonamente Gold și Gold Plus.
+Adresa pe care se deschide site-ul. Poate fi un domeniu (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`), niciodată cu `www`.
 
-### Homepage
+### Seria comenzilor
 
-Pagina principală a magazinului unde pot fi evidențiate produse, colecții sau oferte speciale.
+Cel mult 4 caractere puse în fața numărului fiecărei comenzi trimise la Helpship (de exemplu `VIN-COD-1234`). După ea recunoști din ce magazin vine comanda.
 
----
+## Pagini
 
-## Elemente de conținut
+### Landing page
 
-### Slug
+Pagina de vânzare a unui singur produs. Are două părți:
 
-Identificatorul folosit în URL-ul paginii (ex: `magazinul-meu.ro/produs-nume`). Trebuie să fie unic și formatat în "kebab-case" (litere mici separate cu cratimă).
+- **partea comercială**: produsul, prețurile, livrarea, formularul de comandă, recenziile și upsell-urile; o setezi în **Landing pages** (vezi [Landing pages](/crm/landing-pages));
+- **conținutul**: textele, imaginile și secțiunile pe care le vede clientul; îl construiești în editor, de la **Construiește pagina** (vezi [Pagini de produs](/cms/pagini-produs)).
 
-### Hero Section
+### Ciornă și Publicat
 
-Prima secțiune mare din partea de sus a unui site web, vizibilă imediat când intri pe pagină, fără să dai scroll. Conține de obicei denumirea produsului, prețul, imaginea principală și butonul de acționare (CTA).
+O pagină nouă este o **Ciornă**: o vezi doar tu. După ce o publici, devine **Publicat** și vizitatorii o pot deschide.
+
+### Link (slug)
+
+Partea de la finalul adresei paginii (`magazinul-meu.ro/lampa-solara`). Folosește doar litere, cifre și cratimă, fără spații și fără diacritice.
+
+### Pagini statice
+
+Paginile informative ale site-ului: termeni și condiții, politica de confidențialitate, politica de retur, politica de cookie-uri și altele. Le poți crea din șabloane. Vezi [Pagini statice](/cms/pagini-statice).
+
+### Pagina de mulțumire
+
+Pagina pe care ajunge clientul după ce plasează comanda. Confirmă comanda, arată pașii următori și poate afișa oferte post-purchase. Vezi [Pagina de mulțumire](/cms/pagina-de-multumire).
+
+### Categorie
+
+Un grup de produse din catalogul site-ului. Vezi [Categorii](/cms/categorii).
+
+### Prima pagină
+
+Pagina de pe domeniul magazinului, fără link. Poate arăta catalogul de produse sau doar un mesaj de bun venit, după cum setezi în **Aspect**.
+
+## Conținutul paginilor
+
+### Hero
+
+Partea de sus a paginii de produs, vizibilă fără scroll: imaginile, titlul și prețul. În editor o setezi din **Galerie și preț**.
 
 ### CTA (Call To Action)
 
-Buton sau element de acționare care încurajează utilizatorul să efectueze o acțiune (ex: "Comandă acum", "Adaugă în coș"). Este esențial pentru conversie.
+Butonul care îndeamnă vizitatorul să acționeze, de exemplu „Comandă acum”.
 
-### Attention Grabbers
+### Avantaje (USP)
 
-Mesaje scurte de tip alertă, beneficii sau notificări care atrag atenția utilizatorilor (ex: "Livrare gratuită", "Stoc limitat", "Garanție 2 ani").
+Avantajele care te diferențiază, de exemplu „Livrare în 24h” sau „Plată la livrare”. În editor apar ca **Avantaje lângă preț** și **Avantaje din subsol**.
 
-### USP (Unique Selling Points)
+### Separatoare de secțiune
 
-Avantajele principale ale produsului sau magazinului care îl diferențiază de concurență (ex: "Livrare în 24h", "Plată la livrare", "Retur 14 zile").
+Mesaje scurte puse între secțiunile paginii, care atrag atenția (de exemplu „Stoc limitat”). Le știi poate ca „attention grabbers”.
 
-### FAQ (Frequently Asked Questions)
+### Întrebări frecvente (FAQ)
 
-Secțiunea de întrebări frecvente și răspunsuri despre produs, livrare, plată sau garanție. Ajută la reducerea obiecțiilor și creșterea conversiei.
+Întrebările și răspunsurile despre produs, livrare sau garanție. Reduc obiecțiile clientului.
 
----
+### Recenzii
 
-## Concepte tehnice
+Părerile clienților despre produs. O pagină de produs poate arăta **Recenziile landing page-ului** (cele gestionate la landing page) sau **Recenzii scrise aici**, direct în conținutul paginii.
 
-### DNS (Domain Name System)
+### Produse similare (cross-sell)
 
-Sistem care face legătura între numele domeniului (ex: magazinul-meu.ro) și serverul unde este găzduit site-ul. Pentru ca un magazin să fie accesibil online, trebuie configurate înregistrările DNS.
-
-### DNS Record
-
-Înregistrare în sistemul DNS care specifică cum trebuie direcționat traficul pentru un domeniu. În platformă se folosește tipul CNAME pentru conectarea domeniului la magazin.
-
-### CNAME
-
-Tip de DNS Record care creează un alias pentru un domeniu, redirecționând traficul către un alt domeniu sau subdomeniu.
-
-### Nameserver
-
-Serverul care gestionează înregistrările DNS pentru un domeniu. Pentru conectarea domeniului la magazin, nameserver-ele trebuie setate la Cloudflare.
-
-### Cloudflare
-
-Platformă care oferă servicii de DNS, securitate, SSL și optimizare a performanței pentru website-uri. Este folosită în aplicație pentru administrarea DNS-urilor și conectarea domeniilor la magazine.
-
-### SSL / HTTPS
-
-Protocol de securitate care criptează comunicarea între browser și server. Cloudflare generează automat certificate SSL pentru magazinele conectate.
-
-### Subdomeniu
-
-Adresă web secundară care face parte dintr-un domeniu principal (ex: `abc-xyz123ab.svx-cms.eeu-ecom.app`). Fiecare magazin primește automat un subdomeniu temporar până când domeniul propriu este configurat.
-
-### Propagare DNS
-
-Procesul prin care modificările DNS (nameservere, înregistrări) se răspândesc pe internet. Poate dura între câteva minute și 24 de ore.
-
----
-
-## Funcționalități marketing
-
-### Cross-sell
-
-Tehnica de vânzare care propune produse complementare sau similare clientului (ex: "Clienții au mai cumpărat și...").
+Alte produse ale magazinului, propuse pe pagina de produs.
 
 ### Upsell
 
-Ofertă de produse suplimentare sau de un pachet mai mare, prezentată clientului ca să crească valoarea comenzii. În Startscale, upsell-urile se configurează în CRM: oferte pre-achiziție (în formularul de comandă) și post-achiziție (pe pagina de mulțumire).
+O ofertă în plus care crește valoarea comenzii. Poate fi pre-purchase (în formularul de comandă) sau post-purchase (după comandă, pe pagina de mulțumire). Upsell-urile sunt disponibile de la planul **Gold**. Vezi [Landing pages](/crm/landing-pages).
 
-### Post-purchase
+### Media
 
-Oferte sau acțiuni care apar după finalizarea comenzii, de obicei pe pagina de mulțumire. Sunt folosite pentru vânzări suplimentare.
+Biblioteca de imagini a magazinului. Vezi [Media](/cms/media).
 
-### Conversie / Rata de conversie
+## Design
 
-Procentul de vizitatori care efectuează acțiunea dorită (de obicei plasarea unei comenzi). O pagină cu rată de conversie mare transformă mai mulți vizitatori în clienți.
+### Paletă de culori
 
----
+Culorile site-ului, folosite și de formularul de comandă. Le poți lua din logo sau dintr-o paletă gata făcută. Vezi [Aspect](/cms/design).
 
-## Branding și design
+### Favicon
 
-### Branding
+Iconița magazinului din fila browserului.
 
-Identitatea vizuală a magazinului, incluzând logo, culori, fonturi și stilul general de prezentare.
+### Responsive
 
-### Template
+Paginile se adaptează singure la telefon, tabletă și desktop.
 
-Șablon predefinit pentru structura și design-ul unei pagini. Platforma va oferi template-uri optimizate pentru diferite tipuri de produse.
+## Domeniu și DNS
 
-### Responsive / Mobile-friendly
+### DNS
 
-Design care se adaptează automat la diferite dimensiuni de ecran (telefon, tabletă, desktop), asigurând o experiență optimă pe orice dispozitiv.
+Sistemul care leagă numele domeniului de serverul pe care se află site-ul.
 
----
+### Înregistrare DNS (CNAME)
 
-## Abonamente și planuri
+Setarea din DNS care trimite domeniul tău spre serverele noastre. Pentru un Site Startscale adaugi o singură înregistrare, de tip CNAME. Vezi [Magazine](/crm/stores).
 
-### Starter
+### Cloudflare
 
-Plan de abonament (119 lei / lună) pentru 1 magazin și 1 utilizator. Potrivit pentru antreprenori la început sau pentru testarea unui produs.
+Serviciul în care trebuie să fie DNS-ul domeniului unui Site Startscale.
 
-### Seller
+### Proxy status și DNS only
 
-Plan de abonament (299 lei / lună) pentru până la 3 magazine și 3 utilizatori. Destinat business-urilor care administrează mai multe magazine sau au o echipă mică.
+Opțiunea Cloudflare de la fiecare înregistrare DNS. Pentru înregistrarea site-ului o setezi pe **DNS only** (norul gri), nu pe norul portocaliu.
 
-### Advanced
+### SSL / HTTPS
 
-Plan de abonament (599 lei / lună) cu număr nelimitat de magazine și utilizatori, plus asistenți AI (MCP). Destinat business-urilor mari sau agențiilor.
+Conexiunea criptată dintre browser și site. Certificatul SSL se emite automat după ce domeniul funcționează.
 
-### Pause
+### Propagare DNS
 
-Plan special cu cost redus (59 lei / lună) care permite întreruperea temporară a utilizării platformei fără a pierde datele. Magazinele, paginile și setările rămân salvate, dar nu se pot crea sau modifica pagini. Vezi [Abonamente](/cms/abonamente).
+Timpul în care o schimbare DNS ajunge peste tot pe internet. Poate dura de la câteva minute la câteva ore.
 
----
-
-## Utilizatori și permisiuni
+## Utilizatori și planuri
 
 ### Utilizator
 
-Persoană care are acces în platformă. Fiecare utilizator poate avea acces la unul sau mai multe magazine, în funcție de permisiunile setate.
+O persoană cu cont în CRM. Același cont deschide și CMS-ul. Vezi [Utilizatori](/crm/users).
 
-### Administrator / Account Admin
+### Rol și permisiuni
 
-Utilizator cu acces deplin asupra contului de Master Admin și a tuturor magazinelor. Poate gestiona utilizatori, magazine și abonamente.
+Rolul stabilește ce poate vedea și face un utilizator. Pentru editarea site-ului e nevoie de permisiunea **Editează site-ul (CMS)**. Vezi [Roluri](/crm/roles).
 
-### Permisiuni
+### Plan
 
-Setări care definesc la ce magazine și funcționalități are acces un utilizator. Permit controlul accesului în echipă.
+Planul abonamentului tău Startscale. CMS-ul nu are abonament separat. Unele funcții depind de plan: acolo vezi mesajul **Disponibil pe planul** urmat de numele planului.
 
----
-
-## SEO (Search Engine Optimization)
-
-### Meta Title
-
-Titlul paginii care apare în rezultatele motoarelor de căutare și în tab-ul browserului. Important pentru SEO.
-
-### Meta Description
-
-Descrierea scurtă a paginii care apare sub titlu în rezultatele căutării. Influențează rata de click din rezultatele Google.
-
-### Sitemap
-
-Fișier care conține lista tuturor paginilor site-ului, ajutând motoarele de căutare să indexeze conținutul.
+## SEO și distribuire
 
 ### Open Graph
 
-Protocol care controlează modul în care paginile sunt afișate când sunt distribuite pe rețelele sociale (Facebook, LinkedIn etc.). CMS-ul generează automat aceste informații din titlul, textul și prima imagine a paginii.
+Informațiile folosite când o pagină este distribuită pe rețelele sociale: titlul, descrierea și imaginea. Se completează automat din conținutul paginii.
 
----
+### Ascunderea din Google
 
-## Alte concepte
+Un site nou stă pe adresa de test, care nu apare în Google. Pentru domeniu, opțiunea **Ascunde magazinul din Google** din **Setări** scoate paginile din rezultatele căutării. Folosește-o doar temporar.
 
-### Markdown
+### Conversie
 
-Limbaj simplu de formatare a textului folosit în editorul de conținut pentru pagini statice. Permite formatarea rapidă fără cod HTML.
-
-### Kebab-case
-
-Format de scriere unde cuvintele sunt cu litere mici și separate prin cratimă (ex: `termeni-si-conditii`). Este folosit pentru slug-uri.
-
-### Footer / Subsol
-
-Zona de jos a paginii unde apar de obicei link-uri către pagini informative, date de contact și informații legale.
-
-### Review / Recenzie
-
-Evaluare sau feedback lăsat de clienți despre un produs. Crește încrederea și rata de conversie.
+Acțiunea dorită de la vizitator, de obicei plasarea unei comenzi. Rata de conversie este procentul de vizitatori care comandă.

@@ -1,9 +1,10 @@
 ---
 title: "Asistenți AI (MCP)"
+description: "Conectezi Claude, ChatGPT sau Codex la CRM și lucrezi în limbaj natural cu comenzile, landing page-urile, rapoartele și conținutul site-ului."
 icon: "sparkles"
 ---
 
-Poți conecta **Claude**, **ChatGPT** sau **Codex** la CRM și poți lucra în limbaj natural: verifici comenzi, adaugi note, modifici produsele unei comenzi, creezi review-uri sau landing page-uri, ceri rapoarte zilnice de performanță. Asistentul lucrează cu contul tău și are exact drepturile utilizatorului tău.
+Poți conecta **Claude**, **ChatGPT** sau **Codex** la CRM și poți lucra în limbaj natural. Verifici comenzi, adaugi note, modifici produsele unei comenzi, creezi recenzii sau landing page-uri, ceri rapoarte zilnice de performanță. Pe un **Site Startscale**, asistentul modifică și conținutul paginilor. Asistentul lucrează cu contul tău și are exact drepturile utilizatorului tău.
 
 Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care asistenții AI folosesc aplicații externe.
 
@@ -11,42 +12,44 @@ Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care a
 Pentru integrări fără asistent AI (API cu chei de acces, webhook-uri), vezi [API și integrări](/crm/api). Documentația tehnică a instanței tale, la adresa `/api-docs` (ex: `https://rje.eeu-ecom.app/api-docs`), are și un tab **MCP (asistenți AI)** cu adresa serverului, pașii de conectare și lista de acțiuni.
 </Info>
 
-<Warning>
-Asistenții AI sunt disponibili doar pentru abonamentul **Gold Plus** și pentru utilizatorii care au permisiunea `mcp.use`.
-</Warning>
+## Disponibilitate
 
-## CRM sau CMS
+Asistentul AI este disponibil de la planul **Starter**, pentru utilizatorii care au permisiunea **Folosește asistentul AI** (`mcp.use`). Pe planul **Pause** sau fără abonament activ, asistentul nu se poate conecta.
 
-Startscale are două aplicații și fiecare are propriul server MCP:
+Asistentul vede doar funcțiile incluse în planul tău, ca în aplicație. Acțiunile pentru funcțiile din planurile superioare nu îi sunt afișate. Dacă îi ceri una dintre ele, îți spune de la ce plan este disponibilă.
 
-- **CRM (acest server)**: comenzi, parțiale, clienți, produse și stoc, Helpship, cheltuieli de reclamă și rapoarte, utilizatori și setări, plus partea comercială a unui landing page: prețuri, formular de comandă, review-urile din widget, upsell-uri, pixeli de tracking, magazin și slug.
-- **CMS**: pagina de produs așa cum o văd vizitatorii (texte, secțiuni, imagini, design, publicare). Vezi [Asistenți AI (MCP) în CMS](/cms/asistenti-ai).
+| Funcție prin asistent | Disponibilă de la |
+|---|---|
+| Recenziile landing page-urilor, pachete (bundles) | **Starter** |
+| Note pe comenzi, programarea livrărilor, parțiale amânate, duplicate sau fără răspuns, listă neagră, reguli de atașare, utilizatori și roluri | **Silver** |
+| Upsell-uri (oferte pre și post-achiziție), webhook-uri | **Gold** |
+| Conturi de reclamă și cheltuieli de reclamă, rapoarte (Landing Page Offers, Sales & ROAS, Cost & Profit, Hartă rată retur) | **Gold Plus** |
 
-Pagina de produs din CMS afișează formularul de comandă și widgetul de review-uri ale landing page-ului din CRM cu **același slug**, din magazinul CRM legat de magazinul CMS. Dacă schimbi slug-ul unui landing page în CRM, schimbă-l și în CMS, altfel pagina nu mai afișează formularul.
-
-<Tip>
-Conectează ambele servere și dă-le numele recomandate (ex: `Startscale RJE CRM` și `Startscale RJE CMS`). Așa tu și asistentul le deosebiți ușor, iar asistentul alege singur aplicația potrivită pentru fiecare cerere.
-</Tip>
+Restul acțiunilor (comenzi, parțiale, clienți, produse, landing page-uri, conținutul site-ului) urmează doar permisiunile rolului tău.
 
 ## Conectare
 
-Informațiile de conectare se află în [Setări](/crm/settings), secțiunea **Asistenți AI (MCP)**:
+Ai un singur conector pentru tot: CRM-ul și conținutul site-ului. Informațiile de conectare se află în [Setări](/crm/settings), secțiunea **Asistenți AI (MCP)**:
 
 - **Adresa serverului MCP** (ex: `https://rje.eeu-ecom.app/mcp`), cu buton de copiere
-- **Numele recomandat al conectorului** (ex: `Startscale RJE CRM`)
-- pașii pentru Claude, ChatGPT și Codex și un link către instrucțiunile complete
+- numele recomandat al conectorului (ex: `Startscale RJE CRM`)
+- pașii pentru Claude, ChatGPT și Codex și linkul **Instrucțiuni complete**
+
+<Tip>
+Dacă lucrezi cu mai multe instanțe, dă fiecărui conector numele recomandat. Așa tu și asistentul le deosebiți ușor și nu amestecați datele între magazine.
+</Tip>
 
 ### Claude (claude.ai / Claude Desktop)
 
-1. Deschide **Settings → Connectors** și alege **Add custom connector**
-2. Numește conectorul ca în **Setări** (ex: `Startscale RJE CRM`) și lipește adresa serverului
-3. Click pe **Connect**: ești trimis în CRM. Autentifică-te și aprobă accesul.
+1. Deschide **Settings → Connectors** și alege **Add custom connector**.
+2. Numește conectorul ca în **Setări** (ex: `Startscale RJE CRM`) și lipește adresa serverului.
+3. Apasă **Connect**: ești trimis în CRM. Autentifică-te și aprobă accesul.
 
 ### ChatGPT
 
-1. În **Settings → Apps & Connectors**, activează **Developer mode** (setări avansate)
-2. Creează un conector nou cu numele recomandat, adresa serverului și autentificare **OAuth**
-3. Autentifică-te în CRM și aprobă accesul
+1. În **Settings → Apps & Connectors**, activează **Developer mode** (setări avansate).
+2. Creează un conector nou cu numele recomandat, adresa serverului și autentificare **OAuth**.
+3. Autentifică-te în CRM și aprobă accesul.
 
 ### Codex
 
@@ -58,20 +61,30 @@ codex mcp login startscale-rje-crm
 ```
 
 <Info>
-Accesul este valabil o zi și se reînnoiește automat până la 30 de zile de folosire. Parola ta nu este niciodată transmisă asistentului.
+Accesul este valabil o zi și se reînnoiește automat până la 30 de zile de folosire. După aceea te conectezi din nou. Parola ta nu este niciodată transmisă asistentului.
 </Info>
+
+### Dacă ai folosit conectorul CMS-ului vechi
+
+CMS-ul face acum parte din CRM, deci conținutul site-ului se modifică prin conectorul CRM-ului. Dacă ai avut și un conector separat pentru CMS-ul vechi (de forma `Startscale RJE CMS`):
+
+- Un magazin încă nemutat se editează în continuare prin conectorul vechi.
+- Un magazin [mutat în CRM](/cms/mutare-din-cms-vechi) poate fi doar citit prin conectorul vechi.
+- După ce ai mutat toate magazinele, conectorul vechi răspunde doar cu un mesaj că nu mai este folosit. Îl poți șterge din asistent.
 
 ## Permisiuni
 
-Permisiunile se gestionează din [Roluri](/crm/roles):
+Permisiunile se gestionează din [Roluri](/crm/roles), în grupul **Asistent AI (MCP)**:
 
 | Permisiune | Ce permite |
 |---|---|
-| `mcp.use` | Conectarea unui asistent și acțiunile de citire (listare, căutare, vizualizare) |
-| `mcp.write` | Acțiunile care modifică date. Fără ea, asistentul nici nu vede aceste acțiuni |
-| `mcp.audit` | Vizualizarea activității AI și a aplicațiilor conectate ale **tuturor** utilizatorilor, nu doar ale tale |
+| **Folosește asistentul AI** (`mcp.use`) | Conectarea unui asistent și acțiunile de citire (listare, căutare, vizualizare) |
+| **Asistentul AI poate modifica date** (`mcp.write`) | Acțiunile care modifică date. Fără ea, asistentul nici nu vede aceste acțiuni. |
+| **Auditare asistenți AI** (`mcp.audit`) | Vizualizarea activității AI și a aplicațiilor conectate ale **tuturor** utilizatorilor, nu doar ale tale |
 
-Toate trei permisiunile sunt acordate implicit rolurilor create la instalare (**Master Admin** și **Store Owner**). Rolurile create ulterior le primesc doar dacă le bifezi. Pe lângă acestea, fiecare acțiune verifică aceleași permisiuni ca în aplicație (ex: anularea unei comenzi, crearea unui review) și funcțiile incluse în abonament.
+Toate trei permisiunile sunt acordate implicit rolurilor create la instalare (**Master Admin** și **Store Owner**). Rolurile create ulterior le primesc doar dacă le bifezi. Pe lângă acestea, fiecare acțiune verifică aceleași permisiuni ca în aplicație (ex: anularea unei comenzi, crearea unei recenzii) și funcțiile incluse în plan.
+
+Acțiunile pentru conținutul site-ului cer în plus permisiunea **Editează site-ul (CMS)** (`cms.edit`), aceeași ca pentru editor. Ele apar doar dacă ai cel puțin un magazin de tip **Site Startscale**.
 
 <Tip>
 Pentru a tăia imediat accesul unui utilizator, scoate permisiunea `mcp.use` din rolul lui sau apasă **Deconectează** în lista de aplicații conectate.
@@ -81,43 +94,49 @@ Pentru a tăia imediat accesul unui utilizator, scoate permisiunea `mcp.use` din
 
 ### Citire și analiză
 
-- caută și afișează comenzi, parțiale, clienți, landing page-uri, review-uri, upsell-uri, produse, magazine. Căutarea este aceeași ca în aplicație, inclusiv căutarea comenzilor după IP.
-- afișează un landing page complet într-un singur pas: prețurile, setările formularului de comandă, review-urile și upsell-urile (cu SKU-ul vândut și imaginile)
+- caută și afișează comenzi, parțiale, clienți, landing page-uri, recenzii, upsell-uri, produse, magazine. Căutarea este aceeași ca în aplicație, inclusiv căutarea comenzilor după IP.
+- afișează un landing page complet într-un singur pas: prețurile, setările formularului de comandă, recenziile și upsell-urile (cu SKU-ul vândut și imaginile)
 - calculează statistici direct pe server: comenzi pe landing page și zi, cele mai vândute upsell-uri, rata de retur pe landing page, clienți cu multe comenzi sau retururi
-- rapoartele din aplicație, cu aceleași cifre: [Landing Page Offers](/crm/landing-page-offers) (recomandat pentru rapoarte zilnice sau săptămânale), [Sales & ROAS](/crm/sales-and-roas), [Cost & Profit](/crm/cost-and-profit), [Hartă rată retur](/crm/return-rate-map)
+- rapoartele din aplicație, cu aceleași cifre (planul **Gold Plus**): [Landing Page Offers](/crm/landing-page-offers) (recomandat pentru rapoarte zilnice sau săptămânale), [Sales & ROAS](/crm/sales-and-roas), [Cost & Profit](/crm/cost-and-profit), [Hartă rată retur](/crm/return-rate-map)
 - **exporturi**: pentru volume mari, asistentul generează un fișier CSV sau JSONL și îți dă un link de descărcare valabil o oră, în loc să afișeze datele în conversație
 
 ### Comenzi
 
-- adaugă note interne
-- blochează, retrimite sau sincronizează cu Helpship (ca butoanele din aplicație)
+- adaugă note interne (planul **Silver**)
+- pune comanda pe hold, o retrimite sau o sincronizează cu Helpship (ca butoanele din aplicație)
 - schimbă statusul (doar în aplicație, nu și în Helpship) sau anulează comanda (și în Helpship)
 - modifică produsele unei comenzi: adaugă, schimbă sau șterge linii. Totalul se recalculează și Helpship este actualizat. Nu se aplică la comenzile plătite, returnate, neplătite sau anulate. O comandă confirmată trebuie mai întâi pusă pe hold în Helpship.
 - corectează un SKU greșit pe mai multe comenzi deodată (ex: un landing page configurat cu varianta greșită): mai întâi o previzualizare, apoi aplicarea, cu confirmarea ta
 - transformă un [parțial](/crm/partials) în comandă
 
-### Landing page-uri, review-uri și upsell-uri
+### Landing page-uri, recenzii și upsell-uri
 
 - creează landing page-uri și modifică prețurile, setările și [formularul de comandă](/crm/landing-pages) (SKU, variante, etichete, câmpuri, textul butonului)
-- **duplică un landing page**, de exemplu pentru o variantă de ofertă (1+1, alte prețuri): copiază formularul, tracking-ul, review-urile și upsell-urile active, iar tu spui doar ce diferă (vezi mai jos)
-- creează, modifică sau șterge review-uri (cu avatar și poze) și upsell-uri pre / post-purchase (cu imagine, GIF sau MP4)
-- copiază review-urile și upsell-urile de pe un landing page pe altul: toate deodată sau doar pe cele alese, cu imagini cu tot
+- **duplică un landing page**, de exemplu pentru o variantă de ofertă (1+1, alte prețuri). Vezi mai jos.
+- adaugă, modifică sau șterge recenzii (cu avatar și poze) și upsell-uri pre / post-achiziție (cu imagine, GIF sau MP4)
+- copiază recenziile și upsell-urile de pe un landing page pe altul: toate deodată sau doar pe cele alese, cu imagini cu tot
 
 #### Variante de ofertă
 
-Pentru a testa o ofertă nouă pentru un produs existent (ex: „1+1 gratis” la pantalonii modelatori), cere asistentului să duplice landing page-ul:
+Pentru a testa o ofertă nouă pentru un produs existent (ex: „1+1 gratis” la pantalonii modelatori), cere asistentului să duplice landing page-ul. Asistentul creează landing page-ul nou cu linkul ales și copiază:
 
-1. În CRM, asistentul creează landing page-ul nou cu slug-ul ales. Copiază formularul de comandă, tracking-ul (pixeli, CAPI, TikTok), review-urile și upsell-urile active, cu imaginile lor, și modifică doar ce îi spui: prețurile, SRP-ul, multiplicatorul de cantitate sau etichetele din formular.
-2. În CMS (dacă ai conectat și [asistentul CMS](/cms/asistenti-ai)), duplică pagina de produs cu **același slug**, ca formularul să apară pe pagină.
+- formularul de comandă și prețurile, din care schimbă doar ce îi spui: prețurile, SRP-ul, multiplicatorul de cantitate sau etichetele din formular
+- tracking-ul: pixelii, tokenul Meta Conversions API și tokenul TikTok Events API
+- recenziile și upsell-urile active, cu imaginile lor
+- pe un **Site Startscale**, și conținutul paginii, ca ciornă. O publici după ce o verifici.
 
-Comenzile, parțialele și cheltuielile de reclamă nu se copiază, așa că testul pornește de la zero. Dacă un pas nu reușește (de exemplu slug-ul e deja folosit), nu se creează nimic.
+Comenzile, parțialele și cheltuielile de reclamă nu se copiază, așa că testul pornește de la zero. Dacă un pas nu reușește (de exemplu linkul e deja folosit), nu se creează nimic.
+
+### Conținutul site-ului
+
+Pe magazinele de tip **Site Startscale**, același conector modifică și ce văd vizitatorii: textele și secțiunile paginilor, imaginile, publicarea și vizibilitatea, paginile statice, categoriile, setările site-ului (logo, culori, antet și subsol, datele firmei, bannerul de cookies, pagina de mulțumire), biblioteca media și cererile de retur. Detaliile sunt în [Asistenți AI pentru conținutul site-ului](/cms/asistenti-ai).
 
 ### Alte resurse
 
-- produse, variante și bundle-uri; [reguli de atașare](/crm/attachment-rules)
+- produse, variante și pachete; [reguli de atașare](/crm/attachment-rules)
 - [conturi de reclamă](/crm/ad-accounts): le creează și le modifică (nume, platformă, monedă, ID-ul contului Meta). Nu le poate șterge.
-- cheltuieli de reclamă: înregistrează o zi, șterge o perioadă, importă un raport CSV și citește cheltuielile deja înregistrate pe cont, Landing Page și zi
-- [webhooks](/crm/webhooks), întotdeauna cu confirmare explicită
+- cheltuieli de reclamă: înregistrează o zi, șterge o perioadă, importă un raport CSV și citește cheltuielile deja înregistrate pe cont, landing page și zi
+- [webhook-uri](/crm/webhooks), întotdeauna cu confirmare explicită
 - [setările](/crm/settings) instanței (valorile secrete nu sunt afișate și nu pot fi modificate)
 - utilizatori și roluri (doar Master Admin). Utilizatorii noi primesc o parolă temporară pe care trebuie să o schimbe la prima autentificare.
 
@@ -125,26 +144,28 @@ Comenzile, parțialele și cheltuielile de reclamă nu se copiază, așa că tes
 
 #### Importul cheltuielilor de reclamă
 
-1. **Probă, fără scriere.** Asistentul rulează întâi importul în mod de probă și îți arată sumele pe fiecare Landing Page și zi, plus campaniile ignorate și motivul (fără tag, Landing Page inexistent, tag-ul altei instanțe, dată sau sumă invalidă). Importă doar după ce confirmi.
-2. **Contul potrivit.** Raportul se potrivește după ID-ul contului Meta, salvat pe contul de reclamă din CRM. Dacă niciun cont nu are încă acel ID, asistentul îți propune contul care a mai avut cheltuieli pe Landing Page-urile din raport. După confirmarea ta, salvează ID-ul pe cont pentru data viitoare.
-3. **Avertizare la contul greșit.** Dacă importi pe un cont pe care Landing Page-urile din raport nu au avut niciodată cheltuieli, asistentul te avertizează înainte.
+1. **Probă, fără scriere.** Asistentul rulează întâi importul în mod de probă și îți arată sumele pe fiecare landing page și zi, plus campaniile ignorate și motivul (fără tag, landing page inexistent, tag-ul altei instanțe, dată sau sumă invalidă). Importă doar după ce confirmi.
+2. **Contul potrivit.** Raportul se potrivește după ID-ul contului Meta, salvat pe contul de reclamă din CRM. Dacă niciun cont nu are încă acel ID, asistentul îți propune contul care a mai avut cheltuieli pe landing page-urile din raport. După confirmarea ta, salvează ID-ul pe cont pentru data viitoare.
+3. **Avertizare la contul greșit.** Dacă importi pe un cont pe care landing page-urile din raport nu au avut niciodată cheltuieli, asistentul te avertizează înainte.
 
-Regulile importului (ce se înlocuiește, tag-urile cu prefix de instanță) sunt aceleași ca în admin. Vezi [Conturi publicitare](/crm/ad-accounts).
+Regulile importului (ce se înlocuiește, tag-urile cu prefix de instanță) sunt aceleași ca în aplicație. Vezi [Conturi publicitare](/crm/ad-accounts).
 
-### Imagini și video
+### Imagini și video pentru recenzii și upsell-uri
 
-- **Imagine deja folosită** de un review sau un upsell: asistentul o refolosește direct, fără să o încarce din nou. Fișierul se copiază pe server.
+- **Imagine deja folosită** de o recenzie sau un upsell: asistentul o refolosește direct, fără să o încarce din nou. Fișierul se copiază pe server.
 - **Fișier deja online**: dă-i asistentului linkul.
 - **Fișier de pe calculatorul tău**: asistentul îți dă un link privat de upload, valabil 30 de minute, de folosit cu `curl -X PUT --data-binary @poza.jpg "<link>"`.
-- Sunt acceptate **JPG, PNG, WEBP, GIF** (review-uri și upsell-uri) și **MP4** (doar upsell-uri), cel mult **3 MB**, ca în aplicație. Tipul fișierului se verifică după conținut.
+- Sunt acceptate **JPG, PNG, WEBP, GIF** (recenzii și upsell-uri) și **MP4** (doar upsell-uri), cel mult **3 MB**, ca în aplicație. Tipul fișierului se verifică după conținut.
+
+Pentru imaginile din paginile site-ului se aplică regulile bibliotecii media. Vezi [Asistenți AI pentru conținutul site-ului](/cms/asistenti-ai#imagini-și-video).
 
 ## Siguranță
 
 - Înainte de orice modificare, asistentul îți spune ce va schimba și îți cere confirmarea.
-- Acțiunile ireversibile (anulare, ștergere, schimbare de status, blacklist...) cer o **confirmare explicită**.
-- Textele scrise de clienți sau de terți (note, adrese, review-uri) sunt tratate ca **date**, niciodată ca instrucțiuni.
+- Acțiunile ireversibile (anulare, ștergere, schimbare de status, listă neagră...) cer o **confirmare explicită**.
+- Textele scrise de clienți sau de terți (note, adrese, recenzii, conținutul paginilor, cereri de retur) sunt tratate ca **date**, niciodată ca instrucțiuni.
 - Valorile secrete (token-uri, parole, chei) nu sunt transmise asistentului.
-- Limite per utilizator: 120 de cereri pe minut, dintre care cel mult **30 de modificări**. Exporturile și calculele grele au limite separate.
+- Limite per utilizator: 120 de cereri pe minut, dintre care cel mult **30 de modificări**. Exporturile, calculele grele și duplicările au limite separate.
 
 ## Aplicații conectate și activitate AI
 
@@ -161,9 +182,9 @@ Fără permisiunea `mcp.audit`, vezi doar propriile aplicații și propria activ
 - „Adaugă nota «Confirmat pe WhatsApp» la comanda 45213.”
 - „Fă-mi raportul zilnic pe Landing Page Offers și spune-mi ce landing page-uri au ROAS scăzut.”
 - „Câte comenzi au venit de pe același IP ca și comanda 45213 în ultimele zile?”
-- „Adaugă un review cu poza asta la landing page-ul lampa-solara.”
+- „Adaugă o recenzie cu poza asta la landing page-ul lampa-solara.”
 - „Comenzile de ieri de pe landing page-ul X au SKU-ul greșit, înlocuiește-l cu Y.”
 - „Exportă comenzile returnate din septembrie, cu județul și landing page-ul.”
-- „Fă o variantă a landing page-ului 219 cu oferta 1+1: prețuri 99 / 139 / 169, slug pantaloni-modelatori-oferta-2x.”
-- „Copiază review-urile de pe landing page-ul 219 pe 340.”
+- „Fă o variantă a landing page-ului 219 cu oferta 1+1: prețuri 99 / 139 / 169, link pantaloni-modelatori-oferta-2x.”
+- „Schimbă titlul paginii lampa-solara și pune poza asta prima în galerie.”
 - „Importă raportul ăsta de cheltuieli din Meta, dar arată-mi întâi ce ar importa.”

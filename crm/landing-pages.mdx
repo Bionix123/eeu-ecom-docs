@@ -1,365 +1,419 @@
 ---
-title: "Pagini de destinație"
+title: "Landing pages"
+description: "Paginile pe care vinzi: oferta cu prețuri, formularul de comandă, upsell-urile, recenziile, tracking-ul și codul pentru site."
 icon: "file-lines"
 ---
 
-Pagina **Pagini de destinație** (Landing Pages) permite gestionarea paginilor tale de vânzare. Aici poți crea și configura pagini de destinație pentru produsele tale, seta oferte, prețuri și opțiuni de personalizare.
+Un **landing page** (pagină de destinație) este pagina pe care vinzi un produs. Aici setezi partea comercială a paginii: oferta cu cele trei pachete, formularul de comandă, upsell-urile, recenziile, cadourile, tracking-ul și cheltuielile cu reclamele.
 
-## Tabel pagini de destinație
-
-Tabelul afișează toate paginile de destinație configurate cu următoarele informații:
-
-<Frame caption="Tabel pagini de destinație">
-![Landing Pages Table](/images/landing-pages-table.png)
-</Frame>
-
-### Coloane disponibile
-
-- **ID** - ID-ul paginii de destinație în sistem
-- **Pagină** - Numele paginii (îngroșat), produsul cu eticheta statusului său (Active, Testing, Leftover, Paused) și link-ul `magazin/slug`, care deschide pagina într-un tab nou
-- **Link-uri** - Link-urile pentru previzualizare formular și widget recenzii + tutoriale pentru utilizare
-- **Prețuri** - Prețurile pentru **1 buc.**, **2 buc.**, **3 buc.** și **Livrare**, în moneda magazinului. Dacă SRP-ul este mai mare decât prețul pentru o bucată, apare tăiat lângă el.
-- **Status post achizitie** - Dacă pagina are activate ofertele post achizitie (planul Gold)
-- **Status urmărire** - Configurarea tracking-ului (Sursă urmărire și Status)
-
-### Filtre
-
-- **Filtru Status Pagină de Destinație**: **Activ** sau **Testare**, după statusul produsului paginii
-- **Filtru Magazin Pagină de Destinație**: paginile unui anumit magazin
-
-### Sursă urmărire
-
-Coloana **Sursă urmărire** indică de unde provin setările de tracking:
-
-- **Setări magazin** - Se folosesc setările implicite de la nivel de magazin
-- **Setări personalizate** - Pagina folosește setări proprii de tracking, diferite de cele ale magazinului
+Paginile se gestionează în CMS. În meniul lateral al CRM-ului apasă **Deschide CMS**, apoi **Landing pages**.
 
 <Info>
-Dacă tracking-ul a fost setat la nivel de magazin, nu este necesar să fie setat și la nivel de landing page. Setările se vor prelua automat de la magazin. Setările personalizate sunt necesare doar când dorești ca acea pagină să aibă un alt pixel sau token API conversii diferit față de celelalte pagini din magazin.
+Pe un **Site Startscale**, textele, secțiunile și imaginile paginii le construiești în editor. Le găsești în [Pagini de produs](/cms/pagini-produs). Pe un **Site propriu**, pui formularul de comandă pe site-ul tău cu codul din secțiunea **Cod pentru site**.
 </Info>
 
-### Acțiuni disponibile
+## Lista de landing pages
 
-Pentru fiecare pagină de destinație din tabel, sunt disponibile următoarele acțiuni:
+Lista arată paginile tuturor magazinelor tale. Aceeași listă apare și în pagina fiecărui magazin, la **Pagini de produs** (vezi [Magazine](/crm/stores)).
 
-- **Vizualizare detalii** (iconița **ochi**) - Accesează pagina de detalii pentru a gestiona recenzii și oferte pre/post-achiziție
-- **Editare** - Modifică setările paginii de destinație
-- **Ștergere** - Șterge pagina de destinație
+### Coloane
 
-## Creare pagină de destinație
+- **Landing page**: numele paginii, poza produsului, produsul și linkul (de exemplu `/lampa-solara`)
+- **Magazin**: domeniul magazinului și tipul lui (**Site Startscale** sau **Site propriu**). Coloana apare doar dacă ai cel puțin două magazine.
+- **Preț**: prețul pentru o bucată. Dacă prețul tăiat este mai mare, apare tăiat lângă el.
+- **Status**: starea paginii (vezi mai jos)
+- **Comenzi**: numărul de comenzi primite de pagină
+- **Modificat**: când a fost modificată ultima dată
 
-### Informații de bază
+Poți sorta lista după **Landing page**, **Preț**, **Comenzi** și **Modificat**.
 
-<Frame caption="Formular creare pagină - Informații de bază">
-![Landing Page Create Form - Part 1](/images/landing-page-create-1.png)
-</Frame>
+### Statusuri
 
-#### Produs
-Selectează produsul asociat cu această pagină de destinație.
+Pentru o pagină de pe un **Site Startscale**:
 
-#### Magazin
-Alege magazinul responsabil căruia îi aparține această pagină de destinație.
+- **Publicat**: pagina e live și clienții pot comanda
+- **Ciornă**: pagina există, dar nu e încă pe site
+- **Fără conținut**: pagina nu a fost încă construită în editor
 
-#### Nume
-Introdu un nume descriptiv pentru această pagină de destinație.
+Lângă **Publicat** sau **Ciornă** poate apărea și unde apare pagina: **Doar cu link** sau **Doar în categorie**.
 
-<Tip>
-Folosește un nume sugestiv care te ajută să identifici rapid pagina (ex: "Produs Premium - Campanie Vara 2026").
-</Tip>
+Pentru o pagină de pe un **Site propriu**:
 
-#### Slug
-Introdu un nume pentru calea finală a slide-ului paginii de destinație (ex: "produs" va deveni magazinulmeu.com/produs).
+- **Formular gata**: formularul de comandă are varianta preselectată
+- **Formular neconfigurat**: formularul nu are încă un produs de vândut
+
+O pagină ștearsă are statusul **Șters**.
+
+### Căutare și filtre
+
+Caseta **Caută nume, link sau produs** caută în numele paginii, în link și în produs.
+
+Filtrele disponibile:
+
+- **Magazin**: paginile unui magazin (apare doar dacă ai cel puțin două magazine)
+- **Tip**: **Site Startscale** sau **Site propriu**
+- **Status**: **Publicat** sau **Ciornă**
+- **Unde apare**: **În catalog**, **Doar cu link** sau **Doar în categorie** (pentru paginile de pe un Site Startscale)
+- **Produs**: paginile unui produs
+
+### Acțiuni rapide
+
+Click pe un rând deschide pagina. Din meniul **…** al fiecărui rând ai:
+
+- **Deschide**
+- **Construiește pagina**: deschide editorul (Site Startscale)
+- **Vezi pagina live**: pentru o pagină publicată
+- **Copiază linkul paginii**
+- **Copiază linkul formularului**: pentru un Site propriu
+- **Duplică**
+- **Restaurează**: pentru o pagină ștearsă
+- **Șterge**
+
+### Landing pages șterse
+
+Când ai pagini șterse, deasupra listei apar filele **Toate** și **Șterse**. În **Șterse** vezi paginile șterse și le poți readuce cu **Restaurează**.
 
 <Warning>
-Slug-ul trebuie să fie unic și să conțină doar litere mici, cifre și cratime. Nu folosi spații sau caractere speciale.
+O pagină care are comenzi nu poate fi ștearsă. În meniu apare **Are comenzi: nu se poate șterge**. Ca să nu mai primească comenzi, scoate-o de pe site: treci-o în ciornă (Site Startscale) sau scoate formularul de pe pagina ta (Site propriu).
 </Warning>
 
-#### Versiune formular
-Aspectul formularului de comandă: **Original** (implicit) sau **Modern**. Câmpurile și funcționarea sunt aceleași în toate versiunile.
+## Adaugă un landing page
 
-#### Calea paginii Thank You
-Exemplu: Calea Thank You `/multumim-frumos` va direcționa clientul pe pagina `magazinulmeu.ro/multumim-frumos` după plasarea comenzii.
+Apasă **Adaugă landing page**. Ghidul are cinci pași, cu un rezumat alături care se completează pe măsură ce avansezi.
 
-⚠️ **Pentru utilizatorii CMS:** Calea Thank You este `/thank-you`. Momentan această pagină nu poate fi customizată dar acest lucru va fi implementat în curând. În cazul paginilor cu oferte post-achiziție, widget-ul este afișat automat pe această pagină.
+<Steps>
+  <Step title="Magazin">
+    Alegi magazinul pe al cărui domeniu va fi pagina. Fiecare magazin arată tipul lui: pe un **Site Startscale** construiești pagina cu editorul, pe un **Site propriu** pui formularul pe site-ul tău. Dacă ai un singur magazin, ghidul începe direct cu pasul **Produs**.
+  </Step>
+  <Step title="Produs">
+    Alegi produsul pe care îl vinzi. Poți căuta după nume sau SKU. Produsele pe pauză, eșuate sau fără stoc nu se pot alege: lângă ele scrie, de exemplu, **Nu se poate vinde cât e pe pauză**.
+  </Step>
+  <Step title="Nume și link">
+    **Nume** este doar pentru tine: apare în CRM și în rapoarte, nu pe site. **Link** este adresa paginii pe site. Ambele se completează automat din numele produsului și le poți schimba.
+  </Step>
+  <Step title="Ofertă">
+    Prețurile pentru **O bucată**, **Două bucăți** și **Trei bucăți**, **Preț tăiat** și **Livrare**. Dacă produsul mai are un landing page în aceeași monedă, prețurile se preiau de acolo: vezi mesajul **Am preluat prețurile din „...”. Le poți schimba.** Sub câmpuri vezi cum arată oferta pentru client.
+  </Step>
+  <Step title="Formular">
+    **Varianta preselectată**, comutatorul **Produsul are variante** (dacă produsul are mai multe variante) și **Etichete pe pachete**. Pentru un Site propriu completezi aici și **Pagina de mulțumire**. Restul setărilor le găsești oricând în **Formular de comandă**.
+  </Step>
+</Steps>
 
-<Info>
-Pagina Thank You este pagina pe care clientul o vede după ce a plasat comanda cu succes. Aici poți afișa mesaje de confirmare, oferte suplimentare sau instrucțiuni pentru client.
-</Info>
+La final apasă **Adaugă landing page-ul**.
 
-## Setări ofertă
-
-
-
-<Frame caption="Formular creare pagină - Setări ofertă">
-![Landing Page Create Form - Part 2](/images/landing-page-create-2.png)
-</Frame>
-
-Secțiunea **Setări ofertă** conține, în ordine: **Setări formular**, **Schemă de culori**, multiplicatorul de cantitate și prețurile.
-
-### Setări formular
-
-Câmpul **Setări formular** are cinci părți, fiecare cu previzualizare.
-
-#### Varianta preselectată
-Produsul selectat automat când clientul deschide formularul. Caută SKU-ul printre **Variante Produs** și **Pachete**. Varianta preselectată trebuie să fie printre variantele afișate în formular.
-
-#### Oferte de cantitate
-Textele celor 3 carduri de ofertă (1, 2 și 3 bucăți): pentru **Oferta 1**, **Oferta 2** și **Oferta 3** completezi **Etichetă** (ex: "Cel mai vândut") și **Text cantitate** (ex: "Doi"). Prețurile se setează mai jos, la **Prețuri**.
-
-#### Variante în formular
-Variantele dintre care alege clientul (culoare, mărime...), în ordinea afișării. Pentru fiecare alegi **SKU**-ul și **Nume Afișare** (maxim 20 de caractere). Ordinea se schimbă cu **Mută mai sus** / **Mută mai jos**, iar o variantă nouă se adaugă cu **Adaugă variantă**.
-
-Comutatorul **Afișează numele pe imagini** afișează numele variantelor deasupra imaginilor în formular.
-
-#### Câmpuri suplimentare
-Pentru **Email**, **Cod poștal** și **Notă de la client** alegi **Ascuns**, **Opțional** sau **Obligatoriu**. Dacă nota nu este ascunsă, poți seta și **Text Placeholder Notă**.
-
-<Tip>
-Nu recomandăm câmpul de email obligatoriu: mulți clienți nu folosesc adrese de email, iar rata de conversie poate scădea.
-</Tip>
-
-#### Butonul de comandă
-Textul de pe butonul care trimite comanda (ex: "Plasează comanda!"), cu previzualizare alături. Gol înseamnă textul implicit, în limba formularului.
-
-### Schemă de culori
-
-Personalizează culorile formularului de comandă:
-
-- **Culoarea primară** - Culoarea principală a formularului
-- **Culoarea accent** - Culoarea pentru butoane și elemente interactive
-- **Culoarea fundal** - Culoarea de fundal a formularului
-
-Dacă nu modifici aceste culori, pagina preia schema de culori a magazinului.
-
-### Multiplicator cantitate
-
-Valoarea implicită este 1. Dacă dorești să afișezi oferte în care cantitatea este multiplicată, poți seta această valoare.
-
-Exemplu: Setând valoarea la 2, clienții vor primi 2 / 4 / 6 unități în loc de 1 / 2 / 3.
-
-### Prețuri
-
-#### Preț 1, Preț 2, Preț 3
-Setează prețurile pentru cele 3 oferte disponibile.
+- Pe un **Site Startscale**, se deschide pagina nou creată, cu butonul **Construiește pagina**. Continuă în [Pagini de produs](/cms/pagini-produs).
+- Pe un **Site propriu**, se deschide secțiunea **Cod pentru site**, cu codul formularului de pus pe pagina produsului.
 
 <Warning>
-Asigură-te că prețul pentru oferta 3 se împarte exact la 3 pentru a evita erori de afișare a prețurilor.
+Linkul poate avea cel mult 40 de caractere: doar litere, cifre și cratimă (-), fără spații. Trebuie să fie unic în magazin. Scurt și fără diacritice merge cel mai bine.
 </Warning>
 
+<Note>
+Paginile create din CMS folosesc formularul **Modern**. Pe un Site Startscale, pagina de mulțumire este cea a magazinului: o configurezi în [Pagina de mulțumire](/cms/pagina-de-multumire).
+</Note>
 
-#### Preț transport
-Setează prețul pentru transportul produsului (poate fi 0 pentru transport gratuit).
+## Pagina unui landing page
 
-#### Status post achiziție
-Selectează dacă dorești ca ofertele post-achiziție să fie afișate pe pagina de mulțumire.
+Sus vezi numele paginii, magazinul și tipul lui. Pe un **Site Startscale**, eticheta de status din antet este și meniul de publicare: de acolo alegi **Publică pagina** sau **Treci pagina în ciornă** și unde apare pagina (**În catalog**, **Doar cu link**, **Doar în categorie**). Detaliile sunt în [Pagini de produs](/cms/pagini-produs).
+
+Meniul **…** din dreapta sus are **Vezi pagina live**, **Copiază linkul paginii**, **Copiază linkul formularului** (Site propriu), **Duplică** și **Vezi comenzile în CRM**.
+
+Secțiunile din stânga, în ordine:
+
+| Secțiune | Ce găsești | Disponibilă |
+| --- | --- | --- |
+| **Conținut** | Deschide editorul paginii | Doar pe un Site Startscale |
+| **Prezentare** | Linkul, cifrele și pașii rămași | Toate planurile |
+| **Ofertă** | Produsul, prețurile, livrarea, multiplicatorul | Toate planurile |
+| **Formular de comandă** | Ce se comandă, textele, câmpurile, butonul, aspectul | Toate planurile |
+| **Upsell-uri** | Ofertele din formular și de după comandă | De la planul **Gold** |
+| **Reguli de atașare** | Cadourile adăugate automat în comenzi | De la planul **Silver** |
+| **Recenzii** | Comentariile din widgetul de recenzii | De la planul **Starter** |
+| **Tracking** | Pixelii Meta și TikTok și tokenurile lor | Toate planurile |
+| **Cheltuieli reclame** | Ce ai cheltuit pe reclame pentru pagină | De la planul **Gold Plus** |
+| **Cod pentru site** | Codurile de pus pe site-ul tău | Doar pe un Site propriu |
+| **Setări** | Nume, link, magazin, duplicare, ștergere | Toate planurile |
+
+Secțiunile pe care planul tău nu le include apar cu un lacăt și mesajul **Disponibil pe planul ...**. Secțiunile pe care rolul tău nu le poate deschide nu apar deloc.
+
+## Prezentare
+
+- **Linkul paginii**: adresa paginii, cu buton de copiere și **Deschide**. Sub ea vezi dacă pagina e live sau ce mai lipsește ca linkul să meargă.
+- **Cifre**: **Comenzi**, **Comenzi în ultimele 30 de zile**, **Ultima comandă** și **Preț pentru o bucată**
+- **Pași următori**: ce mai e de făcut, fiecare pas cu link spre secțiunea lui. Pașii posibili sunt **Construiește pagina**, **Publică pagina**, **Alege ce se comandă**, **Pune formularul pe site**, **Adaugă recenzii**, **Adaugă un upsell**, **Conectează pixelul** și **Setează pagina de mulțumire**. Când ai terminat, apare **Totul e pregătit. Spor la vânzări!**
+
+## Ofertă
 
 <Info>
-Ofertele pre-achiziție și post-achiziție sunt disponibile începând cu planul **Gold**.
+Oferta este aceeași pe orice tip de site: prețurile de aici sunt prețurile pe care le plătește clientul.
 </Info>
 
-<Frame caption="Formular creare pagină - Prețuri și personalizare">
-![Landing Page Create Form - Part 3](/images/landing-page-create-3.png)
-</Frame>
+- **Produs**: produsul vândut pe pagină, folosit pentru rapoarte și stoc
+- **O bucată**, **Două bucăți**, **Trei bucăți**: prețul total al fiecărui pachet, nu prețul pe bucată
+- **Preț tăiat**: prețul de la care se face reducerea, pentru o bucată
+- **Livrare**: cât plătește clientul pentru livrare. 0 înseamnă livrare gratuită.
+- **Multiplicator ofertă**: înmulțește bucățile din comandă, la același preț
 
-## Urmărire conversii
+În dreapta, caseta **Ce vede clientul** arată cele trei pachete cu prețul pe bucată, prețul tăiat, procentul de reducere și livrarea.
 
-Configurează urmărirea conversiilor pentru această pagină de destinație.
+### Prețul tăiat
 
-### ID Facebook Pixel
-Introdu ID-ul Facebook Pixel pentru urmărire (opțional - se va folosi cel de la magazin dacă nu este completat).
-
-### Token API conversii
-Introdu token-ul API pentru conversii Facebook (opțional - se va folosi cel de la magazin dacă nu este completat).
-
-### ID TikTok Pixel
-Introdu ID-ul TikTok Pixel pentru urmărire (opțional - se va folosi cel de la magazin dacă nu este completat).
-
-### Urmărire client-side activată (Facebook & TikTok Pixel)
-Bifează această opțiune pentru a instala automat codul Facebook și TikTok Pixel pe această pagină.
-
-### Urmărire server-side activată (API conversii)
-Bifează această opțiune pentru a activa urmărirea server-side prin API-ul de conversii.
-
-### Nume eveniment conversie (opțional)
-Setează un nume personalizat pentru evenimentul de conversie.
-
-<Info>
-**Setări implicite:** Dacă nu completezi câmpurile de tracking, pagina va folosi automat setările configurate la nivel de magazin. Completează aceste câmpuri doar dacă dorești să folosești pixeli sau token-uri diferite pentru această pagină specifică.
-</Info>
+Dacă prețul tăiat este egal cu prețul unei bucăți sau mai mic, prețul tăiat și etichetele de reducere nu se afișează. Dacă produsul nu are reducere, scrie aici prețul unei bucăți.
 
 <Warning>
-Folosirea de setări personalizate de tracking pentru fiecare pagină poate complica raportarea. Recomandăm să folosești setările de la nivel de magazin pentru consistență, cu excepția cazurilor în care ai nevoie de tracking separat pentru campanii specifice.
+Prin lege, prețul tăiat trebuie să fie cel mai mic preț la care ai vândut produsul în ultimele 30 de zile dinaintea reducerii.
 </Warning>
 
-## Gestionare recenzii și oferte
+### Multiplicatorul ofertei
 
-Pentru a accesa funcționalitățile de recenzii și oferte pre/post-achiziție, apasă pe iconița **ochi** (Vizualizare detalii) din tabelul de pagini de destinație pentru landing page-ul dorit.
+Valoarea implicită este 1. La 2, **O bucată** trimite 2 bucăți, **Două bucăți** trimite 4, iar **Trei bucăți** trimite 6. Așa faci oferte de tip 1+1. Previzualizarea arată câte bucăți primește clientul la fiecare pachet.
 
-<Frame caption="Pagina de detalii - Recenzii și oferte">
-![Landing Page Details](/images/landing-pages-detail.png)
-</Frame>
+### Avertismente
 
-Pagina de detalii conține trei secțiuni principale:
-- **Recenzii** - Gestionarea recenziilor afișate pe pagina de destinație
-- **Oferte pre-achiziție** - Configurarea ofertelor upsell din formular
-- **Oferte post-achiziție** - Configurarea ofertelor upsell de pe pagina de mulțumire
+Previzualizarea te avertizează când:
 
-### Recenzii
+- prețul pe bucată nu scade la pachetele mai mari: **Prețul pe bucată ar trebui să scadă la pachetele mai mari.**
+- prețul tăiat nu este mai mare decât prețul unei bucăți, deci reducerea nu se afișează
 
-<Info>
-Funcționalitatea de recenzii este disponibilă începând cu planul **Starter**.
-</Info>
+## Formular de comandă
 
-Recenziile sunt afișate în widget-ul de recenzii de pe pagina de destinație și ajută la creșterea încrederii clienților.
+În dreapta vezi tot timpul cum arată pachetele în formular.
 
-#### Adăugare recenzie
+### Ce se comandă
 
-Pentru a adăuga o recenzie nouă, apasă butonul **"Creează Landing Page Review"** și completează formularul:
+- **Varianta preselectată**: ce primește clientul dacă nu alege altceva. Cauți printre **Variante** și **Pachete** după nume sau SKU. Pachetele apar de la planul **Starter** (vezi [Pachete](/crm/bundles)).
+- **Produsul are variante**: pornește comutatorul ca clientul să aleagă culoarea, mărimea etc. Fără variante, formularul vinde doar varianta preselectată.
 
-**Câmpuri formular:**
+Când comutatorul e pornit, lista se completează cu variantele produsului. Pentru fiecare variantă alegi SKU-ul și **Nume afișat (max. 20)**. O variantă poate fi marcată **Preselectată** sau poți apăsa **Fă-o preselectată**. Ordinea se schimbă cu **Mută mai sus** și **Mută mai jos**, iar o variantă nouă se adaugă cu **Adaugă variantă** (cel mult 20).
 
-- **Name** - Numele autorului recenziei
-- **Author** - Autorul recenziei (poate fi același cu Name sau diferit)
-- **Comment** - Textul recenziei (comentariul clientului)
-- **Timestamp** - Folosește 1z / 3sapt. / 1lun. pentru a face recenziile mai credibile și asemănătoare ca cele reale de pe Facebook
-- **Likes** - Numărul de like-uri pentru recenzie
-- **Heart reacts** - Numărul de reacții cu inimă
-- **Care reacts** - Numărul de reacții de îngrijorare
-- **Replied count** - Numărul de răspunsuri la recenzie
-- **Comment photo** - Fotografie atașată recenziei (opțional)
-- **Landing Page** - Pagina de destinație la care se atașează recenzia
-
-<Tip>
-Pentru a face recenziile mai credibile, variază numărul de like-uri, reacții și răspunsuri. Folosește timestamp-uri realiste și adaugă fotografii când este posibil.
-</Tip>
-
-#### Previzualizare recenzii
-
-După ce ai adăugat recenzii, le poți previzualiza accesând link-ul din coloana **"Link-uri utile"** din tabelul de pagini de destinație.
-
-<Info>
-Widget-ul de recenzii afișează doar comentariile, fără antetul cu stele și numărul de recenzii.
-</Info>
-
-### Oferte pre-achiziție
-
-<Info>
-Ofertele pre-achiziție și post-achiziție sunt disponibile începând cu planul **Gold**.
-</Info>
-
-Ofertele pre-achiziție sunt upsell-uri afișate în formularul de comandă, înainte ca clientul să finalizeze comanda.
-
-#### Adăugare ofertă pre-achiziție
-
-Pentru a adăuga o ofertă pre-achiziție, apasă butonul **"Creează Purchase Offer"** din secțiunea **"Oferte pre-achiziție"** și completează formularul:
-
-**Câmpuri formular:**
-
-- **Landing Page** - Pagina de destinație la care se atașează oferta (pre-completat)
-- **Type** - Tipul ofertei: **Pre-achiziție** sau **Post-achiziție**
-- **Vendable** - Produsul ofertat: **Variantă produs** sau **Bundle** (pachet)
-- **Variantă/Bundle** - Selectează varianta de produs sau bundle-ul specific
-- **Title** - Titlul ofertei (ex: "Adaugă un creion extra!")
-- **Description** - Descrierea ofertei (detalii despre produs sau beneficii)
-- **Quantity** - Cantitatea oferită
-- **SRP** - Prețul recomandat de vânzare (cel tăiat)
-- **Price** - Prețul ofertei
-- **Active** - Bifează pentru a activa oferta
-- **Media** - Imagine pentru ofertă
-- **Display Order** - Ordinea de afișare (pentru multiple oferte). Ofertele cu Display Order mai mic sunt afișate mai sus.
-
-<Tip>
-Pentru ofertele pre-achiziție, folosește prețuri atractive și descrieri clare care evidențiază beneficiile produsului adăugat. Testează diferite variante folosind câmpul Split.
-</Tip>
-
-### Oferte post-achiziție
-
-Ofertele post-achiziție sunt upsell-uri afișate pe pagina de mulțumire, după ce clientul a plasat comanda inițială.
-
-#### Adăugare ofertă post-achiziție
-
-Pentru a adăuga o ofertă post-achiziție, apasă butonul **"Creează Purchase Offer"** din secțiunea **"Oferte post-achiziție"** și completează formularul cu aceleași câmpuri ca la ofertele pre-achiziție, dar selectând **Type: Post-achiziție**.
-
-**Diferențe față de ofertele pre-achiziție:**
-
-- Ofertele post-achiziție apar pe pagina de mulțumire, după plasarea comenzii
-- Clientul trebuie să confirme adăugarea produselor post-achiziție
-- Comenzile cu produse post-achiziție neconfirmate rămân în status **New** până la confirmare
+Comutatorul **Afișează numele variantelor** scrie numele fiecărei variante sub poza ei, în formular.
 
 <Warning>
-Comenzile cu oferte post-achiziție neconfirmate nu sunt trimise automat în Helpship. Trebuie să confirmi sau să elimini produsele post-achiziție din pagina [Comenzi](/crm/orders) pentru a procesa comanda.
+Varianta preselectată trebuie să fie printre variantele de ales. Altfel apare mesajul **Varianta preselectată trebuie să fie printre variantele de ales.**
 </Warning>
 
-<Info>
-Pentru a activa afișarea ofertelor post-achiziție pe pagina de mulțumire, asigură-te că ai setat **Status post achiziție** la crearea/editarea paginii de destinație.
-</Info>
+### Textele pachetelor
 
-#### Gestionare oferte post-achiziție în comenzi
+Pentru fiecare pachet (1, 2 și 3) completezi:
 
-Ofertele post-achiziție pot avea următoarele statusuri în comenzi:
+- **Text cantitate**: de exemplu „Doi”. Gol înseamnă textul obișnuit, în limba formularului.
+- **Etichetă**: un mesaj scurt deasupra pachetului, de exemplu „Cel mai vândut”. Opțională.
 
-- **None** - Nu există produse post-achiziție în comandă
-- **Confirmed** - Clientul a confirmat produsele post-achiziție
-- **Unconfirmed** - Clientul nu a confirmat produsele post-achiziție
+### Câmpuri în plus
 
-Pentru mai multe detalii despre gestionarea comenzilor cu oferte post-achiziție, consultă pagina [Comenzi](/crm/orders).
-
-### Bune practici pentru recenzii și oferte
-
-#### Recenzii
-- Adaugă recenzii autentice și variate
-- Folosește fotografii reale când este posibil
-- Variază timestamp-urile pentru a părea natural
-- Menține un ton pozitiv dar realist
-- Actualizează recenziile periodic
-
-#### Oferte pre-achiziție
-- Oferă produse complementare relevante
-- Folosește prețuri atractive (reduceri clare)
-- Limitează numărul de oferte (1-3 maxim)
-- Testează diferite variante cu Split testing
-- Asigură-te că imaginile sunt de calitate
-
-#### Oferte post-achiziție
-- Oferă produse care completează comanda inițială
-- Folosește descrieri clare și beneficii evidente
-- Setează prețuri competitive
-- Monitorizează rata de confirmare
-- Contactează clienții cu oferte neconfirmate
+Numele, telefonul și adresa sunt mereu cerute. Pentru **Email**, **Cod poștal** și **Notă de la client** alegi **Ascuns**, **Opțional** sau **Obligatoriu**. Dacă nota nu este ascunsă, poți scrie și **Text de ajutor în câmpul de notă** (de exemplu „Scrie culoarea dorită”).
 
 <Tip>
-Pentru cele mai bune rezultate, combină recenzii autentice cu oferte relevante și bine poziționate. Testează diferite combinații pentru a găsi ce funcționează cel mai bine pentru publicul tău.
+Nu recomandăm emailul obligatoriu: mulți clienți nu folosesc adrese de email, iar rata de conversie poate scădea.
 </Tip>
+
+### Butonul de comandă
+
+**Textul butonului** este textul de pe butonul care trimite comanda, cu previzualizare alături. Gol înseamnă textul implicit al magazinului.
+
+### Aspect și pagina de mulțumire
+
+Opțiunile de aspect sunt strânse sub **Aspect și pagina de mulțumire** (Site propriu) sau **Aspect** (Site Startscale).
+
+- **Versiunea formularului**: **Original** sau **Modern**. Câmpurile și funcționarea sunt aceleași, se schimbă doar aspectul.
+- **Culori**:
+  - Pe un **Site propriu** alegi **Ale magazinului** sau **Proprii**. Cu **Proprii** setezi **Principală**, **Accent**, **Fundal în jurul formularului** și **Card formular (zona cu câmpuri)**.
+  - Pe un **Site Startscale**, culorile formularului fac parte din paleta site-ului. Le schimbi din editor, cu **Deschide culorile paginii** (vezi [Design](/cms/design)).
+- **Pagina de mulțumire** (doar Site propriu): pagina de pe site-ul tău unde ajunge clientul după comandă, de exemplu `multumim` pentru `magazinulmeu.ro/multumim`. Pe ea apar upsell-urile de după comandă.
+
+## Upsell-uri
+
+<Info>
+Upsell-urile sunt disponibile de la planul **Gold**.
+</Info>
+
+Secțiunea are două liste:
+
+- **În formular**: o bifă în formularul de comandă. Clientul adaugă produsul la comandă dintr-un clic.
+- **După comandă**: o ofertă pe pagina de mulțumire, imediat după ce clientul a comandat. Produsul se adaugă la aceeași comandă.
+
+### Adaugă un upsell
+
+Apasă **Adaugă** în lista dorită și completează:
+
+- **Ce vinzi**: o variantă de produs sau un pachet
+- **Titlu**: de exemplu „Adaugă încă o bucată cu 50% reducere”. Se completează cu numele produsului dacă e gol.
+- **Preț** și **Cantitate**
+- **Preț tăiat**: opțional. Apare tăiat lângă preț doar când este mai mare decât prețul.
+- **Descriere**: doar pentru upsell-urile de după comandă. Un rând despre de ce merită.
+- **Imagine, GIF sau video**: obligatorie. Acceptă JPG, PNG, WEBP, GIF sau MP4. La un upsell nou se completează cu poza produsului. Poți alege și un fișier existent (**Alege din existente**) sau lipi un link (**Lipește un link**).
+- **Activ**: upsell-urile inactive nu apar clienților
+
+### Ordinea upsell-urilor
+
+Upsell-urile apar clienților în ordinea din listă. Ca să schimbi ordinea, trage de mânerul din stânga sau folosește săgețile sus/jos pe el. Poți folosi și **Mută mai sus** / **Mută mai jos** din meniul **…** al upsell-ului.
+
+Comutatorul de pe fiecare rând pornește sau oprește upsell-ul.
+
+### Previzualizare
+
+Sub fiecare listă cu cel puțin un upsell activ ai **Previzualizează formularul** sau **Previzualizează widgetul**. Vezi upsell-urile în formularul real, respectiv în widgetul de după comandă. Previzualizarea este doar de privit: de acolo nu se trimit comenzi, iar upsell-urile inactive nu apar.
+
+### Upsell-urile de după comandă
+
+Lista **După comandă** are comutatorul **Pornite**, care pornește sau oprește toate ofertele de după comandă ale paginii.
+
+- Când sunt oprite, apare mesajul **Upsell-urile de după comandă sunt oprite: clienții nu le văd. Pornește-le din dreapta sus.**
+- Pe un **Site propriu**, ofertele apar doar dacă ai setat pagina de mulțumire (**Formular de comandă** → **Aspect și pagina de mulțumire**) și ai pus pe ea codul din **Cod pentru site**.
+- Pe un **Site Startscale**, ofertele apar direct pe pagina de mulțumire a magazinului. Vezi [Pagina de mulțumire](/cms/pagina-de-multumire).
+
+<Warning>
+Comenzile cu upsell-uri de după comandă neconfirmate de client nu pleacă automat la Helpship. Le confirmi sau elimini produsele din [Comenzi](/crm/orders#statusul-post-purchase-al-comenzilor).
+</Warning>
+
+## Reguli de atașare
+
+<Info>
+Regulile de atașare sunt disponibile de la planul **Silver**.
+</Info>
+
+Secțiunea arată ce primește clientul gratuit la fiecare pachet al paginii (1, 2 sau 3 bucăți) și regulile care acoperă pagina. Cu **Regulă pentru această pagină** creezi o regulă nouă pornind de la produsul paginii. Detaliile sunt în [Reguli de atașare](/crm/attachment-rules#reguli-pe-un-landing-page).
+
+## Recenzii
+
+<Info>
+Recenziile sunt disponibile de la planul **Starter**.
+</Info>
+
+Recenziile sunt comentarii în stil Facebook, afișate în widgetul de recenzii de lângă formular. Ele cresc încrederea clienților.
+
+Apasă **Adaugă recenzie** și completează:
+
+- **Poză de profil**: obligatorie. JPG, PNG, WEBP sau GIF.
+- **Nume**: de exemplu „Maria Ionescu” (cel mult 50 de caractere)
+- **Vechime**: cum scrie Facebook, de exemplu 3m, 5h, 1z, 2 săpt.
+- **Comentariu**: textul recenziei (cel mult 1000 de caractere)
+- **Poză în comentariu**: opțională, de exemplu produsul primit
+- **Reacții**: numărul de **Like**, **Inimă**, **Îmbrățișare** și **Răspunsuri** afișat la comentariu
+
+Recenziile existente le modifici sau le ștergi din meniul **…** al fiecăreia.
+
+<Note>
+Pe un **Site Startscale**, alegi din editor dacă pagina arată aceste recenzii sau recenzii scrise direct în pagină. Vezi [Pagini de produs](/cms/pagini-produs).
+</Note>
+
+## Tracking
+
+Aici setezi pixelii și tokenurile doar pentru această pagină. Câmpurile goale folosesc setările magazinului, iar sub fiecare câmp vezi ce valoare are magazinul. Setările magazinului și explicația completă sunt în [Magazine](/crm/stores).
+
+### Pixeli
+
+- **Meta Pixel ID**
+- **Token Conversions API (Meta)**
+- **TikTok Pixel ID**
+- **Token TikTok Events API**
+
+Tokenurile nu mai sunt afișate după salvare. Sub fiecare token vezi de unde vine cel folosit:
+
+- **Pagina are tokenul ei. Șterge-l ca să folosești tokenul magazinului.**
+- **Se folosește tokenul magazinului.**
+- **Nici magazinul nu are token: evenimentele de pe server nu se trimit.**
+
+### Ce se trimite
+
+- **Evenimente din browser (Pixel)**: pixelul Meta și TikTok se încarcă în formular și raportează comenzile.
+- **Evenimente de pe server (Conversions API și Events API)**: comenzile se trimit direct către Meta și TikTok, chiar dacă clientul blochează pixelul.
+
+Dacă un tip de evenimente este oprit la nivel de magazin, sub comutator apare **Oprit la nivel de magazin.**, cu linkul **Pornește-l din magazin**. Evenimentele de pe server pleacă doar când sunt pornite și pe pagină, și pe magazin.
+
+<Note>
+Pentru TikTok, evenimentele de pe server (Purchase, InitiateCheckout și ViewContent) se trimit pentru vizitatorii veniți din reclame TikTok, cu pixelul TikTok și tokenul TikTok Events API ale paginii sau, dacă lipsesc, ale magazinului. Au același identificator ca evenimentele din browser, așa că TikTok numără fiecare eveniment o singură dată.
+</Note>
+
+### Opțiuni avansate
+
+**Nume eveniment personalizat** se adaugă la evenimentele trimise către Meta. De exemplu, cu `LampaSolara` evenimentul devine `PurchaseLampaSolara`.
+
+<Warning>
+Pixeli diferiți pe fiecare pagină complică raportarea. Folosește setările magazinului și pune setări proprii doar când o campanie are nevoie de tracking separat.
+</Warning>
+
+## Cheltuieli reclame
+
+<Info>
+Secțiunea este disponibilă de la planul **Gold Plus**.
+</Info>
+
+Vezi ce ai cheltuit pe reclame pentru această pagină: **Ultimele 7 zile**, **Ultimele 30 de zile** și **Total**, plus tabelul cu **Data**, **Cont**, **Tip** (**Vânzări** sau **Testare**) și **Sumă**.
+
+Secțiunea este doar de citit. Cheltuielile se adaugă pe conturile de reclame din CRM, cu **Deschide conturile de reclame** (vezi [Conturi de reclame](/crm/ad-accounts)).
+
+## Cod pentru site
+
+Secțiunea apare doar pe un **Site propriu** și doar dacă rolul tău are acces la codurile de embed. Dacă nu are, cere codul unui administrator.
+
+Pune codurile pe site-ul tău, în ordine. Le lipești ca bloc HTML (WordPress), secțiune „Custom Liquid” (Shopify) sau direct în pagină. Butonul **Ghid pas cu pas** deschide un tutorial.
+
+<Steps>
+  <Step title="Formularul de comandă">
+    Pe pagina produsului, unde vrei să apară formularul. Sub cod ai și linkul formularului, dacă vrei să-l deschizi direct.
+  </Step>
+  <Step title="Widgetul de recenzii">
+    Pe pagina produsului, de obicei sub formular. Apare de la planul **Starter**.
+  </Step>
+  <Step title="Upsell-ul de după comandă">
+    Pe pagina de mulțumire, unde ajunge clientul după comandă. Apare de la planul **Gold**.
+  </Step>
+</Steps>
+
+Dacă un cod nu va funcționa încă (de exemplu nu ai recenzii sau nu ai setat pagina de mulțumire), deasupra lui apare un avertisment.
+
+## Setări
+
+- **Nume**: doar pentru tine, apare în CRM și în rapoarte
+- **Link**: adresa paginii
+- **Magazin**: pe un Site propriu poți muta pagina pe alt magazin cu site propriu. Paginile unui Site Startscale rămân pe magazinul lor.
+- **Notă internă** (sub **Opțiuni avansate**): opțională. Se trimite doar în webhook-ul comenzilor neterminate.
+
+<Warning>
+Pe un Site Startscale, schimbarea linkului mută pagina la o adresă nouă: linkul vechi din reclame nu mai merge. Pe un Site propriu, schimbă linkul doar dacă îl schimbi și pe site-ul tău. Mutarea pe alt magazin schimbă linkul paginii și codul formularului.
+</Warning>
+
+### Duplică landing page-ul
+
+**Duplică** creează o copie în același magazin, cu alt nume și alt link, de exemplu ca să testezi alte prețuri. Copia are aceeași ofertă, același formular și același tracking. Conținutul paginii se copiază ca ciornă.
+
+Poți bifa și **Copiază și recenziile** și **Copiază și upsell-urile active** (cu **Inclusiv cele inactive**). Ce nu include planul tău nu se copiază, iar mesajul de la final îți spune ce a rămas pe dinafară.
+
+### Șterge landing page-ul
+
+Pagina dispare de pe site și nu mai primește comenzi. O poți restaura oricând din **Landing pages** → **Șterse**. O pagină cu comenzi nu poate fi ștearsă.
 
 ## Bune practici
 
 ### Denumire și organizare
-- Folosește nume descriptive pentru pagini care includ produsul și campania
-- Păstrează slug-urile scurte și relevante
-- Organizează paginile pe magazine pentru o gestionare mai ușoară
+- Folosește nume care includ produsul și campania (de exemplu „Lampa solară – oferta de vară”)
+- Păstrează linkurile scurte, fără diacritice
+- Filtrează lista după magazin sau produs ca să găsești repede paginile
 
-### Configurare oferte
-- Testează diferite combinații de prețuri pentru cele 3 oferte
-- Asigură-te că oferta 2 sau 3 este cea mai atractivă (de obicei cea mai populară)
-- Setează prețul de transport corect pentru a evita confuziile
+### Ofertă
+- Testează diferite combinații de prețuri pentru cele trei pachete
+- Fă ca prețul pe bucată să scadă la pachetele mai mari
+- Setează corect prețul de livrare ca să eviți confuziile
+- Pentru alte prețuri, duplică pagina în loc să schimbi oferta unei pagini care merge
 
-### Personalizare vizuală
-- Aliniază culorile cu identitatea brandului tău
-- Testează schema de culori pe diferite dispozitive
-- Asigură-te că textul este lizibil pe toate fundalurile
+### Recenzii
+- Variază numărul de reacții și răspunsuri
+- Folosește vechimi realiste (3h, 1z, 2 săpt.)
+- Adaugă poze în comentarii când poți
 
-### Urmărire conversii
-- Folosește setările de la magazin pentru consistență
-- Creează setări personalizate doar pentru campanii speciale
-- Verifică că pixelii funcționează corect înainte de a lansa campanii
-- Monitorizează calitatea datelor în platformele de advertising
+### Upsell-uri
+- Oferă produse complementare, relevante pentru produsul principal
+- Folosește prețuri atractive, cu reducere clară
+- Limitează-te la puține upsell-uri pe listă (1-3)
+- Folosește imagini sau GIF-uri de calitate
+- Urmărește comenzile cu upsell neconfirmat și sună clienții
 
-### Optimizare conversii
-- Testează diferite texte pentru butonul de comandă
-- Experimentează cu afișarea/ascunderea câmpului de email
-- Oferă variante upsell/cross-sell relevante
-- Creează pagini Thank You personalizate pentru fiecare campanie
+### Tracking
+- Folosește setările magazinului pentru consistență
+- Pune setări proprii doar pentru campanii speciale
+- Verifică că pixelii funcționează înainte să pornești reclamele
 
 <Tip>
-Pentru cele mai bune rezultate, creează pagini de destinație separate pentru fiecare campanie majoră. Acest lucru îți permite să testezi și să optimizezi fiecare pagină independent.
+Creează câte un landing page pentru fiecare campanie importantă. Așa poți testa și optimiza fiecare pagină separat, iar rapoartele de profit și ROAS rămân clare.
 </Tip>

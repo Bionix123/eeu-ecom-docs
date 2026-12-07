@@ -6,6 +6,183 @@ icon: "newspaper"
 
 Aici găsești noutățile și actualizările CRM-ului, de la cele mai noi la cele mai vechi.
 
+## 7 decembrie 2026
+
+### CMS-ul este acum în CRM
+
+CMS-ul nu mai este o aplicație separată. Îl deschizi din meniul lateral al CRM-ului, de la **Deschide CMS**, la adresa `/cms` a instanței tale. Folosești același cont și aceleași roluri ca în CRM, iar editarea site-ului ține de permisiunea **Editează site-ul (CMS)**. Fostul CMS, cu Master Admin, utilizatori și abonament separate, se retrage. Detalii în [Ce este un CMS](/cms/ce-este-un-cms).
+
+- În `/cms` găsești **Acasă**, **Magazine**, **Landing pages**, **Produse**, **Pachete** și **Reguli de atașare**. Ele înlocuiesc ecranele vechi din CRM pentru aceste resurse, iar linkurile vechi te duc direct în `/cms`. Cu **Mergi la CRM** te întorci în CRM.
+- Pagina **Acasă** din `/cms` are lista **Primii pași**, zona **Necesită atenție** (domenii care așteaptă DNS-ul, landing pages nepublicate, pagini fără conținut), **Landing pages recente** și **Planul tău**. Detalii în [Cum încep](/cms/cum-incep).
+- Totul merge și de pe telefon. Tema o alegi din meniul **Contul tău** → **Temă**: **Luminoasă**, **Întunecată** sau **Ca sistemul**.
+- Magazinele de pe fostul CMS le muți tu, câte unul, din pagina magazinului din `/cms`, împreună cu imaginile: întâi datele, apoi le verifici pe adresa de test, apoi muți domeniul. La DNS nu schimbi nimic, iar până muți domeniul vizitatorii văd site-ul vechi. Cât timp mai ai magazine de mutat, pe **Acasă** apare un banner. Detalii în [Mutarea din CMS-ul vechi](/cms/mutare-din-cms-vechi).
+- După ce muți ultimul magazin, abonamentul fostului CMS nu se mai reînnoiește și se încheie la sfârșitul perioadei plătite.
+
+### Magazine
+
+- Lista **Magazine** are căutare după domeniu, filtre după tip și domeniu, sortare și tab-ul cu magazinele șterse, de unde le restaurezi. Tot aici vezi câte magazine folosești din plan.
+- Limita de magazine pe plan este: 1 pe Starter, Bronze și Silver, 3 pe Gold, nelimitat pe Gold Plus. Magazinele pe care le ai deja rămân; doar adăugarea unuia nou este oprită când ai atins limita.
+- Ghidul **Adaugă magazin** începe cu **Tip de site**: **Site Startscale** (noi găzduim site-ul, tu îl construiești în CMS) sau **Site propriu** (pui formularul nostru pe site-ul tău).
+- La pasul **Identitate magazin** completezi domeniul și **Seria comenzilor** împreună. Seria are cel mult 4 caractere și îți sugerăm una din 3 litere, diferită de a celorlalte magazine.
+- La **Tracking**, evenimentele pornesc singure după ce scrii pixelul sau tokenul.
+- Pagina unui magazin are **Prezentare**, grupul **Site** (**Aspect**, **Pagini de produs**, **Pagini statice**, **Antet & Subsol**, **Categorii**, **Pagina de mulțumire**, **Media**, **Retururi**) și grupul **Configurare** (**Domeniu**, **Tracking**, **Setări**). Secțiunile de conținut apar doar la un Site Startscale.
+- Un site propriu poate trece pe Site Startscale, pe același domeniu, din **Setări** → **Treci pe Site Startscale**. Landing page-urile, comenzile și tracking-ul rămân la fel. Conversia nu se poate anula.
+- Un magazin șters se poate restaura din listă, iar comenzile lui rămân în CRM.
+
+Detalii în [Magazine](/crm/stores).
+
+### Domenii
+
+- Un Site Startscale se deschide imediat pe o **Adresă de test**, fără DNS. Adresa de test nu apare în Google, iar după ce domeniul merge te duce la domeniu.
+- Domeniul este un domeniu principal (magazinul-meu.ro) sau un subdomeniu (shop.magazinul-meu.ro), niciodată cu www. DNS-ul lui trebuie să fie în Cloudflare.
+- Setezi o singură înregistrare DNS, de tip CNAME, spre `shops.eeu-ecom.app`, cu **Proxy status** oprit (DNS only, norul gri). Dacă domeniul răspunde prin norul portocaliu, verificarea DNS îți spune asta.
+- Statusul domeniului îți spune cine are de făcut ceva: **Așteaptă DNS-ul clientului** (adaugi tu înregistrarea) sau **Eroare la activare** (cu reîncercare și link spre suport).
+- Când muți un site care merge deja pe alt domeniu, verificăm întâi DNS-ul noului domeniu, ca site-ul să nu se oprească. Adresa de test rămâne aceeași.
+
+Detalii în [Magazine](/crm/stores).
+
+### Landing pages
+
+- Lista **Landing pages** din `/cms` are filtre după magazin, tip, status, produs și **Unde apare** (**În catalog**, **Doar cu link**, **Doar în categorie**).
+- Ghidul **Landing page nou** are pașii **Magazin**, **Produs**, **Nume și link**, **Ofertă** și **Formular**. Sub prețuri vezi **Ce vede clientul**, iar paginile noi folosesc formularul modern.
+- Pagina unui landing page are secțiunile **Conținut** (doar pe Site Startscale), **Prezentare**, **Ofertă**, **Formular de comandă**, **Upsell-uri**, **Reguli de atașare**, **Recenzii**, **Tracking**, **Cheltuieli reclame**, **Cod pentru site** (doar pe site propriu) și **Setări**. Secțiunile care țin de un plan superior apar cu lacăt.
+- Ofertele se numesc **O bucată**, **Două bucăți** și **Trei bucăți**, iar **Multiplicator ofertă** este la vedere, pentru ofertele 1+1.
+- Prețul tăiat și etichetele de reducere apar doar când **Preț tăiat** este mai mare decât prețul unei bucăți.
+- Upsell-urile se reordonează prin drag & drop sau din tastatură, iar cele din formular pot avea **Preț tăiat**. Cu **Previzualizează formularul** și **Previzualizează widgetul** le vezi în formularul real și în widget-ul de după comandă.
+- **Duplică** copiază oferta, formularul și tracking-ul și, dacă vrei, recenziile și upsell-urile active. Conținutul paginii se copiază ca ciornă.
+
+Detalii în [Landing pages](/crm/landing-pages).
+
+### Pagini de produs
+
+- Secțiunile de conținut ale paginilor de produs sunt redesenate și se încarcă mai repede, mai ales pe telefon.
+- Editorul folosește toată lățimea ecranului, iar lățimea previzualizării o schimbi trăgând de margine.
+- **Blocuri de conținut**: cel mult 3 beneficii, blocuri cu imagine și text și text formatat.
+- Textele butoanelor de comandă se pot schimba.
+- La **Sursa recenziilor** alegi landing page-ul ale cărui recenzii apar pe pagină, din orice magazin.
+- Subsolul fiecărei pagini arată logo-ul și datele de contact ale magazinului.
+- O pagină fără număr de recenzii nu mai afișează rândul cu recenziile verificate, iar paginile noi pornesc fără un număr.
+
+Detalii în [Pagini de produs](/cms/pagini-produs).
+
+### Design și culori
+
+- Site-ul și formularul de comandă au o singură paletă. Alegi **Culoare principală**, **Culoare secundară** și **Fundalul paginii** (deschis sau închis), iar restul culorilor se calculează. Le poți schimba pe fiecare la **Avansat**.
+- **Sugerează din logo** propune culorile din logo-ul magazinului. **Palete gata făcute** îți dă opt palete care se citesc bine.
+- Când treci cu mouse-ul peste o culoare, previzualizarea îți arată unde apare. Primești un avertisment când un text se citește greu.
+- Formularul de comandă are și culoarea **Card formular**. Dacă nu alegi altele, butonul formularului urmează culoarea secundară, iar accentul lui culoarea principală.
+- **Aspect** are **Logo pentru fundal închis (opțional)** și **Font** pentru toate paginile magazinului. Un logo PNG rămâne PNG, cu fundalul transparent.
+- **Bara cu cronometrul ofertei** este oprită implicit, inclusiv pe magazinele existente. O pornești din **Aspect**, pe propria răspundere: un cronometru care repornește singur poate fi considerat practică înșelătoare.
+
+Detalii în [Design](/cms/design).
+
+### Pagina de mulțumire
+
+- Fiecare Site Startscale are secțiunea **Pagina de mulțumire**: **Titlu**, **Mesaj** cu text formatat, **Următorii pași** (fiecare cu iconița și culoarea lui) și un buton.
+- **Previzualizează** deschide pagina pe site.
+- Mesajul și pașii impliciți sunt noi. Magazinele care și-au salvat deja pagina o păstrează.
+- Ofertele post-purchase apar direct pe pagina de mulțumire, cu culorile și fontul magazinului. Când nu e nicio ofertă activă, nu mai apare o casetă goală.
+
+Detalii în [Pagina de mulțumire](/cms/pagina-de-multumire).
+
+### Pagini legale și cookie-uri
+
+- În **Antet & Subsol** completezi **Datele firmei**: denumirea, CUI-ul, numărul de la Registrul Comerțului, sediul social și adresa de retur. Cu **Afișează datele firmei în subsol** apar pe fiecare pagină.
+- **Pagini statice** → **Adaugă din șablon** creează ca ciornă **Termeni și condiții**, **Politica de confidențialitate**, **Politica de retur** și **Politica de cookie-uri**. Datele firmei se completează singure în text, iar o pagină care folosește date necompletate nu poate fi publicată.
+- Paginile legale publicate din șabloane apar singure în subsol.
+- **Aspect** → **Banner de cookie-uri**: cu bannerul pornit, pixelii Meta și TikTok se încarcă doar după ce vizitatorul acceptă. Conversiile trimise de pe server nu sunt afectate.
+
+Detalii în [Pagini statice](/cms/pagini-statice) și [Antet & Subsol](/cms/header-footer).
+
+### Media
+
+- Secțiunea **Media** a magazinului are filtre după pagină și tip, filtrul **Nefolosite** cu ștergere în bloc și detaliile fiecărui fișier, cu **Folosită în**.
+- La fiecare câmp de imagine poți folosi **Alege din existente**, poți lipi o imagine (Ctrl+V) sau un link. Un upsell nou pornește cu poza produsului pe care îl vinde.
+- Se acceptă GIF, cu animație cu tot. Pozele AVIF și HEIC (de pe iPhone) se transformă automat în JPG. Un fișier refuzat îți spune ce tip are.
+- Imaginile mari sunt optimizate la încărcare, iar pe telefon se încarcă o copie mai mică.
+
+Detalii în [Media](/cms/media).
+
+### Produse și stoc
+
+- Lista **Produse** din `/cms` arată implicit produsele active, cu **Preț unitar**, **Valoare inventar** și sortare după valoarea inventarului.
+- Deasupra listei, **Valoarea inventarului** arată **Valoare totală inventar (fără TVA)**, **Din care produse active**, **Din care produse cu stoc rămas** și **TVA plătit**, calculat cu cota fiecărui produs. Produsele cu stoc fără preț unitar sunt numărate separat, pentru că nu sunt incluse.
+- Prognoza de stoc pe fiecare variantă: **Cerere / zi**, **Punct reaprovizionare**, **Zile rămase** și alertele **Fără stoc**, **De comandat** și **Pe terminate** (Gold Plus).
+- Pagina produsului are graficul **Vânzări** pe perioade, **Cererea pe variante** și **Rată de retur** (Gold Plus).
+- SKU-ul se sugerează din numele produsului, cu prefixul TEST- cât timp produsul e în testare. La **Cotă TVA** ai **Cote TVA uzuale**.
+- Un produs în testare nu are stoc numărat: nu intră în valoarea inventarului.
+
+Detalii în [Produse](/crm/products).
+
+### Pachete
+
+Pachetele se creează în `/cms`, la **Pachete**, dintr-un ghid cu pașii **Compoziție**, **Detalii** și **Imagine**. La **Preț în formular** vezi în cuvinte simple cât costă pachetul în formularul de comandă, iar lista arată dacă un pachet este **În vânzare** sau **Indisponibil**. Detalii în [Pachete](/crm/bundles).
+
+### Reguli de atașare
+
+- Pagina **Reguli de atașare** din `/cms` arată fiecare regulă ca o propoziție („Dacă comanda are… Atunci primește gratuit…”), cu tab-urile **Toate**, **Active**, **Programate**, **Expirate** și **Oprite**, un comutator pornit/oprit și **Duplică**.
+- Editorul are patru pași: **1. Când se aplică**, **2. Ce primește clientul**, **3. Unde se aplică** și **4. Perioadă și stare**. Lângă ei vezi efectul pe fiecare ofertă și poți folosi **Testează o comandă**.
+- Fiecare landing page are secțiunea **Reguli de atașare**: ce primește clientul la fiecare ofertă și regulile care acoperă pagina. De acolo pornești și o **Regulă pentru această pagină**.
+
+Detalii în [Reguli de atașare](/crm/attachment-rules).
+
+### Tracking: TikTok Events API
+
+- La **Tracking**, în magazin, completezi **ID Pixel TikTok** și **Token Events API**. Comenzile, checkout-urile începute și vizualizările vizitatorilor veniți din reclamele TikTok se trimit și de pe server, ca la Meta Conversions API.
+- Un landing page poate avea tokenul lui (**Token TikTok Events API**). Lăsat gol, se folosește tokenul magazinului.
+- Comanda se trimite la TikTok la 6 minute după plasare, cu upsell-urile incluse.
+- Evenimentele din browser și cele de pe server au același ID, așa că TikTok le numără o singură dată. Cu Events API activ, formularul nu mai trimite comanda și din browser.
+- Funcționează pe toate planurile, ca Meta Conversions API.
+
+Detalii în [Magazine](/crm/stores).
+
+### Asistenți AI
+
+- Conectorul MCP este disponibil de la planul Starter. Funcțiile care țin de un plan superior (de exemplu upsell-urile sau rapoartele) sunt ascunse până treci pe acel plan.
+- Asistentul poate edita și conținutul site-ului Startscale: texte, secțiuni și imagini ale paginilor de produs, publicarea, categoriile, paginile statice, pagina de mulțumire și setările site-ului. Uneltele de conținut apar doar dacă ai un Site Startscale și rolul tău are permisiunea **Editează site-ul (CMS)**.
+- Conectorul fostului CMS nu mai poate modifica magazinele mutate: pentru ele folosești conectorul CRM-ului. După ce le muți pe toate, conectorul fostului CMS se poate șterge.
+
+Detalii în [Asistenți AI](/crm/asistenti-ai).
+
+### Corecturi
+
+- Etichetele de reducere arată procentul exact, ca număr întreg: o reducere de 38% nu mai apare ca -40%.
+- O pagină de produs, o pagină statică sau o categorie care nu există afișează pagina 404, nu un ecran gol.
+- Bannerul produsului similar încape pe ecranul telefonului, chiar și cu un titlu lung.
+- Bara de salvare funcționează corect în Safari pe iPhone.
+- Linkurile din meniu și din subsol încap pe ecranele înguste, iar listele și selectoarele urmează tema întunecată.
+
+## 17 noiembrie 2026
+
+### API și integrări
+
+- Cheile API funcționează de la planul Gold. Sub Gold nu mai pot fi create sau folosite, iar **Setări** → **API și Webhooks** arată planul necesar, ca la webhook-uri.
+- Punerea unei comenzi în așteptare prin API (hold) cere acum o cheie API cu acces **Citire și scriere** și este descrisă în documentația API.
+
+Detalii în [API și integrări](/crm/api).
+
+### Upsell-uri mai sigure
+
+- Formularul acceptă doar upsell-urile din formular ale landing page-ului comenzii. O ofertă a altei pagini, un upsell de după comandă sau aceeași ofertă trimisă de două ori nu mai ajung în comandă.
+- Upsell-urile de după comandă se pot adăuga doar de pe pagina de mulțumire deschisă după comandă, cât timp comanda este nouă și cel mult 30 de minute după plasare. Dacă pagina de mulțumire e deschisă fără datele comenzii, widget-ul nu apare.
+
+Detalii în [Landing pages](/crm/landing-pages).
+
+### Tracking
+
+- Pixelul Meta primește același ID de eveniment ca Conversions API. Meta nu mai numără de două ori vizualizările și checkout-urile începute când Conversions API este pornit.
+- Codurile formularului și ale widget-urilor se reîncarcă după fiecare actualizare, așa că vizitatorii primesc imediat versiunea nouă.
+
+### Tutorialul de integrare
+
+Tutorialul pentru punerea formularului pe site are un design nou. Ai câte un card pentru formularul de comandă, widget-ul de recenzii și upsell-ul de după comandă, cu locul unde îl pui, codul de copiat și linkul de previzualizare. Tab-urile **WordPress / Elementor**, **Shopify**, **HTML** și **CMS Startscale** îți arată pașii pentru platforma ta, iar pagina urmează limba interfeței tale. Detalii în [Landing pages](/crm/landing-pages).
+
+### Comenzi, parțiale și setări
+
+- Telefoanele din Ungaria se trimit la Helpship cu prefixul +36, inclusiv cele scrise fără prefix. Înainte, un număr cu 06 ajungea în Helpship ca +366.
+- Coloana **Notă** din lista **Parțiale** este mai îngustă și arată cel mult trei rânduri. Nota întreagă o vezi trecând cu mouse-ul peste ea și pe pagina parțialului.
+- **Setări** începe cu **Perioadă curentă**: planul, câte comenzi ai în perioada de facturare din limita planului și un avertisment când te apropii de limită. Detalii în [Setări](/crm/settings).
+
 ## 14 noiembrie 2026
 
 ### Corecturi

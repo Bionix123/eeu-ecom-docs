@@ -6,7 +6,7 @@ icon: "gift"
 
 Pagina **Inventar produse** (titlu: **Produse & Inventar**) îți arată ce trebuie reaprovizionat, ce se vinde și ce stoc stă pe loc. Datele se actualizează la 5 minute.
 
-O găsești în meniul lateral, la **General** → **Inventar produse**.
+O găsești în meniul lateral, la **General** → **Inventar produse**. O poți deschide și din pagina [Produse](/crm/products) a CMS-ului, cu **Gestionează stocul în CRM**.
 
 <Info>
 Pagina este disponibilă pentru abonamentul **Gold Plus** și pentru utilizatorii cu permisiunea **Stocuri** din grupul **Rapoarte și dashboard-uri**.
@@ -57,7 +57,7 @@ O variantă fără vânzări în perioada de calcul nu este marcată niciodată 
 ### Ce nu intră în stoc
 
 - Produsele cu status **Testing** sau **Paused** nu intră în **Valoare stoc**, **Bucăți în stoc** și tab-ul **Volum și greutate**. Ele apar însă în tabelul principal și în **Stoc mort**.
-- Variantele cu **SKU virtual (serviciu)** nu apar deloc pe această pagină. Vezi [Produse](/crm/products#sku-virtual-serviciu).
+- Variantele marcate ca **Serviciu** (fără stoc fizic) nu apar deloc pe această pagină. Vezi [Produse](/crm/products#serviciu).
 
 ## Stoc & vânzări
 
@@ -100,6 +100,10 @@ Tabelul cu toate variantele are:
 
 Coloane: **Produs**, **Status**, **Disponibil**, **Cerere / zi**, **Zile rămase**, **Punct reaprovizionare**, **Vândut 30z**, **Ultima vânzare**, **Rată retur**, **Valoare stoc**. Implicit, tabelul este ordonat după **Vândut 30z** și arată primele 50 de rânduri.
 
+<Tip>
+Un click pe numele unui produs, în oricare listă de pe această pagină, deschide pagina produsului din CMS într-un tab nou. Vezi [Produse](/crm/products).
+</Tip>
+
 ## Volum și greutate
 
 Tab-ul calculează stocul fizic în m³ și kg, pentru spațiul din depozit, paleți și transport. Folosește dimensiunile și greutatea variantelor, completate pe pagina [Produse](/crm/products#dimensiuni-și-greutate): **lungime, lățime și înălțime în cm** și **greutate în grame**, pentru o bucată.
@@ -128,7 +132,7 @@ Simularea este o estimare, nu un plan optim de încărcare. Variantele fără to
 ### Liste
 
 - **Cele mai voluminoase produse**: primele 10 produse după volumul stocului.
-- **De completat**: variantele fără lungime, lățime, înălțime sau greutate, cu câmpurile lipsă marcate și butonul **Editează**. Implicit vezi doar variantele cu stoc.
+- **De completat**: variantele fără lungime, lățime, înălțime sau greutate, cu câmpurile lipsă marcate și butonul **Editează**, care deschide varianta în pagina produsului din CMS. Implicit vezi doar variantele cu stoc.
 
 ## Bune practici
 
