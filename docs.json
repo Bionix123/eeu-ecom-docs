@@ -112,8 +112,7 @@
               "cms/ce-este-un-cms",
               "cms/cum-incep",
               "cms/terminologie",
-              "cms/noutati",
-              "cms/mutare-din-cms-vechi"
+              "cms/noutati"
             ]
           },
           {
@@ -181,6 +180,10 @@
     {
       "source": "/cms/admin-cereri-retur",
       "destination": "/cms/cereri-retur"
+    },
+    {
+      "source": "/cms/mutare-din-cms-vechi",
+      "destination": "/cms/ce-este-un-cms"
     }
   ],
   "logo": {
