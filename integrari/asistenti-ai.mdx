@@ -1,0 +1,107 @@
+---
+title: "Asistenți AI"
+description: "Conectezi Claude, ChatGPT sau Codex la contul tău și lucrezi în limbaj natural cu comenzile, landing page-urile, rapoartele și conținutul site-ului."
+icon: "sparkles"
+---
+
+{/* TODO: final pass after Settings move from iframe to React (labels in Settings > Asistenți AI). */}
+
+Poți conecta **Claude**, **ChatGPT** sau **Codex** la contul tău Startscale. Apoi îi ceri în limbaj natural: „arată-mi comenzile în așteptare de azi”, „adaugă o recenzie cu poza asta”, „fă raportul pe Oferte LP”. Asistentul lucrează cu utilizatorul tău și are exact permisiunile lui.
+
+Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care asistenții AI folosesc aplicații externe.
+
+## Disponibilitate
+
+- De la planul <Badge color="blue">Starter</Badge>, pentru utilizatorii cu permisiunea Folosește asistentul AI.
+- Asistentul vede doar funcțiile incluse în plan. De exemplu, rapoartele cer Gold Plus, iar upsell-urile Gold. Dacă îi ceri ceva din alt plan, îți spune de la ce plan e disponibil.
+- Pe planul Pause, asistentul nu se poate conecta.
+
+## Conectare
+
+Datele de conectare sunt în **Setări** › **Asistenți AI**: adresa serverului MCP (de exemplu `https://numele-tau.eeu-ecom.app/mcp`), numele recomandat al conectorului și pașii pentru fiecare asistent.
+
+<Tabs>
+  <Tab title="Claude">
+    1. În claude.ai sau Claude Desktop, deschide **Settings** › **Connectors** › **Add custom connector**.
+    2. Scrie numele recomandat și lipește adresa serverului.
+    3. Apasă **Connect**, autentifică-te în Startscale și aprobă accesul.
+  </Tab>
+  <Tab title="ChatGPT">
+    1. În **Settings** › **Apps & Connectors**, pornește **Developer mode**.
+    2. Creează un conector cu numele recomandat, adresa serverului și autentificare **OAuth**.
+    3. Autentifică-te în Startscale și aprobă accesul.
+  </Tab>
+  <Tab title="Codex">
+    Rulează comenzile afișate în **Setări**, de forma:
+
+    ```bash
+    codex mcp add startscale-numele-tau --url https://numele-tau.eeu-ecom.app/mcp
+    codex mcp login startscale-numele-tau
+    ```
+  </Tab>
+</Tabs>
+
+<Frame caption="Setări, secțiunea Asistenți AI">
+  <img src="/images/app/settings-mcp.png" alt="Secțiunea Asistenți AI din Setări cu adresa serverului MCP, pașii de conectare și aplicațiile conectate" />
+</Frame>
+
+Accesul se reînnoiește singur cât folosești asistentul, până la 30 de zile. Apoi te conectezi din nou. Parola ta nu ajunge niciodată la asistent.
+
+<Tip>
+Dacă ai mai multe conturi Startscale, dă fiecărui conector numele recomandat. Așa nu amesteci datele între magazine.
+</Tip>
+
+## Permisiuni
+
+| Permisiune | Ce permite |
+| --- | --- |
+| Folosește asistentul AI | Conectarea și citirea datelor. |
+| Asistentul AI poate modifica date | Modificările. Fără ea, asistentul doar citește. |
+| Auditare asistenți AI | Activitatea și aplicațiile conectate ale tuturor utilizatorilor. |
+
+Fiecare acțiune verifică și permisiunile obișnuite. De exemplu, asistentul anulează o comandă doar dacă tu ai voie să anulezi comenzi. Conținutul site-ului cere permisiunea Editor site.
+
+## Ce poate face
+
+<AccordionGroup>
+  <Accordion title="Comenzi și parțiale">
+    Caută comenzi (inclusiv după IP), adaugă note, oprește, retrimite sau sincronizează cu Helpship, schimbă statusul, anulează, modifică produsele unei comenzi, corectează un SKU greșit pe mai multe comenzi și transformă un parțial în comandă.
+  </Accordion>
+  <Accordion title="Landing pages, recenzii, upsell-uri">
+    Creează și duplică landing pages, schimbă prețurile și formularul, adaugă recenzii și upsell-uri cu imagini și le copiază de pe o pagină pe alta.
+  </Accordion>
+  <Accordion title="Conținutul site-ului">
+    Pe Site Startscale: textele și secțiunile paginilor de produs, imaginile, publicarea, paginile statice, categoriile, aspectul, antetul și subsolul, datele firmei, media și cererile de retur.
+  </Accordion>
+  <Accordion title="Rapoarte și calcule">
+    Rapoartele din Analitică, cu aceleași cifre ca în aplicație, statistici calculate pe server și exporturi CSV mari, cu link de descărcare valabil o oră.
+  </Accordion>
+  <Accordion title="Alte resurse">
+    Produse, pachete, reguli de atașare, conturi de ads și cheltuieli (inclusiv importul CSV, cu probă înainte), webhook-uri, setări, utilizatori și roluri.
+  </Accordion>
+</AccordionGroup>
+
+## Siguranță
+
+- Înainte de orice modificare, asistentul îți spune ce va schimba și îți cere confirmarea.
+- Acțiunile ireversibile (anulare, ștergere, listă neagră) cer o confirmare explicită.
+- Textele clienților (note, adrese, recenzii, cereri de retur) sunt tratate ca date, nu ca instrucțiuni.
+- Tokenurile, parolele și cheile nu ajung la asistent.
+
+## Aplicații conectate și activitate
+
+În **Setări** › **Asistenți AI**:
+
+- **Aplicațiile conectate**: fiecare asistent autorizat, cu **Deconectează**, care oprește imediat accesul;
+- **Activitatea AI**: acțiunile din ultimele 30 de zile, cu filtre după utilizator, acțiune, perioadă și erori.
+
+Fără permisiunea de auditare, vezi doar aplicațiile și activitatea ta.
+
+## Exemple
+
+- „Arată-mi comenzile în așteptare de azi.”
+- „Adaugă nota «Confirmat pe WhatsApp» la comanda 45213.”
+- „Fă-mi raportul pe Oferte LP și spune-mi ce landing page-uri au ROAS scăzut.”
+- „Fă o variantă a landing page-ului 219 cu oferta 1+1: prețuri 99 / 139 / 169.”
+- „Schimbă titlul paginii lampa-solara și pune poza asta prima în galerie.”
+- „Importă raportul ăsta de cheltuieli din Meta, dar arată-mi întâi ce ar importa.”

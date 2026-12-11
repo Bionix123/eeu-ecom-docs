@@ -1,0 +1,97 @@
+---
+title: "API"
+description: "API-ul REST al contului tău: documentația de la /api-docs, cheile API, nivelurile de acces și exemplul de punere pe pauză a unei comenzi."
+icon: "code"
+---
+
+{/* TODO: final pass after Settings move from iframe to React (API keys form labels in Settings > API). */}
+
+<Badge color="yellow">Gold</Badge>
+
+Prin API, alte aplicații citesc sau modifică date din contul tău: comenzi, linii de comandă, parțiale, clienți și landing pages. Pagina e pentru developeri și pentru cine configurează integrări.
+
+## Documentația API a contului
+
+Fiecare cont are documentația lui, mereu la zi, la adresa contului urmată de `/api-docs`. De exemplu: `https://numele-tau.eeu-ecom.app/api-docs`.
+
+Are trei file:
+
+- **REST API**: endpoint-urile `/api/v1/*`, cu parametri, exemple și nivelul de acces cerut;
+- **Webhooks**: evenimentele trimise și formatul lor. Vezi [Webhook-uri](/integrari/webhooks);
+- **MCP**: conectarea asistenților AI. Vezi [Asistenți AI](/integrari/asistenti-ai).
+
+| Adresă | Pentru |
+| --- | --- |
+| `/api-docs/openapi.json` | Specificația OpenAPI, pentru Postman, generatoare de cod sau agenți AI. |
+| `/api-docs.md` | Toată documentația în Markdown. |
+
+Implicit sunt în engleză. Adaugă `?lang=ro` pentru română.
+
+<Tip>
+Când lucrezi cu un asistent AI la o integrare, dă-i adresa `/api-docs.md` a contului tău. Va avea lista corectă a endpoint-urilor.
+</Tip>
+
+## Chei API
+
+Cheile se creează în **Setări** › **API**, de cine are permisiunile Setări și Gestionare API keys.
+
+<Steps>
+  <Step title="Creează cheia">
+    Completează numele (de exemplu numele integrării), alege accesul și, opțional, data de expirare.
+  </Step>
+  <Step title="Copiază cheia">
+    Cheia completă apare **o singură dată**. Copiaz-o într-un loc sigur, de exemplu un manager de parole sau variabilele de mediu ale serverului.
+  </Step>
+</Steps>
+
+<Frame caption="Cheile API din Setări">
+  <img src="/images/app/settings-api-keys.png" alt="Secțiunea API din Setări cu formularul de creare a unei chei și lista cheilor existente" />
+</Frame>
+
+### Niveluri de acces
+
+| Acces | Ce permite |
+| --- | --- |
+| Citire (`read`) | Doar cereri `GET`. |
+| Citire și scriere (`read_write`) | Toate endpoint-urile: citire, confirmări, anulări, note, linii de comandă. |
+
+### Folosește cheia
+
+Trimite cheia în header-ul `Authorization`:
+
+```bash
+curl "https://numele-tau.eeu-ecom.app/api/v1/orders" \
+  -H "Authorization: Bearer CHEIA_TA"
+```
+
+### Erori de acces
+
+| Cod | Când apare |
+| --- | --- |
+| `401` | Cheia lipsește, e greșită, revocată sau expirată. |
+| `403` | Cheie doar de citire pe o cerere care modifică, plan sub Gold sau funcție neinclusă în plan. |
+
+### Revocă o cheie
+
+Lista arată, pentru fiecare cheie, începutul ei, accesul, cine a creat-o, ultima folosire și expirarea. **Revocă** oprește imediat accesul aplicațiilor care o folosesc.
+
+<Warning>
+O cheie dă acces la comenzi, parțiale și clienți. Folosește-o doar pe server, niciodată în codul unui site sau al unei aplicații mobile. Creează câte o cheie pentru fiecare integrare, cu accesul minim necesar.
+</Warning>
+
+## Exemplu: pune o comandă pe pauză
+
+`POST /api/v1/order/hold` oprește o comandă, ca să nu fie expediată. Cere acces de scriere. Trimite unul din câmpurile `order_id`, `fulfillment_id` (ID-ul din Helpship) sau `phone` (toate comenzile clientului din ultimele 7 zile), plus opțional `note`.
+
+```bash
+curl -X POST "https://numele-tau.eeu-ecom.app/api/v1/order/hold" \
+  -H "Authorization: Bearer CHEIA_TA" \
+  -H "Content-Type: application/json" \
+  -d '{"order_id": 45213, "note": "Clientul a cerut amânarea"}'
+```
+
+O comandă **În așteptare** se oprește direct. Una **Confirmată** se oprește întâi în Helpship. Detaliile și răspunsurile posibile sunt în `/api-docs`.
+
+<Note>
+Tokenul de cont folosit înainte de cheile API e încă acceptat. Pentru integrări noi folosește chei API: pot fi limitate la citire, pot expira și pot fi revocate una câte una.
+</Note>

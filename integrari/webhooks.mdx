@@ -1,0 +1,75 @@
+---
+title: "Webhook-uri"
+description: "Trimiți automat evenimentele comenzilor și parțialelor către alte aplicații: Zapier, Make, SMS, alt CRM."
+icon: "webhook"
+---
+
+{/* TODO: final pass after Settings move from iframe to React (webhook form labels in Settings > API). */}
+
+<Badge color="yellow">Gold</Badge>
+
+Un webhook trimite automat o cerere `POST` către adresa ta când se întâmplă ceva cu o comandă sau un parțial. Așa conectezi Startscale la Zapier, Make, un serviciu de SMS sau alt CRM.
+
+## Adaugă un webhook
+
+1. Deschide **Setări** › **API**.
+2. La webhook-uri, scrie adresa (URL) care primește cererea.
+3. Alege evenimentul.
+4. Salvează.
+
+Fiecare webhook trimite un singur eveniment. Pentru mai multe evenimente adaugă mai multe webhook-uri, chiar cu aceeași adresă.
+
+Webhook-urile nu se editează. Ca să schimbi adresa sau evenimentul, șterge webhook-ul și adaugă altul.
+
+<Note>
+Adresa trebuie să fie publică. Adresele interne (de exemplu `127.0.0.1` sau `10.0.0.5`) și adresa contului tău sunt refuzate.
+</Note>
+
+## Evenimente
+
+| Eveniment | Cheie | Când se trimite |
+| --- | --- | --- |
+| Comandă creată | `order.created` | Imediat după ce clientul plasează comanda. |
+| Comandă expediată | `order.dispatched` | Când comanda e trimisă la Helpship. Pentru comenzile din formular, la circa 6 minute după plasare, după upsell-ul de după comandă. |
+| Comandă confirmată | `order.confirmed` | Când confirmarea a reușit în Helpship. |
+| Comandă programată | `order.scheduled` | Când comanda e confirmată cu o dată de livrare. |
+| Comandă anulată | `order.canceled` | Când comanda e anulată din aplicație, de asistentul AI sau prin API. |
+| Comandă oprită | `order.held` | Când comanda e pusă pe pauză. |
+| Comandă deblocată | `order.unheld` | Când comanda e scoasă de pe pauză. |
+| Parțial creat | `partial.created` | La 15 minute după ce clientul a început formularul fără să termine comanda. |
+
+<Tip>
+Folosește `order.created` ca să reacționezi imediat. Folosește `order.dispatched` când ai nevoie de comanda finală, cu upsell-urile de după comandă.
+</Tip>
+
+## Ce se trimite
+
+```json
+{
+  "event_type": "order.created",
+  "data": { "orderId": 45213 }
+}
+```
+
+- Evenimentele de comandă trimit comanda: ID, status, total, monedă, magazin, țară, clientul, sursa, landing page-ul și produsele.
+- `partial.created` trimite datele din formular, oferta și istoricul clientului.
+
+Datele sunt cele din momentul evenimentului. Structura completă e în `/api-docs`, fila **Webhooks**.
+
+## Livrare
+
+- Serverul tău trebuie să răspundă în 10 secunde, cu un cod `2xx`. Răspunde repede și procesează după.
+- Fiecare webhook se trimite o singură dată. Cererile eșuate nu se reîncearcă.
+- Evenimentele pot ajunge în altă ordine. Bazează-te pe statusul din date.
+
+<Warning>
+Cererile nu sunt semnate. Folosește o adresă `https` greu de ghicit, de exemplu cu un token secret în URL. Înainte de o acțiune importantă, verifică datele prin [API](/integrari/api).
+</Warning>
+
+## Testează
+
+1. Adaugă un webhook spre un serviciu de test, ca webhook.site.
+2. Plasează o comandă de test.
+3. Verifică cererea primită.
+
+Dacă nu ajunge nimic, verifică dacă adresa e publică și acceptă `POST` și dacă serverul răspunde sub 10 secunde.
