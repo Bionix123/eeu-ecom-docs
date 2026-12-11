@@ -1,0 +1,77 @@
+---
+title: "Statusurile comenzilor"
+description: "Ce înseamnă fiecare status al unei comenzi, cum trece comanda de la unul la altul și ce se schimbă din Helpship."
+icon: "list-ordered"
+---
+
+## Drumul obișnuit al unei comenzi
+
+```mermaid
+flowchart LR
+  A[Nouă] --> B[În coadă]
+  B --> C[În așteptare]
+  C -->|Confirmă| D[Confirmată]
+  C -->|cu dată| P[Programată]
+  P --> D
+  D --> E[Plătită]
+  D --> F[Returnată]
+```
+
+1. Clientul plasează comanda. Ea intră **În coadă**, iar sistemul o trimite la Helpship.
+2. Comanda ajunge **În așteptare**: agentul o verifică la telefon și o confirmă.
+3. Confirmată, pleacă din depozit cu curierul.
+4. Când banii ajung în <Tooltip tip="Raportul de încasări ramburs trimis de Helpship.">raportul COD</Tooltip>, devine **Plătită**. Dacă clientul nu ridică coletul, devine **Returnată**.
+
+## Toate statusurile
+
+| Status | Ce înseamnă | Ce faci |
+| --- | --- | --- |
+| **Nouă** | Comanda abia a intrat. Rămâne aici dacă are post-achiziția neconfirmată. | Confirmă sau elimină post-achiziția. |
+| **În coadă** | Așteaptă să fie trimisă la Helpship. | Nimic, se trimite singură. |
+| **În așteptare** | E în Helpship și așteaptă confirmarea ta. | Sună clientul și apasă **Confirmă**. |
+| **Se confirmă** | Confirmarea e în curs. | Așteaptă câteva secunde. |
+| **Programată** | Confirmată cu o dată de livrare. În ziua aleasă se confirmă singură. | Nimic. |
+| **Oprită** | Pusă pe pauză, de exemplu la cererea clientului. | **Deblochează** când clientul e gata. |
+| **Confirmată** | Pleacă sau a plecat la curier. | Urmărești livrarea. |
+| **Plătită** | Banii au ajuns în raportul COD. | Nimic. |
+| **Neplătită** | Livrată, dar după cel puțin 7 zile banii nu apar în raportul COD. | Verifică în Helpship. |
+| **Returnată** | Clientul nu a ridicat coletul sau l-a returnat. | Nimic. |
+| **Adresă greșită** | Curierul a marcat adresa ca greșită. | Află adresa corectă și cere în Helpship schimbarea ei. |
+| **Necesită acțiune** | Helpship a semnalat o problemă. | Verifică în Helpship. |
+| **Anulată** | Comanda a fost anulată. | Nimic. |
+| **Eroare** | Trimiterea la Helpship a eșuat. | **Reîncearcă trimiterea**. Dacă tot nu merge, scrie-ne. |
+| **Test** | Are un produs în testare sau pe pauză. Nu pleacă la depozit. | **Trimite către depozit** când ai marfa. |
+
+## Statusurile din Helpship
+
+<Badge color="orange">Gold Plus</Badge>
+
+Pe Gold Plus, comenzile se actualizează zilnic din rapoartele Helpship:
+
+| Ce vede Helpship | Status în Startscale |
+| --- | --- |
+| Livrată și neîncasată | **Neplătită** |
+| În retur sau returnată | **Returnată** |
+| Adresă greșită | **Adresă greșită** |
+| Anomalii, sau oprită în Helpship | **Necesită acțiune** |
+| Anulată sau arhivată | **Anulată** |
+| Încasată în raportul COD | **Plătită** |
+
+Săptămânal, comenzile **Necesită acțiune** și **Adresă greșită** se verifică din nou, ca să treacă pe **Plătită** sau **Returnată**.
+
+Pe orice plan, **Sincronizează cu Helpship** aduce imediat statusul, AWB-ul, adresa și produsele unei comenzi.
+
+## Iconița de sincronizare
+
+Lângă ID, iconița îți spune unde e comanda:
+
+- **Netrimisă în Helpship**: comenzile de test, cu eroare sau cu post-achiziția neconfirmată;
+- **În Helpship, dar nu poate fi livrată**: nelivrabilă sau oprită de mult;
+- **Sincronizată cu Helpship**: totul e în regulă.
+
+## Livrabilitatea
+
+Filtrul **Livrabilitate** găsește comenzile blocate în Helpship:
+
+- **Nelivrabilă**: Helpship nu o poate livra în starea de acum;
+- **Oprită de mult**: stă oprită de prea mult timp.

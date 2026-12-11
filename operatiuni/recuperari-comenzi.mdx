@@ -1,0 +1,44 @@
+---
+title: "Recuperări comenzi"
+description: "Livrările GLS eșuate preluate de add-on-ul GLS Order Recovery și reprogramarea fiecăreia."
+icon: "bell-ring"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Recuperări comenzi** (`/app/order-recoveries`) arată livrările GLS eșuate preluate de add-on-ul de recuperare și ce s-a întâmplat cu fiecare. Ecranul apare în meniu după ce pornești add-on-ul din [Add-ons](/acasa/add-ons#recuperarea-coletelor-gls).
+
+## Lista
+
+| Coloană | Ce arată |
+| --- | --- |
+| **AWB și motiv** | AWB-ul, ID-ul GLS și motivul eșecului. |
+| **Comandă** | Comanda din Startscale, cu link. |
+| **Status** | Ce s-a întâmplat cu livrarea. |
+| **Zi nouă** | Ziua pe care a fost reprogramată. |
+| **Încercări** | De câte ori s-a încercat reprogramarea. |
+| **Primită** | Când a sosit emailul GLS. |
+
+**Deschide pagina GLS** din meniul rândului deschide livrarea pe site-ul GLS.
+
+Caută după AWB, ID GLS sau numărul comenzii. Filtrează după status și perioadă.
+
+## Statusuri
+
+| Status | Ce înseamnă |
+| --- | --- |
+| **Nouă** | Livrarea eșuată abia a fost preluată. |
+| **Reprogramată** | Livrarea a primit o zi nouă. |
+| **Eșuată** | Reprogramarea nu a reușit. |
+| **Nu se poate modifica** | GLS nu mai permite schimbarea livrării. |
+| **Limită de reprogramări** | Coletul a fost reprogramat deja de numărul maxim de ori. |
+
+## Statistici
+
+Deasupra listei: **Livrări eșuate**, **Reprogramate** (cu rata de succes), **Valoare recuperată** (comenzile plătite după reprogramare), **Încercări în medie** și graficul **Livrări eșuate pe zile**.
+
+<Frame caption="Recuperările comenzilor, cu statisticile deasupra">
+  <img src="/images/app/order-recoveries.png" alt="Ecranul Recuperări comenzi cu cardurile de statistici, graficul pe zile și lista livrărilor eșuate" />
+</Frame>
+
+Pe fișa unei comenzi cu livrări eșuate apare cardul **Recuperări GLS**, cu motivul, AWB-ul, încercările și noua zi.
