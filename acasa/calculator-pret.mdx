@@ -1,0 +1,53 @@
+---
+title: "Calculator preț"
+description: "Calculezi profitul pe comandă, marja, ROAS-ul minim și compari mai multe oferte înainte să pui prețul."
+icon: "calculator"
+---
+
+{/* TODO: final pass after the calculator moves into the React app (exact labels and layout). */}
+
+**Calculator preț** (`/app/calculator`) te ajută să alegi prețul unei oferte. Scrii prețul și costurile, iar calculatorul îți arată profitul pe comandă și ROAS-ul de la care intri pe pierdere.
+
+Ecranul îl vede cine are permisiunea Calculatoare, pe orice plan. Din secțiunea **Ofertă** a unui landing page îl deschizi cu **Calculează prețul**.
+
+<Frame caption="Calculatorul cu trei oferte comparate">
+  <img src="/images/app/calculator.png" alt="Calculatorul de preț cu setările comune, trei oferte și tabelul de comparație" />
+</Frame>
+
+## Cum îl folosești
+
+<Steps>
+  <Step title="Completează setările comune">
+    Se aplică la toate ofertele:
+    - **Plătitor TVA** sau **Neplătitor TVA** și cota de TVA a produsului;
+    - **Cost produs / bucată**;
+    - **Cost Livrare (net)** și **Cost Împachetare (net)**, fără TVA;
+    - **Rata Retur** estimată, în procente;
+    - **Target ROAS**: ROAS-ul pe care îl ții de obicei în reclame.
+  </Step>
+  <Step title="Adaugă ofertele">
+    Pentru fiecare ofertă (1 bucată, 2 bucăți, 3+1 gratis) scrii prețul de vânzare și câte bucăți pleacă din stoc. Costul produsului se calculează singur din costul pe bucată. Îl poți scrie de mână.
+  </Step>
+  <Step title="Compară">
+    Tabelul **Comparație oferte** evidențiază cea mai bună valoare pe fiecare rând și oferta cea mai profitabilă. **Vezi calculul** îți arată pas cu pas cum se ajunge la profit.
+  </Step>
+</Steps>
+
+## Ce înseamnă rezultatele
+
+| Rezultat | Ce îți spune |
+| --- | --- |
+| **Profit / Comandă** | Profitul mediu pe fiecare comandă plasată, inclusiv cele returnate. |
+| **Marjă Netă** | Cât la sută din venitul real rămâne profit. |
+| **ROI pe Stock** | Cât profit aduce fiecare leu investit în marfă. |
+| **Ad Spend / Comandă** | Cât îți permiți să dai pe reclame pentru o comandă: prețul brut ÷ Target ROAS. |
+| **ROAS minim (break-even)** | Sub acest ROAS pierzi bani. E pragul minim pentru campanii. |
+| **POAS** | Profit înainte de reclame ÷ ad spend. Sub 1 pierzi bani. |
+
+<Tip>
+Pune în calculator rata de retur reală a produsului. O găsești în fișa produsului, la [Produse](/continut/produse), sau în [Statistici retururi](/analitica/statistici-retururi).
+</Tip>
+
+<Note>
+Livrarea și împachetarea se calculează mereu cu TVA de 21%. Cota de TVA aleasă se aplică doar prețului de vânzare și costului produsului.
+</Note>

@@ -1,0 +1,95 @@
+---
+title: "Add-ons"
+description: "Corectarea adreselor cu AI (Corecto) și recuperarea coletelor GLS nelivrate: cum le pornești, cât costă și cum cumperi credite."
+icon: "sparkles"
+---
+
+{/* TODO: final pass after the Add-ons screen moves from iframe to React (labels, tab names, payment return message). */}
+
+**Add-ons** (`/app/addons`) sunt automatizări care lucrează în fundal. Le pornești când vrei și plătești doar ce folosești.
+
+<Frame caption="Add-ons: corectarea adreselor și recuperarea GLS">
+  <img src="/images/app/addons.png" alt="Ecranul Add-ons cu cardul de corectare a adreselor și cardul de recuperare GLS" />
+</Frame>
+
+<Info>
+Pagina o vede oricine. Ca să pornești sau să oprești un add-on și să cumperi credite, ai nevoie de permisiunea de gestionare a add-on-urilor.
+</Info>
+
+## Corectarea adreselor cu AI
+
+Un agent AI verifică adresele comenzilor **În așteptare**: adaugă diacritice, completează și curăță adresa, ca să ajungă coletul.
+
+### Cum funcționează
+
+1. Clientul plasează comanda, chiar și cu greșeli în adresă.
+2. În cel mult 5 minute de la intrarea comenzii în așteptare, AI-ul îi corectează adresa. Se verifică doar comenzile din ultimele 7 zile, cât timp ai credite.
+3. Dacă o adresă nu poate fi corectată după 3 încercări, rămâne pentru verificarea voastră.
+4. Agentul tău verifică adresa și confirmă comanda, ca de obicei.
+
+<Warning>
+Corecțiile nu sunt perfecte. Verifică adresa înainte să confirmi comanda, chiar și după corectare.
+</Warning>
+
+### Preț
+
+Plătești o corecție pe adresă, din credite cumpărate în avans. Creditele nu expiră.
+
+| Plan | Preț pe corecție (fără TVA) |
+| --- | --- |
+| Starter, Bronze | 0,11 lei |
+| Silver | 0,09 lei |
+| Gold | 0,07 lei |
+| Gold Plus | 0,05 lei |
+
+### Cumpără credite
+
+<Steps>
+  <Step title="Alege suma">
+    Alege un pachet de 50, 100 sau 300 de lei sau scrie altă sumă (cel puțin 50 de lei, din 10 în 10). Vezi imediat câte corecții primești, plus TVA-ul de 21% și totalul.
+  </Step>
+  <Step title="Plătește">
+    Apasă butonul de plată. Plătești cu cardul, pe pagina securizată Stripe.
+  </Step>
+  <Step title="Verifică soldul">
+    După plată revii în **Add-ons**, iar soldul se actualizează.
+  </Step>
+</Steps>
+
+Ca să pornească, activează comutatorul **Corectare automată**. Oprit, AI-ul nu mai corectează nimic și nu mai consumă credite.
+
+## Recuperarea coletelor GLS
+
+<Badge color="orange">Gold Plus</Badge>
+
+Când GLS nu reușește o livrare, add-on-ul reprogramează automat livrarea, cât timp clientul încă așteaptă coletul. Un colet se poate reprograma de cel mult 2 ori. Livrările preluate apar în [Recuperări comenzi](/operatiuni/recuperari-comenzi).
+
+### Preț
+
+**3,50 lei pe comandă recuperată, TVA inclus.** Plătești doar comenzile reprogramate care ajung plătite (apar în raportul COD). Suma se adaugă la factura lunară a abonamentului.
+
+### Pornește recuperarea
+
+Add-on-ul citește emailurile GLS despre livrările nereușite. Le trimiți spre Startscale o singură dată:
+
+<Steps>
+  <Step title="Pornește comutatorul">
+    Activează **Recuperare automată**. Apoi apar pașii de conectare a emailurilor.
+  </Step>
+  <Step title="Creează o adresă de Gmail dedicată">
+    Folosește un cont de Gmail nou, doar pentru această automatizare.
+  </Step>
+  <Step title="Fă o regulă de redirecționare">
+    În Gmail, filtrează emailurile cu **From** `noreply@gls-romania.ro` și **Subject** `unsuccessfully delivery`. Redirecționează-le spre adresa afișată în aplicație, de forma `gls-inbox+numele-contului@mg.eeu-ecom.app`. Confirmă redirecționarea din emailul primit de la Gmail.
+  </Step>
+  <Step title="Pune adresa pe utilizatorul indicat">
+    Aplicația îți spune ce utilizator primește noua adresă de email. Dacă te autentifici cu el, de acum intri cu noua adresă.
+  </Step>
+  <Step title="Pornește emailurile Helpship">
+    În [Setări](/setari/helpship), pornește opțiunea prin care Helpship primește emailul magazinului.
+  </Step>
+</Steps>
+
+<Note>
+Poți opri recuperarea oricând, chiar și după ce treci pe un plan mai mic. Sub Gold Plus, add-on-ul nu funcționează.
+</Note>

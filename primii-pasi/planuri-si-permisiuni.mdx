@@ -1,0 +1,86 @@
+---
+title: "Planuri și permisiuni"
+description: "Ce include fiecare plan, cum arată un ecran blocat de plan și cum decid permisiunile ce vede fiecare utilizator."
+icon: "shield-check"
+---
+
+Două lucruri decid ce vezi în aplicație:
+
+- **planul** contului: ce funcții sunt incluse;
+- **permisiunile** tale: ce ai voie să faci, date de rolurile tale.
+
+## Planurile
+
+Planurile sunt, de la mic la mare: **Starter**, **Bronze**, **Silver**, **Gold** și **Gold Plus**. Fiecare plan include tot ce au planurile de sub el. Pe planul **Pause**, contul e suspendat temporar.
+
+| Funcție | Disponibilă de la |
+| --- | --- |
+| Comenzi, parțiale, clienți, produse, magazine, landing pages, asistenți AI | <Badge color="blue">Starter</Badge> |
+| Recenzii pe landing page, pachete | <Badge color="blue">Starter</Badge> |
+| Reguli de atașare, roluri, adăugarea utilizatorilor | <Badge color="gray">Silver</Badge> |
+| Note pe comenzi, combinarea comenzilor, programarea livrării, validarea telefonului | <Badge color="gray">Silver</Badge> |
+| Parțiale **Mai târziu**, **Nerăspuns**, **Duplicat**; lista neagră | <Badge color="gray">Silver</Badge> |
+| Upsell-uri în formular și după comandă | <Badge color="yellow">Gold</Badge> |
+| Webhook-uri și chei API | <Badge color="yellow">Gold</Badge> |
+| Toate ecranele din **Analitică**, **Conturi de ads** | <Badge color="orange">Gold Plus</Badge> |
+| Sincronizarea zilnică cu Helpship (statusurile **Plătită**, **Returnată**, **Neplătită**), AWB-ul pe comandă | <Badge color="orange">Gold Plus</Badge> |
+| Prognoza de stoc pe produse, statisticile clientului, statisticile parțialelor | <Badge color="orange">Gold Plus</Badge> |
+| Add-on-ul GLS Order Recovery | <Badge color="orange">Gold Plus</Badge> |
+
+### Limita de magazine
+
+| Plan | Magazine |
+| --- | --- |
+| Starter, Bronze, Silver | 1 |
+| Gold | 3 |
+| Gold Plus | fără limită |
+
+Se numără magazinele de ambele tipuri, fără cele șterse. Dacă ai deja mai multe magazine decât permite planul, le păstrezi. Doar adăugarea unui magazin nou e oprită.
+
+### Limita de comenzi
+
+Fiecare plan are un număr de comenzi pe perioada de facturare. Vezi cât ai folosit pe ecranul [Acasă](/acasa/acasa), în cardul **Planul tău**, și în [Setări](/setari/general#perioada-curentă). Când te apropii de limită, apare un avertisment și în ecranul de confirmare a comenzii.
+
+### Ecrane și funcții blocate
+
+Un ecran pe care planul nu îl include apare în meniu cu lacăt. La click vezi planul de care ai nevoie și butonul **Vezi planurile**. La fel, butoanele și secțiunile blocate apar cu lacăt și mesajul **Disponibil pe planul ...**.
+
+Abonamentul îl schimbi din **Acasă** › **Abonament**.
+
+## Permisiunile
+
+Permisiunile vin din [roluri](/echipa/roluri-si-permisiuni). Un utilizator poate avea mai multe roluri și câteva permisiuni în plus, date doar lui.
+
+- Un ecran fără permisiune nu apare în meniu. Dacă îi deschizi adresa direct, vezi mesajul **Nu ai acces la această pagină.**
+- Un buton fără permisiune nu apare. De exemplu, fără permisiunea de anulare nu vezi **Anulează** pe comenzi.
+- O fișă pe care o poți vedea, dar nu modifica, se deschide doar în citire.
+
+<Info>
+Nu îți poți modifica singur rolurile sau permisiunile. Cere-i unui administrator al contului.
+</Info>
+
+### Roluri tip
+
+La crearea unui rol pornești de la un șablon și îl ajustezi:
+
+| Șablon | Pentru cine |
+| --- | --- |
+| **Agent call center** | Confirmă comenzi și parțiale, corectează adrese și produse. Fără ștergeri și setări. |
+| **Manager depozit** | Produse, variante, stoc, pachete, curieri și sincronizarea cu depozitul. |
+| **Marketing** | Landing pages, recenzii, upsell-uri, conturi de ads și rapoartele de vânzări și ROAS. |
+| **Administrator** | Toate permisiunile. |
+
+### Permisiunile ecranelor din Analitică
+
+Fiecare ecran din **Analitică** are permisiunea lui, pe lângă planul Gold Plus. Așa poți da unui marketer **Performanță vânzări** fără să-i arăți profitul.
+
+| Ecran | Permisiune |
+| --- | --- |
+| Statistici comenzi | Comenzi (dashboard) |
+| Oferte LP | Performanță pagini |
+| Analiză afacere | Profit |
+| Performanță vânzări | Vânzări și ROAS |
+| Raport venituri | Costuri și profit |
+| Statistici retururi | Harta retururilor |
+| Inventar produse | Stocuri |
+| Calculator preț | Calculatoare |
