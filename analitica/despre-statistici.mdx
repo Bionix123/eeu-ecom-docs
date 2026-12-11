@@ -4,9 +4,9 @@ description: "Ce ecrane are Analitică, cum alegi perioada și cum se calculeaz�
 icon: "chart-line"
 ---
 
-{/* TODO: final pass after the analytics screens move from iframes to React (period labels, filter bar, exports). */}
-
 Ecranele din **Analitică** arată cum merge afacerea: comenzi, vânzări, profit, retururi și stoc. Toate cer planul <Badge color="orange">Gold Plus</Badge>, iar fiecare are permisiunea lui. Vezi [Planuri și permisiuni](/primii-pasi/planuri-si-permisiuni#permisiunile-ecranelor-din-analitică).
+
+Pe un plan mai mic, ecranul apare în meniu blocat și îți arată planul de care ai nevoie. Fără permisiune, nu apare în meniu, iar dacă îl deschizi din adresă vezi „Nu ai acces la această pagină”.
 
 ## Ecranele
 
@@ -36,9 +36,18 @@ Ecranele din **Analitică** arată cum merge afacerea: comenzi, vânzări, profi
 
 ## Perioada
 
-Toate ecranele au același filtru de perioadă: **Azi**, **Ieri**, **Ultimele 7 zile**, **Ultimele 30 de zile**, **Luna aceasta**, **Luna trecută** sau un interval ales în calendar.
+Ecranele cu perioadă au aceleași variante: **Azi**, **Ieri**, **Ultimele 7 zile**, **Ultimele 30 de zile**, **Luna aceasta**, **Luna trecută** sau un interval ales în calendar (cel mult un an).
 
-Perioada rămâne în adresa paginii. Copiază adresa ca să trimiți unui coleg exact aceeași vedere. Pe telefon, filtrele se deschid din butonul de filtre.
+| Ecran | Perioada de la început |
+| --- | --- |
+| Statistici comenzi | Azi |
+| Analiză afacere | Ultimele 7 zile |
+| Performanță vânzări, Raport venituri | Luna aceasta. Cu o lună întreagă aleasă, săgețile **‹ ›** trec la luna anterioară sau următoare. |
+| Statistici retururi | Ultimele 30 de zile |
+
+**Oferte LP** arată ultimele 3, 5 sau 7 zile, iar **Inventar produse** arată stocul de acum, fără perioadă.
+
+Perioada și filtrele rămân în adresa paginii. Copiază adresa ca să trimiți unui coleg exact aceeași vedere. Pe telefon, filtrele se deschid din butonul **Filtre**.
 
 ## Rata de retur
 
@@ -47,8 +56,10 @@ Peste tot, rata de retur se calculează la fel:
 > **Rata de retur** = comenzi returnate ÷ (comenzi ridicate + comenzi returnate)
 
 - **Ridicate** sunt comenzile **Plătite** și **Neplătite** (livrate, cu banii încă la curier).
-- Comenzile încă pe drum (**Confirmată**, **Necesită acțiune**, **Adresă greșită**) nu intră în calcul. Sub cifră vezi „X comenzi încă pe drum”: până ajung, rata nu e definitivă.
+- Comenzile încă pe drum (**Confirmată**, **Necesită acțiune**, **Adresă greșită**) nu intră în calcul. Sub cifră vezi „X comenzi sunt încă pe drum în perioada selectată, deci rata nu e definitivă”.
 - Comenzile anulate, de test sau care n-au ajuns la curier nu intră în calcul.
+
+Aceeași rată apare în Statistici comenzi, Raport venituri, Statistici retururi, Inventar produse, Produse și în panoul de parțiale. Ține mouse-ul pe ⓘ de lângă ea ca să vezi formula și câte comenzi intră în calcul.
 
 <Tip>
 Pentru o rată de retur sigură, alege o perioadă care s-a încheiat de cel puțin două săptămâni. Comenzile recente sunt încă pe drum.
@@ -57,9 +68,7 @@ Pentru o rată de retur sigură, alege o perioadă care s-a încheiat de cel pu�
 ## Moneda
 
 - Pe un cont în RON, cifrele sunt în RON.
-- Pe un cont dintr-o altă țară (de exemplu în HUF), statisticile se afișează în RON. Vânzările se convertesc la cursul de azi, și pentru perioadele vechi. Un mesaj mic îți amintește asta.
-
-Cheltuielile de reclame se convertesc din moneda fiecărui cont de ads.
+- Pe un cont dintr-o altă țară (de exemplu în HUF), statisticile se afișează în RON. Vânzările și orice altă sumă care nu e în RON (de exemplu un cont de ads în altă monedă) se convertesc la cel mai recent curs BNR, și pentru perioadele vechi. Un mesaj deasupra cifrelor îți spune cursul folosit.
 
 ## Valoarea stocului
 
@@ -78,4 +87,4 @@ Produsele în testare sau pe pauză nu intră în total. Aceeași regulă se apl
 
 ## Exporturi
 
-Tabelele mari (oferte LP, performanță vânzări, raport venituri, inventar) se pot descărca în CSV.
+Butonul **Export CSV** descarcă tabelul așa cum îl vezi, cu filtrele alese. Îl găsești în bara de sus a ecranului (pe telefon, în meniul **…**) sau deasupra tabelului. Fișierul se deschide corect în Excel, cu diacritice.
