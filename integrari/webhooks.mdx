@@ -27,43 +27,219 @@ Adresa trebuie să fie publică. Adresele interne (de exemplu `127.0.0.1` sau `1
 
 ## Evenimente
 
-| Eveniment | Cheie | Când se trimite |
-| --- | --- | --- |
-| Comandă creată | `order.created` | Imediat după ce clientul plasează comanda. |
-| Comandă expediată | `order.dispatched` | Când comanda e trimisă la Helpship. Pentru comenzile din formular, la circa 6 minute după plasare, după upsell-ul de după comandă. |
-| Comandă confirmată | `order.confirmed` | Când confirmarea a reușit în Helpship. |
-| Comandă programată | `order.scheduled` | Când comanda e confirmată cu o dată de livrare. |
-| Comandă anulată | `order.canceled` | Când comanda e anulată din aplicație, de asistentul AI sau prin API. |
-| Comandă oprită | `order.held` | Când comanda e pusă pe pauză. |
-| Comandă deblocată | `order.unheld` | Când comanda e scoasă de pe pauză. |
-| Parțial creat | `partial.created` | La 15 minute după ce clientul a început formularul fără să termine comanda. |
+| Eveniment | Cheie | Când se trimite | `orderStatus` |
+| --- | --- | --- | --- |
+| Comandă creată | `order.created` | Imediat după ce clientul plasează comanda din formularul unui landing page. | `queued` (`test` pentru comenzile de test) |
+| Comandă expediată | `order.dispatched` | Când comanda e trimisă la Helpship. Pentru comenzile din formular, la circa 6 minute după plasare, după upsell-ul de după comandă. | `pending` |
+| Comandă confirmată | `order.confirmed` | Când confirmarea din aplicație a reușit în Helpship (comanda e eliberată pentru livrare). | `confirmed` |
+| Comandă programată | `order.scheduled` | Când comanda e confirmată cu o dată de livrare. | `scheduled`, cu `orderScheduledAt` completat |
+| Comandă anulată | `order.canceled` | Când comanda e anulată din aplicație, de asistentul AI sau prin [API](/api-reference/comenzi/anuleaza). | `canceled` |
+| Comandă oprită | `order.held` | Când comanda e pusă pe pauză din aplicație sau de asistentul AI. | `hold` |
+| Comandă deblocată | `order.unheld` | Când comanda e scoasă de pe pauză din aplicație. | `confirmed`, sau `pending` dacă adresei îi lipsește codul poștal sau numărul străzii |
+| Parțial creat | `partial.created` | La 15 minute după ce clientul a început formularul fără să termine comanda. | — |
 
-<Tip>
-Folosește `order.created` ca să reacționezi imediat. Folosește `order.dispatched` când ai nevoie de comanda finală, cu upsell-urile de după comandă.
-</Tip>
+- Comenzile anulate automat pentru că clientul e pe lista neagră **nu** trimit `order.canceled`.
+- `order.confirmed` nu se trimite dacă confirmarea eșuează în Helpship.
+- `partial.created` nu se trimite dacă între timp clientul a terminat comanda sau dacă e pe lista neagră.
 
-## Ce se trimite
+## Formatul cererii
 
-```json
+```http
+POST https://serverul-tau.ro/webhooks/startscale
+Content-Type: application/json
+
 {
   "event_type": "order.created",
-  "data": { "orderId": 45213 }
+  "data": {
+    "orderId": 45213,
+    "…": "…"
+  }
 }
 ```
 
-- Evenimentele de comandă trimit comanda: ID, status, total, monedă, magazin, țară, clientul, sursa, landing page-ul și produsele.
-- `partial.created` trimite datele din formular, oferta și istoricul clientului.
+- `event_type`: cheia evenimentului, din tabelul de mai sus.
+- `data`: evenimentele `order.*` trimit [comanda](#comanda), iar `partial.created` trimite [parțialul](#parțialul).
 
-Datele sunt cele din momentul evenimentului. Structura completă e în `/api-docs`, fila **Webhooks**.
+Datele sunt cele din momentul evenimentului, nu starea curentă a comenzii.
+
+## Comanda
+
+Toate evenimentele `order.*` au aceeași structură. Exemplu pentru `order.dispatched`:
+
+```json
+{
+  "event_type": "order.dispatched",
+  "data": {
+    "orderId": 45213,
+    "orderFulfillmentId": "887412",
+    "orderFulfilledBy": "helpship",
+    "orderStatus": "pending",
+    "orderTotal": "168.99",
+    "orderCurrency": "RON",
+    "orderScheduledAt": null,
+    "storeUrl": "example.ro",
+    "countryIso": "RO",
+    "customerName": "Ion Popescu",
+    "customerPhone": "0743137574",
+    "source": "facebook",
+    "slug": "lampa-solara",
+    "lines": [
+      {
+        "product_variant_id": 54,
+        "product_name": "Lampa solara",
+        "product_variant_name": "Negru",
+        "product_variant_quantity": 2
+      }
+    ]
+  }
+}
+```
+
+<ResponseField name="orderId" type="integer">
+  ID-ul comenzii. Toate datele comenzii le iei cu [Detaliile unei comenzi](/api-reference/comenzi/detaliile-unei-comenzi).
+</ResponseField>
+<ResponseField name="orderFulfillmentId" type="string | null">
+  ID-ul comenzii în Helpship, ca **șir**. `null` până când comanda e trimisă.
+</ResponseField>
+<ResponseField name="orderFulfilledBy" type="string | null">
+  Furnizorul (`helpship`). `null` până când comanda e trimisă.
+</ResponseField>
+<ResponseField name="orderStatus" type="string">
+  Statusul comenzii în momentul evenimentului.
+</ResponseField>
+<ResponseField name="orderTotal" type="string">
+  Totalul cu transport și reduceri, ca **șir** (`"168.99"`).
+</ResponseField>
+<ResponseField name="orderCurrency" type="string">
+  Codul ISO al monedei.
+</ResponseField>
+<ResponseField name="orderScheduledAt" type="string | null">
+  Data programată (`YYYY-MM-DD`) sau `null`.
+</ResponseField>
+<ResponseField name="storeUrl" type="string">
+  Domeniul magazinului.
+</ResponseField>
+<ResponseField name="countryIso" type="string">
+  Codul ISO al țării comenzii.
+</ResponseField>
+<ResponseField name="customerName" type="string">
+  Numele clientului.
+</ResponseField>
+<ResponseField name="customerPhone" type="string">
+  Telefonul clientului.
+</ResponseField>
+<ResponseField name="source" type="string">
+  Sursa comenzii: `facebook`, `tiktok`, `partial`, `inbound_call` și altele.
+</ResponseField>
+<ResponseField name="slug" type="string">
+  Slug-ul landing page-ului.
+</ResponseField>
+<ResponseField name="lines" type="object[]">
+  Produsele comenzii în momentul evenimentului.
+
+  <Expandable title="câmpurile unei linii">
+    <ResponseField name="product_variant_id" type="integer">ID-ul variantei de produs.</ResponseField>
+    <ResponseField name="product_name" type="string">Numele produsului.</ResponseField>
+    <ResponseField name="product_variant_name" type="string">Numele variantei.</ResponseField>
+    <ResponseField name="product_variant_quantity" type="integer">Cantitatea.</ResponseField>
+  </Expandable>
+</ResponseField>
+
+## order.created sau order.dispatched
+
+Ambele descriu o comandă nouă, dar în momente diferite.
+
+|  | `order.created` | `order.dispatched` |
+| --- | --- | --- |
+| Se trimite când | Clientul trimite formularul. | Comanda pleacă la Helpship. |
+| Moment | Imediat. | Circa 6 minute după plasare pentru comenzile din formular. Imediat pentru cele trimise din aplicație. |
+| Surse | Doar formularul landing page-ului. | Toate comenzile trimise la Helpship: formular, parțiale confirmate, apeluri inbound, comenzi unite sau retrimise. |
+| `orderStatus` | `queued` | `pending` |
+| `orderFulfillmentId` | `null` | Completat. |
+| `lines` și `orderTotal` | Produsele din formular, cu ofertele bifate în formular. | Comanda finală, cu upsell-urile acceptate după comandă. |
+| Poate veni fără celălalt | Da. Comanda poate să nu fie trimisă niciodată: upsell după comandă neconfirmat, client pe lista neagră, limita planului, eroare la Helpship. | Da, pentru comenzile care nu vin din formular. |
+
+<Tip>
+Folosește `order.created` ca să reacționezi imediat la o vânzare (notificări, sincronizare cu alt CRM). Comanda se mai poate schimba în minutele următoare. Folosește `order.dispatched` când ai nevoie de comanda finală și de ID-ul din Helpship (apeluri de confirmare, logistică).
+</Tip>
+
+O comandă cu un upsell după comandă adăugat, dar neconfirmat, **nu** pleacă automat. Revine la statusul `new` și cere intervenția ta. `order.dispatched` vine abia când o trimiți.
+
+## Parțialul
+
+`partial.created` trimite datele din formular, oferta landing page-ului și istoricul clientului, dacă telefonul aparține unui client existent.
+
+```json
+{
+  "event_type": "partial.created",
+  "data": {
+    "partialId": 97118,
+    "partialSessionUuid": "0b9c1f4e-7a2d-4c1b-9e1a-5f3d2c8b7a61",
+    "partialLandingPageId": 27,
+    "partialFullname": "Ion Popescu",
+    "partialPhone": "0743137574",
+    "partialQuantity": 1,
+    "partialVendableId": 54,
+    "partialVendableType": "product_variant",
+    "partialAddressCounty": "Cluj",
+    "partialAddressCity": "Cluj-Napoca",
+    "partialAddressStreet": "Strada Unirii 15",
+    "partialStatus": "pending",
+    "partialCreatedAt": "2026-10-22T09:14:03.000000Z",
+    "partialUpdatedAt": "2026-10-22T09:15:40.000000Z",
+    "landingPageId": 27,
+    "landingPageName": "Lampa solara",
+    "landingPageDescription": null,
+    "landingPagePrice1": "79.99",
+    "landingPagePrice2": "139.99",
+    "landingPagePrice3": "189.99",
+    "landingPagePrice1Numeral": "1 bucata",
+    "landingPagePrice2Numeral": "2 bucati",
+    "landingPagePrice3Numeral": "3 bucati",
+    "landingPageShippingPrice": "19.99",
+    "landingPageVendables": [
+      {
+        "vendable_id": 54,
+        "vendable_type": "product_variant",
+        "price_rule": null,
+        "sku": "LMP-SOL-01",
+        "name": "Negru"
+      }
+    ],
+    "storeId": 3,
+    "storeName": "example.ro",
+    "customerId": 123,
+    "customerFullname": "Ion Popescu",
+    "customerLastOrderId": 45210,
+    "customerOrders": [
+      {
+        "id": 45210,
+        "status": "paid",
+        "created_at": "2026-09-30T11:02:18.000000Z"
+      }
+    ]
+  }
+}
+```
+
+| Câmpuri | Ce conțin |
+| --- | --- |
+| `partial*` | Datele introduse în formular. `partialVendableType` e `product_variant` sau `bundle`. |
+| `landingPage*` | Oferta landing page-ului. Prețurile sunt șiruri. `landingPageVendables` listează produsele din formular. |
+| `store*` | Magazinul landing page-ului. `storeName` e domeniul. |
+| `customer*` | Clientul existent cu același telefon și comenzile lui, cele mai noi primele. `null` sau gol dacă telefonul e nou. |
+
+Ca să confirmi, refuzi sau adnotezi parțialul, folosește [API-ul de comenzi parțiale](/api-reference/comenzi-partiale/confirma).
 
 ## Livrare
 
+- Webhook-urile pleacă la scurt timp după eveniment, printr-o coadă. Singurul header trimis e `Content-Type: application/json`.
 - Serverul tău trebuie să răspundă în 10 secunde, cu un cod `2xx`. Răspunde repede și procesează după.
-- Fiecare webhook se trimite o singură dată. Cererile eșuate nu se reîncearcă.
-- Evenimentele pot ajunge în altă ordine. Bazează-te pe statusul din date.
+- Fiecare webhook se trimite o singură dată. Cererile eșuate (timeout, eroare de conexiune, răspuns care nu e `2xx`) nu se reîncearcă.
+- Evenimentele pot ajunge în altă ordine. Bazează-te pe `orderStatus` și pe API, nu pe ordinea sosirii.
 
 <Warning>
-Cererile nu sunt semnate. Folosește o adresă `https` greu de ghicit, de exemplu cu un token secret în URL. Înainte de o acțiune importantă, verifică datele prin [API](/integrari/api).
+Cererile nu sunt semnate. Folosește o adresă `https` greu de ghicit, de exemplu cu un token secret în URL. Înainte de o acțiune importantă, verifică datele cu [Detaliile unei comenzi](/api-reference/comenzi/detaliile-unei-comenzi).
 </Warning>
 
 ## Testează

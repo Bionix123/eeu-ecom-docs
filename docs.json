@@ -122,9 +122,66 @@
             "group": "Integrări",
             "icon": "plug",
             "pages": [
+              "integrari/asistenti-ai",
+              "integrari/webhooks"
+            ]
+          },
+          {
+            "group": "API",
+            "icon": "code",
+            "pages": [
               "integrari/api",
-              "integrari/webhooks",
-              "integrari/asistenti-ai"
+              "integrari/api/autentificare",
+              "integrari/api/conventii",
+              "integrari/api/scenarii",
+              "integrari/api/versiuni"
+            ]
+          },
+          {
+            "group": "Referință API",
+            "icon": "square-terminal",
+            "openapi": "api-reference/openapi.json",
+            "pages": [
+              {
+                "group": "Comenzi",
+                "pages": [
+                  "GET /api/v1/orders/{id}",
+                  "PUT /api/v1/orders/{id}/note",
+                  "POST /api/v1/order/hold",
+                  "PUT /api/v1/orders/{id}/cancel"
+                ]
+              },
+              {
+                "group": "Linii de comandă",
+                "pages": [
+                  "POST /api/v1/orders/{id}/lines",
+                  "PUT /api/v1/orders/{id}/lines/{lineId}",
+                  "DELETE /api/v1/orders/{id}/lines/{lineId}"
+                ]
+              },
+              {
+                "group": "Comenzi parțiale",
+                "pages": [
+                  "GET /api/v1/partials/index",
+                  "GET /api/v1/partials/{id}",
+                  "GET /api/v1/partials/phone/{phone}",
+                  "PUT /api/v1/partials/{id}/confirm",
+                  "PUT /api/v1/partials/{id}/status",
+                  "PUT /api/v1/partials/{id}/note"
+                ]
+              },
+              {
+                "group": "Clienți",
+                "pages": [
+                  "GET /api/v1/customers/{phone}"
+                ]
+              },
+              {
+                "group": "Landing pages",
+                "pages": [
+                  "GET /api/v1/landing-pages/{id}"
+                ]
+              }
             ]
           }
         ]
@@ -137,6 +194,19 @@
         ]
       }
     ]
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": [
+        "bash",
+        "javascript",
+        "php",
+        "python"
+      ]
+    }
   },
   "redirects": [
     {
@@ -367,7 +437,7 @@
   "logo": {
     "light": "/logo/startscale-logo-light-bg.svg",
     "dark": "/logo/startscale-logo-dark-bg.svg",
-    "href": "https://join.eeu-ecom.app"
+    "href": "https://startscale.ro"
   },
   "navbar": {
     "links": [
@@ -379,7 +449,7 @@
     "primary": {
       "type": "button",
       "label": "Abonamente",
-      "href": "https://join.eeu-ecom.app"
+      "href": "https://startscale.ro"
     }
   },
   "contextual": {

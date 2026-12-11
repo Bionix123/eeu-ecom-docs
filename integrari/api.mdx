@@ -1,97 +1,144 @@
 ---
 title: "API"
-description: "API-ul REST al contului tău: documentația de la /api-docs, cheile API, nivelurile de acces și exemplul de punere pe pauză a unei comenzi."
+sidebarTitle: "Introducere"
+description: "API-ul REST al contului tău: ce poți face cu el și prima cerere în două minute."
 icon: "code"
 ---
 
-{/* TODO: final pass after Settings move from iframe to React (API keys form labels in Settings > API). */}
-
 <Badge color="yellow">Gold</Badge>
 
-Prin API, alte aplicații citesc sau modifică date din contul tău: comenzi, linii de comandă, parțiale, clienți și landing pages. Pagina e pentru developeri și pentru cine configurează integrări.
+Prin API, alte aplicații citesc sau modifică date din contul tău: comenzi, linii de comandă, parțiale, clienți și landing pages. Efectele sunt aceleași ca în aplicație. Pagina e pentru developeri și pentru cine configurează integrări.
 
-## Documentația API a contului
+## Ce poți face
 
-Fiecare cont are documentația lui, mereu la zi, la adresa contului urmată de `/api-docs`. De exemplu: `https://numele-tau.eeu-ecom.app/api-docs`.
-
-Are trei file:
-
-- **REST API**: endpoint-urile `/api/v1/*`, cu parametri, exemple și nivelul de acces cerut;
-- **Webhooks**: evenimentele trimise și formatul lor. Vezi [Webhook-uri](/integrari/webhooks);
-- **MCP**: conectarea asistenților AI. Vezi [Asistenți AI](/integrari/asistenti-ai).
-
-| Adresă | Pentru |
+| Resursă | Operații |
 | --- | --- |
-| `/api-docs/openapi.json` | Specificația OpenAPI, pentru Postman, generatoare de cod sau agenți AI. |
-| `/api-docs.md` | Toată documentația în Markdown. |
+| [Comenzi](/api-reference/comenzi/detaliile-unei-comenzi) | Citești o comandă, adaugi o notă internă, o pui pe pauză sau o anulezi. |
+| [Linii de comandă](/api-reference/linii-comanda/adauga) | Adaugi, modifici sau ștergi produsele unei comenzi. |
+| [Comenzi parțiale](/api-reference/comenzi-partiale/in-asteptare) | Listezi coșurile abandonate, le transformi în comenzi sau le marchezi ca refuzate. |
+| [Clienți](/api-reference/clienti/dupa-telefon) | Găsești un client după telefon, cu toate comenzile lui. |
+| [Landing pages](/api-reference/landing-pages/detalii) | Citești prețurile și produsele din formularul de comandă. |
 
-Implicit sunt în engleză. Adaugă `?lang=ro` pentru română.
+Adresa de bază e adresa contului tău, urmată de `/api/v1`:
 
-<Tip>
-Când lucrezi cu un asistent AI la o integrare, dă-i adresa `/api-docs.md` a contului tău. Va avea lista corectă a endpoint-urilor.
-</Tip>
+```text
+https://numele-tau.eeu-ecom.app/api/v1
+```
 
-## Chei API
+Ca să primești evenimentele fără să întrebi periodic API-ul, folosește [webhook-urile](/integrari/webhooks).
 
-Cheile se creează în **Setări** › **API**, de cine are permisiunile Setări și Gestionare API keys.
+## Prima cerere în 2 minute
 
 <Steps>
-  <Step title="Creează cheia">
-    Completează numele (de exemplu numele integrării), alege accesul și, opțional, data de expirare.
+  <Step title="Creează o cheie API">
+    În **Setări** › **API**, creează o cheie cu acces **Citire** (`read`) și copiaz-o. Detalii în [Autentificare](/integrari/api/autentificare).
   </Step>
-  <Step title="Copiază cheia">
-    Cheia completă apare **o singură dată**. Copiaz-o într-un loc sigur, de exemplu un manager de parole sau variabilele de mediu ale serverului.
+  <Step title="Trimite cererea">
+    Înlocuiește `numele-tau.eeu-ecom.app` cu adresa contului tău și `CHEIA_TA` cu cheia copiată.
+
+    <CodeGroup>
+
+    ```bash cURL
+    curl "https://numele-tau.eeu-ecom.app/api/v1/partials/index" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json"
+    ```
+
+    ```javascript JavaScript
+    const res = await fetch('https://numele-tau.eeu-ecom.app/api/v1/partials/index', {
+      headers: {
+        Authorization: `Bearer ${process.env.API_KEY}`,
+        Accept: 'application/json',
+      },
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(JSON.stringify(data));
+    console.log(data);
+    ```
+
+    ```php PHP
+    <?php
+    $ch = curl_init('https://numele-tau.eeu-ecom.app/api/v1/partials/index');
+    curl_setopt_array($ch, [
+      CURLOPT_RETURNTRANSFER => true,
+      CURLOPT_HTTPHEADER => [
+        'Authorization: Bearer ' . getenv('API_KEY'),
+        'Accept: application/json',
+      ],
+    ]);
+    $data = json_decode(curl_exec($ch), true);
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    print_r([$status, $data]);
+    ```
+
+    ```python Python
+    import os
+    import requests
+
+    res = requests.get(
+        "https://numele-tau.eeu-ecom.app/api/v1/partials/index",
+        headers={"Authorization": f"Bearer {os.environ['API_KEY']}", "Accept": "application/json"},
+        timeout=30,
+    )
+    res.raise_for_status()
+    print(res.json())
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Citește răspunsul">
+    Primești lista comenzilor parțiale în așteptare (coșurile abandonate):
+
+    ```json Răspuns 200
+    [
+      {
+        "id": 97118,
+        "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+        "landing_page_id": 27,
+        "fullname": "Ion Popescu",
+        "phone": "0743137574",
+        "quantity": 1,
+        "vendable_id": 35,
+        "vendable_type": "product_variant",
+        "address": {
+          "county": "Buzau",
+          "city": "Buzau",
+          "street": "Strada Unirii 15"
+        },
+        "status": "pending",
+        "created_at": "2026-11-13T12:25:52.000000Z",
+        "updated_at": "2026-11-13T12:26:39.000000Z"
+      }
+    ]
+    ```
   </Step>
 </Steps>
 
-<Frame caption="Cheile API din Setări">
-  <img src="/images/app/settings-api-keys.png" alt="Secțiunea API din Setări cu formularul de creare a unei chei și lista cheilor existente" />
-</Frame>
+## Încearcă din documentație
 
-### Niveluri de acces
-
-| Acces | Ce permite |
-| --- | --- |
-| Citire (`read`) | Doar cereri `GET`. |
-| Citire și scriere (`read_write`) | Toate endpoint-urile: citire, confirmări, anulări, note, linii de comandă. |
-
-### Folosește cheia
-
-Trimite cheia în header-ul `Authorization`:
-
-```bash
-curl "https://numele-tau.eeu-ecom.app/api/v1/orders" \
-  -H "Authorization: Bearer CHEIA_TA"
-```
-
-### Erori de acces
-
-| Cod | Când apare |
-| --- | --- |
-| `401` | Cheia lipsește, e greșită, revocată sau expirată. |
-| `403` | Cheie doar de citire pe o cerere care modifică, plan sub Gold sau funcție neinclusă în plan. |
-
-### Revocă o cheie
-
-Lista arată, pentru fiecare cheie, începutul ei, accesul, cine a creat-o, ultima folosire și expirarea. **Revocă** oprește imediat accesul aplicațiilor care o folosesc.
+Fiecare pagină din **Referință API** are un buton **Try it**. Completează adresa contului tău (`numele-tau.eeu-ecom.app`), lipește cheia la autorizare și trimite cererea direct din browser.
 
 <Warning>
-O cheie dă acces la comenzi, parțiale și clienți. Folosește-o doar pe server, niciodată în codul unui site sau al unei aplicații mobile. Creează câte o cheie pentru fiecare integrare, cu accesul minim necesar.
+Cererile din **Try it** lucrează pe datele reale ale contului. Pentru încercări folosește o cheie `read` sau o comandă de test.
 </Warning>
 
-## Exemplu: pune o comandă pe pauză
+## Mai departe
 
-`POST /api/v1/order/hold` oprește o comandă, ca să nu fie expediată. Cere acces de scriere. Trimite unul din câmpurile `order_id`, `fulfillment_id` (ID-ul din Helpship) sau `phone` (toate comenzile clientului din ultimele 7 zile), plus opțional `note`.
+<Columns cols={2}>
+  <Card title="Autentificare" icon="key-round" href="/integrari/api/autentificare">
+    Chei API, niveluri de acces și erorile de autentificare.
+  </Card>
+  <Card title="Convenții și erori" icon="list" href="/integrari/api/conventii">
+    Formatul datelor, al erorilor, codurile HTTP și limitele.
+  </Card>
+  <Card title="Scenarii" icon="route" href="/integrari/api/scenarii">
+    Coșuri abandonate, urmărirea unei comenzi, punerea pe pauză.
+  </Card>
+  <Card title="Istoric versiuni" icon="history" href="/integrari/api/versiuni">
+    Ce s-a schimbat în API.
+  </Card>
+</Columns>
 
-```bash
-curl -X POST "https://numele-tau.eeu-ecom.app/api/v1/order/hold" \
-  -H "Authorization: Bearer CHEIA_TA" \
-  -H "Content-Type: application/json" \
-  -d '{"order_id": 45213, "note": "Clientul a cerut amânarea"}'
-```
-
-O comandă **În așteptare** se oprește direct. Una **Confirmată** se oprește întâi în Helpship. Detaliile și răspunsurile posibile sunt în `/api-docs`.
-
-<Note>
-Tokenul de cont folosit înainte de cheile API e încă acceptat. Pentru integrări noi folosește chei API: pot fi limitate la citire, pot expira și pot fi revocate una câte una.
-</Note>
+<Tip>
+Când lucrezi cu un asistent AI la o integrare, dă-i adresa `https://docs.eeu-ecom.app/llms-full.txt`. Conține toată documentația într-un singur fișier. Din meniul fiecărei pagini poți copia și doar pagina, în Markdown.
+</Tip>

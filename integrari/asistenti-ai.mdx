@@ -6,9 +6,17 @@ icon: "sparkles"
 
 {/* TODO: final pass after Settings move from iframe to React (labels in Settings > Asistenți AI). */}
 
-Poți conecta **Claude**, **ChatGPT** sau **Codex** la contul tău Startscale. Apoi îi ceri în limbaj natural: „arată-mi comenzile în așteptare de azi”, „adaugă o recenzie cu poza asta”, „fă raportul pe Oferte LP”. Asistentul lucrează cu utilizatorul tău și are exact permisiunile lui.
+Poți conecta **Claude**, **ChatGPT** sau **Codex** la contul tău Startscale. Apoi îi ceri în limbaj natural: „arată-mi comenzile în așteptare de azi”, „adaugă o recenzie cu poza asta”, „fă raportul pe Oferte LP”.
 
 Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care asistenții AI folosesc aplicații externe.
+
+## Cum funcționează
+
+- Te autentifici cu utilizatorul tău Startscale. Asistentul lucrează în numele tău.
+- Vede și face doar ce îți permit rolul, permisiunile și planul, exact ca în aplicație.
+- Acțiunile lui au aceleași reguli ca butoanele din aplicație, inclusiv trimiterea la Helpship.
+- Fiecare acțiune a asistentului e salvată în **Activitatea AI**.
+- Nu ai nevoie de o cheie API. Parola ta nu ajunge niciodată la asistent.
 
 ## Disponibilitate
 
@@ -20,32 +28,59 @@ Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care a
 
 Datele de conectare sunt în **Setări** › **Asistenți AI**: adresa serverului MCP (de exemplu `https://numele-tau.eeu-ecom.app/mcp`), numele recomandat al conectorului și pașii pentru fiecare asistent.
 
-<Tabs>
-  <Tab title="Claude">
-    1. În claude.ai sau Claude Desktop, deschide **Settings** › **Connectors** › **Add custom connector**.
-    2. Scrie numele recomandat și lipește adresa serverului.
-    3. Apasă **Connect**, autentifică-te în Startscale și aprobă accesul.
-  </Tab>
-  <Tab title="ChatGPT">
-    1. În **Settings** › **Apps & Connectors**, pornește **Developer mode**.
-    2. Creează un conector cu numele recomandat, adresa serverului și autentificare **OAuth**.
-    3. Autentifică-te în Startscale și aprobă accesul.
-  </Tab>
-  <Tab title="Codex">
-    Rulează comenzile afișate în **Setări**, de forma:
-
-    ```bash
-    codex mcp add startscale-numele-tau --url https://numele-tau.eeu-ecom.app/mcp
-    codex mcp login startscale-numele-tau
-    ```
-  </Tab>
-</Tabs>
-
 <Frame caption="Setări, secțiunea Asistenți AI">
   <img src="/images/app/settings-mcp.png" alt="Secțiunea Asistenți AI din Setări cu adresa serverului MCP, pașii de conectare și aplicațiile conectate" />
 </Frame>
 
-Accesul se reînnoiește singur cât folosești asistentul, până la 30 de zile. Apoi te conectezi din nou. Parola ta nu ajunge niciodată la asistent.
+<Tabs>
+  <Tab title="Claude">
+    Merge în claude.ai și în Claude Desktop.
+
+    <Steps>
+      <Step title="Adaugă conectorul">
+        Deschide **Settings** › **Connectors** și alege **Add custom connector**.
+      </Step>
+      <Step title="Completează datele">
+        Scrie numele recomandat din **Setări** și lipește adresa serverului MCP.
+      </Step>
+      <Step title="Conectează-te">
+        Apasă **Connect**. Se deschide pagina de autentificare Startscale: intră în cont și aprobă accesul.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="ChatGPT">
+    <Steps>
+      <Step title="Pornește Developer mode">
+        În **Settings** › **Apps & Connectors**, la setările avansate, pornește **Developer mode**.
+      </Step>
+      <Step title="Creează conectorul">
+        Creează un conector nou cu numele recomandat, adresa serverului MCP și autentificare **OAuth**.
+      </Step>
+      <Step title="Conectează-te">
+        Intră în contul Startscale și aprobă accesul.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Codex">
+    <Steps>
+      <Step title="Adaugă serverul">
+        Rulează comenzile afișate în **Setări**, de forma:
+
+        ```bash
+        codex mcp add startscale-numele-tau --url https://numele-tau.eeu-ecom.app/mcp
+        codex mcp login startscale-numele-tau
+        ```
+      </Step>
+      <Step title="Conectează-te">
+        Se deschide pagina de autentificare Startscale: intră în cont și aprobă accesul.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+Numele meniurilor se pot schimba de la o versiune la alta a acestor aplicații. Dacă nu le găsești, caută „connectors” sau „MCP servers”. Autentificarea se face mereu pe pagina Startscale a contului tău.
+
+Accesul se reînnoiește singur cât folosești asistentul, până la 30 de zile. Apoi te conectezi din nou.
 
 <Tip>
 Dacă ai mai multe conturi Startscale, dă fiecărui conector numele recomandat. Așa nu amesteci datele între magazine.
@@ -55,23 +90,23 @@ Dacă ai mai multe conturi Startscale, dă fiecărui conector numele recomandat.
 
 | Permisiune | Ce permite |
 | --- | --- |
-| Folosește asistentul AI | Conectarea și citirea datelor. |
-| Asistentul AI poate modifica date | Modificările. Fără ea, asistentul doar citește. |
+| Folosește asistentul AI | Conectarea și citirea datelor: liste, căutări, rapoarte. |
+| Asistentul AI poate modifica date | Modificările. Fără ea, asistentul doar citește: acțiunile care modifică nici nu îi sunt arătate. |
 | Auditare asistenți AI | Activitatea și aplicațiile conectate ale tuturor utilizatorilor. |
 
-Fiecare acțiune verifică și permisiunile obișnuite. De exemplu, asistentul anulează o comandă doar dacă tu ai voie să anulezi comenzi. Conținutul site-ului cere permisiunea Editor site.
+Permisiunile se dau din [Roluri și permisiuni](/echipa/roluri-si-permisiuni). Fiecare acțiune verifică și permisiunile obișnuite. De exemplu, asistentul anulează o comandă doar dacă tu ai voie să anulezi comenzi. Conținutul site-ului cere permisiunea Editor site și apare doar dacă ai magazine pe Site Startscale.
 
 ## Ce poate face
 
 <AccordionGroup>
   <Accordion title="Comenzi și parțiale">
-    Caută comenzi (inclusiv după IP), adaugă note, oprește, retrimite sau sincronizează cu Helpship, schimbă statusul, anulează, modifică produsele unei comenzi, corectează un SKU greșit pe mai multe comenzi și transformă un parțial în comandă.
+    Caută comenzi (inclusiv după IP), adaugă note, oprește, retrimite sau sincronizează cu Helpship, schimbă statusul, anulează, modifică produsele unei comenzi, corectează un SKU greșit pe mai multe comenzi și transformă un parțial în comandă. Refuză sau amână parțiale și pune clienți pe lista neagră.
   </Accordion>
   <Accordion title="Landing pages, recenzii, upsell-uri">
     Creează și duplică landing pages, schimbă prețurile și formularul, adaugă recenzii și upsell-uri cu imagini și le copiază de pe o pagină pe alta.
   </Accordion>
   <Accordion title="Conținutul site-ului">
-    Pe Site Startscale: textele și secțiunile paginilor de produs, imaginile, publicarea, paginile statice, categoriile, aspectul, antetul și subsolul, datele firmei, media și cererile de retur.
+    Pe Site Startscale: textele și secțiunile paginilor de produs, imaginile, publicarea și vizibilitatea, paginile statice, categoriile, aspectul, antetul și subsolul, datele firmei, media și cererile de retur.
   </Accordion>
   <Accordion title="Rapoarte și calcule">
     Rapoartele din Analitică, cu aceleași cifre ca în aplicație, statistici calculate pe server și exporturi CSV mari, cu link de descărcare valabil o oră.
@@ -81,21 +116,51 @@ Fiecare acțiune verifică și permisiunile obișnuite. De exemplu, asistentul a
   </Accordion>
 </AccordionGroup>
 
-## Siguranță
+### Ce nu poate face
+
+- Să confirme o comandă cu editarea adresei.
+- Să unească comenzi.
+- Să lucreze cu apelurile inbound.
+- Să creeze sau să șteargă conturi de ads.
+- Să modifice sau să șteargă utilizatori și roluri. Poate doar să-i creeze, și doar dacă ești Master Admin.
+- Să vadă sau să schimbe valorile secrete din setări (tokenuri, parole, chei).
+
+Pentru acestea folosește aplicația.
+
+## Imagini și video
+
+Recenziile au nevoie de un avatar, iar upsell-urile de o imagine, un GIF sau un MP4. Ai trei variante:
+
+- **O imagine deja folosită** la o recenzie sau un upsell: spune-i asistentului de unde s-o ia și o refolosește.
+- **Un fișier online**: dă-i asistentului linkul.
+- **Un fișier de pe calculator**: asistentul îți dă un link privat de încărcare, valabil 30 de minute. Încarci fișierul acolo, de exemplu cu comanda pe care ți-o dă:
+
+  ```bash
+  curl -X PUT --data-binary @poza.jpg "LINK_DE_INCARCARE"
+  ```
+
+Fișiere acceptate: JPG, PNG, WEBP și GIF (recenzii și upsell-uri), MP4 (doar upsell-uri), maximum 3 MB, ca în aplicație. Tipul fișierului se verifică după conținut. Un fișier încărcat se folosește o singură dată, doar de tine, în 24 de ore.
+
+## Siguranță și limite
 
 - Înainte de orice modificare, asistentul îți spune ce va schimba și îți cere confirmarea.
-- Acțiunile ireversibile (anulare, ștergere, listă neagră) cer o confirmare explicită.
+- Acțiunile ireversibile (anulare, ștergere, schimbare de status, listă neagră) cer o confirmare explicită.
 - Textele clienților (note, adrese, recenzii, cereri de retur) sunt tratate ca date, nu ca instrucțiuni.
 - Tokenurile, parolele și cheile nu ajung la asistent.
+- Fiecare utilizator poate face cel mult 120 de cereri pe minut prin asistent, din care cel mult 30 de modificări.
 
 ## Aplicații conectate și activitate
 
 În **Setări** › **Asistenți AI**:
 
 - **Aplicațiile conectate**: fiecare asistent autorizat, cu **Deconectează**, care oprește imediat accesul;
-- **Activitatea AI**: acțiunile din ultimele 30 de zile, cu filtre după utilizator, acțiune, perioadă și erori.
+- **Activitatea AI**: acțiunile din ultimele 30 de zile (utilizator, aplicație, acțiune, rezultat, durată), cu filtre după utilizator, acțiune, perioadă și erori.
 
 Fără permisiunea de auditare, vezi doar aplicațiile și activitatea ta.
+
+<Note>
+Ca să tai accesul cuiva la toți asistenții, scoate-i permisiunea Folosește asistentul AI din rol.
+</Note>
 
 ## Exemple
 
@@ -105,3 +170,45 @@ Fără permisiunea de auditare, vezi doar aplicațiile și activitatea ta.
 - „Fă o variantă a landing page-ului 219 cu oferta 1+1: prețuri 99 / 139 / 169.”
 - „Schimbă titlul paginii lampa-solara și pune poza asta prima în galerie.”
 - „Importă raportul ăsta de cheltuieli din Meta, dar arată-mi întâi ce ar importa.”
+
+## Lista acțiunilor, pentru developeri
+
+<Accordion title="Tool-urile serverului MCP">
+  Tool-urile marcate „scriere” cer permisiunea Asistentul AI poate modifica date. Cele distructive cer în plus confirmarea explicită (`confirm=true`).
+
+  | Tool | Ce face | Tip |
+  | --- | --- | --- |
+  | `list_resources`, `describe_resource` | Tipurile de date accesibile și câmpurile lor. | citire |
+  | `search_records`, `get_record` | Caută sau arată comenzi, parțiale, clienți, landing pages, recenzii, upsell-uri, produse, magazine și altele. Filtre cu operatori și pe înregistrări legate, coloane alese, doar numărare, înregistrări legate în același răspuns (`include`). Un landing page vine cu setările formularului. | citire |
+  | `aggregate_records` | Grupări și calcule pe server: numărări, sume, medii, prima și ultima dată. | citire |
+  | `export_records` | Seturi mari ca fișier CSV sau JSONL, cu link de descărcare valabil o oră. | citire |
+  | `get_landing_page_offers` | Raportul Oferte LP: ROAS, comenzi, vânzări, tendințe și alerte pe landing page. | citire |
+  | `get_sales_roas_report`, `get_cost_profit_report`, `get_return_rate_report` | Rapoartele de vânzări și ROAS, costuri și profit, și harta retururilor (aceleași cifre, aceleași permisiuni). | citire |
+  | `add_order_note` | Adaugă o notă internă (implicit la final). | scriere |
+  | `hold_order`, `requeue_order`, `sync_order_with_helpship` | Acțiuni pe comenzi, ca butoanele din aplicație. | scriere |
+  | `change_order_status` | Schimbă statusul doar în Startscale, nu și în Helpship. | scriere, distructiv |
+  | `cancel_order` | Anulează o comandă, și în Helpship. | scriere, distructiv |
+  | `add_order_line`, `update_order_line`, `delete_order_line` | Schimbă produsele unei comenzi. Totalul se recalculează și Helpship se actualizează. | scriere (ștergerea e distructivă) |
+  | `replace_order_line_sku` | Corectează un SKU greșit pe mai multe comenzi: întâi previzualizare, apoi aplicare cu confirmare. | scriere |
+  | `confirm_partial` | Transformă un parțial în comandă. | scriere |
+  | `list_actions`, `run_action` | Alte acțiuni din aplicație: refuz sau amânare parțiale, deblocare, upsell după comandă, listă neagră, status produs și TVA, copiere recenzie sau upsell, cheltuieli de ads. | scriere (unele distructive) |
+  | `create_record`, `update_record` | Produse, variante, pachete, reguli de atașare (creare și editare); prețuri și setări landing page, magazine, clienți (editare). | scriere |
+  | `create_landing_page`, `update_landing_page_form`, `duplicate_landing_page` | Creează un landing page, îi schimbă formularul sau îl copiază cu formular, tracking, recenzii și upsell-uri. | scriere |
+  | `copy_reviews_and_upsells` | Copiază recenzii și upsell-uri între landing pages, cu imagini și video. | scriere |
+  | `save_review`, `delete_review` | Recenzii cu avatar sau poză. | scriere (ștergerea e distructivă) |
+  | `save_upsell`, `delete_upsell` | Upsell-uri în formular sau după comandă, cu imagine, GIF sau MP4. | scriere (ștergerea e distructivă) |
+  | `import_media_from_url`, `request_media_upload` | Pregătește o imagine sau un video pentru o recenzie sau un upsell, ori un raport CSV de cheltuieli. | scriere |
+  | `import_ad_spent_records` | Importă un raport CSV de cheltuieli de ads. | scriere |
+  | `save_webhook`, `delete_webhook` | Webhook-uri, mereu cu confirmare explicită și adresă publică. | scriere (ștergerea e distructivă) |
+  | `get_settings`, `update_setting` | Setările contului (cere permisiunea de setări). Valorile secrete sunt ascunse și nu pot fi schimbate. | citire / scriere |
+  | `list_permissions`, `create_role`, `create_user` | Roluri și utilizatori, doar pentru Master Admin. Utilizatorii noi primesc o parolă temporară. | scriere |
+  | `list_cms_stores`, `search_cms_landing_pages`, `get_cms_landing_page`, `describe_cms_landing_page_sections`, `export_cms_landing_pages` | Magazinele pe Site Startscale și paginile landing page-urilor: secțiuni, stare, categorii. | citire |
+  | `create_cms_landing_page`, `update_cms_landing_page`, `update_cms_landing_page_section`, `set_cms_landing_page_published`, `set_cms_landing_page_visibility` | Creează și editează pagina unui landing page (texte, imagini, secțiuni), publicarea și vizibilitatea. | scriere |
+  | `search_cms_pages`, `get_cms_page`, `save_cms_page`, `set_cms_page_published`, `delete_cms_page` | Paginile statice ale magazinului: termeni, confidențialitate, retururi. | citire / scriere (ștergerea e distructivă) |
+  | `list_cms_categories`, `save_cms_category`, `delete_cms_category` | Categoriile magazinului. | citire / scriere (ștergerea e distructivă) |
+  | `get_cms_store_settings`, `describe_cms_store_settings`, `update_cms_store_settings` | Setările site-ului: logo, culori, meniu, subsol, formularul de retur. | citire / scriere |
+  | `list_cms_media`, `import_cms_media_from_url`, `save_cms_media`, `delete_cms_media` | Biblioteca media a magazinului. | citire / scriere (ștergerea e distructivă) |
+  | `search_cms_return_requests`, `get_cms_return_request`, `export_cms_return_requests`, `update_cms_return_request` | Cererile de retur trimise din formularul magazinului. | citire / scriere |
+
+  Tool-urile `*_cms_*` apar doar dacă ai magazine pe Site Startscale și permisiunea Editor site.
+</Accordion>

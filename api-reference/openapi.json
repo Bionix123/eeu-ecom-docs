@@ -1,216 +1,1899 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "OpenAPI Plant Store",
-    "description": "A sample API that uses a plant store as an example to demonstrate features in the OpenAPI specification",
-    "license": {
-      "name": "MIT"
-    },
-    "version": "1.0.0"
+    "title": "API Startscale",
+    "version": "2.0.0",
+    "summary": "API-ul REST v1 al contului tău Startscale: comenzi, comenzi parțiale (coșuri abandonate), clienți și landing pages.",
+    "description": "Autentificare: o cheie API creată în Setări › API, trimisă în header-ul `Authorization: Bearer <cheie>`. Nivelul de acces cerut (`read` sau `read_write`) e scris la fiecare endpoint.\n\nDocumentația completă: https://docs.eeu-ecom.app/integrari/api"
   },
   "servers": [
     {
-      "url": "http://sandbox.mintlify.com"
+      "url": "https://{instanta}",
+      "description": "Adresa contului tău Startscale",
+      "variables": {
+        "instanta": {
+          "default": "numele-tau.eeu-ecom.app",
+          "description": "Adresa contului tău, fără https://. De exemplu: numele-tau.eeu-ecom.app"
+        }
+      }
     }
   ],
+  "externalDocs": {
+    "description": "Documentația API Startscale",
+    "url": "https://docs.eeu-ecom.app/integrari/api"
+  },
   "security": [
     {
       "bearerAuth": []
     }
   ],
+  "tags": [
+    {
+      "name": "partials",
+      "description": "O comandă parțială (coș abandonat) se creează când un vizitator începe să completeze formularul unui landing page fără să trimită comanda. Statusuri: pending, accepted, refused, duplicate, unanswered, later, test."
+    },
+    {
+      "name": "landing-pages",
+      "description": "Oferta unui landing page: cele 3 prețuri (1, 2, 3 bucăți), transportul și produsele din formularul de comandă."
+    },
+    {
+      "name": "customers",
+      "description": "Clienții sunt identificați după telefon."
+    },
+    {
+      "name": "orders",
+      "description": "Citește o comandă, adaugă o notă internă sau anuleaz-o. Efectele sunt aceleași ca în panoul de administrare."
+    },
+    {
+      "name": "orders-lines",
+      "description": "Adaugă, modifică sau șterge produsele unei comenzi. Totalul se recalculează și, dacă comanda a ajuns la Helpship, linia și totalul se actualizează și acolo. ID-urile liniilor sunt în lines din Detaliile unei comenzi."
+    }
+  ],
   "paths": {
-    "/plants": {
+    "/api/v1/partials/index": {
       "get": {
-        "description": "Returns all plants from the system that the user has access to",
+        "operationId": "partialsIndex",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Listează comenzile parțiale în așteptare",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nToate comenzile parțiale cu statusul `pending` create acum mai mult de 10 minute (fără paginare).\n\n**Câmpuri din răspuns**\n\n| Câmp | Descriere |\n| --- | --- |\n| `vendable_type` | `product_variant` sau `bundle`. |\n| `address` | Obiect cu `county`, `city`, `street` (oricare poate fi `null`). |",
+        "x-access-level": "read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "landing_page_id": 27,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "quantity": 1,
+                    "vendable_id": 35,
+                    "vendable_type": "product_variant",
+                    "address": {
+                      "county": "Buzau",
+                      "city": "Buzau",
+                      "street": "Strada Unirii 15"
+                    },
+                    "status": "pending",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:26:39.000000Z"
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/in-asteptare"
+        }
+      }
+    },
+    "/api/v1/partials/{id}": {
+      "get": {
+        "operationId": "partialsShow",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Detaliile unei comenzi parțiale",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nComanda parțială, oferta landing page-ului (prețuri și produse) și istoricul clientului cu același telefon.\n\n**Câmpuri din răspuns**\n\n| Câmp | Descriere |\n| --- | --- |\n| `landing_page` | `null` dacă landing page-ul a fost șters. |\n| `customer` | `null` dacă telefonul nu aparține unui client existent. |",
+        "x-access-level": "read",
         "parameters": [
           {
-            "name": "limit",
-            "in": "query",
-            "description": "The maximum number of results to return",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii parțiale",
             "schema": {
-              "type": "integer",
-              "format": "int32"
-            }
+              "type": "integer"
+            },
+            "example": 97118
           }
         ],
         "responses": {
           "200": {
-            "description": "Plant response",
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "partial": {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "landing_page_id": 27,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "quantity": 1,
+                    "vendable_id": 35,
+                    "vendable_type": "product_variant",
+                    "address": {
+                      "county": "Buzau",
+                      "city": "Buzau",
+                      "street": "Strada Unirii 15"
+                    },
+                    "status": "pending",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:26:39.000000Z"
+                  },
+                  "landing_page": {
+                    "id": 27,
+                    "name": "Ruj lichid mat",
+                    "price1": "99.99",
+                    "price2": "149.99",
+                    "price3": "199.99",
+                    "shipping_price": "15.00",
+                    "vendables": [
+                      {
+                        "vendable_id": 35,
+                        "vendable_type": "product_variant",
+                        "price_rule": null,
+                        "sku": "RJS-014-CHERRY",
+                        "name": "Cireșe"
+                      },
+                      {
+                        "vendable_id": 42,
+                        "vendable_type": "bundle",
+                        "price_rule": "price2",
+                        "sku": "RUJ-CIRESE-PIERSICA",
+                        "name": "Cireșe + Piersică"
+                      }
+                    ]
+                  },
+                  "customer": {
+                    "id": 123,
+                    "fullname": "Ion Popescu",
+                    "last_order_id": 45213,
+                    "orders": [
+                      {
+                        "id": 45213,
+                        "status": "confirmed",
+                        "created_at": "2026-11-13T12:40:10.000000Z"
+                      },
+                      {
+                        "id": 41007,
+                        "status": "paid",
+                        "created_at": "2026-09-30T11:02:18.000000Z"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "description": "Comanda parțială nu există",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Plant"
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "partial": "Not Found"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/detalii"
+        }
+      }
+    },
+    "/api/v1/partials/phone/{phone}": {
+      "get": {
+        "operationId": "partialsByPhone",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Comenzi parțiale după telefon",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nFără `days`: comenzile parțiale `pending` ale telefonului. Cu `days`: toate comenzile parțiale (orice status) din ultimele N zile.",
+        "x-access-level": "read",
+        "parameters": [
+          {
+            "name": "phone",
+            "in": "path",
+            "required": true,
+            "description": "Telefon, doar cifre, ca în CRM (de ex. 0743137574)",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0743137574"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "1–7; valorile mai mari sunt reduse la 7.",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 3
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Listă (poate fi goală)",
+            "content": {
+              "application/json": {
+                "example": [
+                  {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "landing_page_id": 27,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "quantity": 1,
+                    "vendable_id": 35,
+                    "vendable_type": "product_variant",
+                    "address": {
+                      "county": "Buzau",
+                      "city": "Buzau",
+                      "street": "Strada Unirii 15"
+                    },
+                    "status": "pending",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:26:39.000000Z"
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Telefonul nu este numeric | days mai mic decât 1 (sau nenumeric)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "phone": "Phone must be numeric"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/dupa-telefon"
+        }
+      }
+    },
+    "/api/v1/partials/{id}/confirm": {
+      "put": {
+        "operationId": "partialsConfirm",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Confirmă o comandă parțială (creează comanda)",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nActualizează câmpurile trimise, **creează comanda** din comanda parțială, o trimite la fulfillment (Helpship) și pune statusul `accepted`. Întoarce ID-ul comenzii noi în `order_id`.\n\n- Câmpurile netrimise își păstrează valoarea; câmpurile de adresă lipsă se completează din adresa existentă.\n- **Statusul nu este verificat:** confirmarea unei comenzi parțiale deja `accepted` creează încă o comandă. Verifică `status` cu `GET /partials/{id}` înainte.\n- `partial` este înregistrarea completă, în format brut: `vendable_type` este numele clasei (`App\\Models\\ProductVariant` sau `App\\Models\\Bundle`), iar `address` este un șir JSON. Pentru forma curată, citește din nou cu `GET /partials/{id}`.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii parțiale",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 97118
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullname": {
+                    "type": "string",
+                    "description": "Numele clientului"
+                  },
+                  "county": {
+                    "type": "string",
+                    "description": "Județ"
+                  },
+                  "city": {
+                    "type": "string",
+                    "description": "Localitate"
+                  },
+                  "street": {
+                    "type": "string",
+                    "description": "Adresa completă"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "Minim 1; un bundle nu poate avea cantitate peste 1"
+                  },
+                  "vendable_id": {
+                    "type": "integer",
+                    "description": "ID-ul variantei de produs sau al bundle-ului (vezi vendables din landing page); verificat doar împreună cu vendable_type"
+                  },
+                  "vendable_type": {
+                    "type": "string",
+                    "description": "product_variant | bundle",
+                    "enum": [
+                      "product_variant",
+                      "bundle"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Notă internă pe comanda parțială; implicit „Confirmed via API”"
+                  }
+                }
+              },
+              "example": {
+                "street": "Strada Unirii 15, bl. A2, ap. 12",
+                "quantity": 1,
+                "note": "Confirmat telefonic"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Partial confirmed successfully",
+                  "partial": {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "session_meta": {
+                      "ip": "5.12.1.1"
+                    },
+                    "user_id": null,
+                    "vendable_id": 35,
+                    "vendable_type": "App\\Models\\ProductVariant",
+                    "landing_page_id": 27,
+                    "order_id": 45213,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "address": "{\"county\":\"Buzau\",\"city\":\"Buzau\",\"street\":\"Strada Unirii 15, bl. A2, ap. 12\"}",
+                    "quantity": 1,
+                    "discount": null,
+                    "source": "facebook",
+                    "note": "Confirmat telefonic",
+                    "status": "accepted",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:40:10.000000Z",
+                    "customer_note": null,
+                    "email": null,
+                    "utm_source": "facebook",
+                    "form_version": null
+                  },
+                  "order_id": 45213
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide | Bundle cu cantitate peste 1 | Comanda nu a putut fi creată (landing page, curier, SKU, cantitate, preț sau adresă invalide)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "vendable_type": [
+                      "The selected vendable type is invalid."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda parțială nu există | Varianta sau bundle-ul nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "partial": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Eroare de server; nimic nu a fost salvat",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "server": "Failed to confirm partial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/confirma"
+        }
+      }
+    },
+    "/api/v1/partials/{id}/status": {
+      "put": {
+        "operationId": "partialsStatus",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Schimbă statusul unei comenzi parțiale",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nMarchează comanda parțială ca refuzată, duplicat sau fără răspuns. Nu creează comandă.\n\n- `partial` este înregistrarea completă, în format brut: `vendable_type` este numele clasei (`App\\Models\\ProductVariant` sau `App\\Models\\Bundle`), iar `address` este un șir JSON. Pentru forma curată, citește din nou cu `GET /partials/{id}`.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii parțiale",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 97118
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "description": "refused | duplicate | unanswered",
+                    "enum": [
+                      "refused",
+                      "duplicate",
+                      "unanswered"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "example": {
+                "status": "refused"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Partial status updated successfully",
+                  "partial": {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "session_meta": {
+                      "ip": "5.12.1.1"
+                    },
+                    "user_id": null,
+                    "vendable_id": 35,
+                    "vendable_type": "App\\Models\\ProductVariant",
+                    "landing_page_id": 27,
+                    "order_id": null,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "address": "{\"county\":\"Buzau\",\"city\":\"Buzau\",\"street\":\"Strada Unirii 15, bl. A2, ap. 12\"}",
+                    "quantity": 1,
+                    "discount": null,
+                    "source": "facebook",
+                    "note": null,
+                    "status": "refused",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:40:10.000000Z",
+                    "customer_note": null,
+                    "email": null,
+                    "utm_source": "facebook",
+                    "form_version": null
                   }
                 }
               }
             }
           },
           "400": {
-            "description": "Unexpected error",
+            "description": "Date invalide",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "status": [
+                      "The selected status is invalid."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda parțială nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "partial": "Not Found"
+                  }
                 }
               }
             }
           }
-        }
-      },
-      "post": {
-        "description": "Creates a new plant in the store",
-        "requestBody": {
-          "description": "Plant to add to the store",
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NewPlant"
-              }
-            }
-          },
-          "required": true
         },
-        "responses": {
-          "200": {
-            "description": "plant response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Plant"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/status"
         }
       }
     },
-    "/plants/{id}": {
-      "delete": {
-        "description": "Deletes a single plant based on the ID supplied",
+    "/api/v1/partials/{id}/note": {
+      "put": {
+        "operationId": "partialsNote",
+        "tags": [
+          "partials"
+        ],
+        "summary": "Notă internă pe o comandă parțială",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nÎnlocuiește nota internă. Trimite `null` (sau nimic) ca s-o ștergi.\n\n- `partial` este înregistrarea completă, în format brut: `vendable_type` este numele clasei (`App\\Models\\ProductVariant` sau `App\\Models\\Bundle`), iar `address` este un șir JSON. Pentru forma curată, citește din nou cu `GET /partials/{id}`.",
+        "x-access-level": "read_write",
         "parameters": [
           {
             "name": "id",
             "in": "path",
-            "description": "ID of plant to delete",
             "required": true,
+            "description": "ID-ul comenzii parțiale",
             "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
+              "type": "integer"
+            },
+            "example": 97118
           }
         ],
-        "responses": {
-          "204": {
-            "description": "Plant deleted",
-            "content": {}
-          },
-          "400": {
-            "description": "unexpected error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "webhooks": {
-    "/plant/webhook": {
-      "post": {
-        "description": "Information about a new plant added to the store",
         "requestBody": {
-          "description": "Plant added to the store",
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/NewPlant"
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Textul notei"
+                  }
+                }
+              },
+              "example": {
+                "note": "Revine după ora 18"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "Return a 200 status to indicate that the data was received successfully"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Partial note updated successfully",
+                  "partial": {
+                    "id": 97118,
+                    "session_uuid": "612d3c4b-b463-4675-bfd6-51753a865840",
+                    "session_meta": {
+                      "ip": "5.12.1.1"
+                    },
+                    "user_id": null,
+                    "vendable_id": 35,
+                    "vendable_type": "App\\Models\\ProductVariant",
+                    "landing_page_id": 27,
+                    "order_id": null,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "address": "{\"county\":\"Buzau\",\"city\":\"Buzau\",\"street\":\"Strada Unirii 15, bl. A2, ap. 12\"}",
+                    "quantity": 1,
+                    "discount": null,
+                    "source": "facebook",
+                    "note": "Revine după ora 18",
+                    "status": "pending",
+                    "created_at": "2026-11-13T12:25:52.000000Z",
+                    "updated_at": "2026-11-13T12:40:10.000000Z",
+                    "customer_note": null,
+                    "email": null,
+                    "utm_source": "facebook",
+                    "form_version": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "note": [
+                      "The note field must be a string."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda parțială nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "partial": "Not Found"
+                  }
+                }
+              }
+            }
           }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi-partiale/nota-interna"
+        }
+      }
+    },
+    "/api/v1/landing-pages/{id}": {
+      "get": {
+        "operationId": "landingPagesShow",
+        "tags": [
+          "landing-pages"
+        ],
+        "summary": "Detaliile unui landing page",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nPrețurile și produsele (`vendables`) formularului de comandă.\n\n- Un SKU din formular care nu mai există în CRM lipsește din `vendables`.\n\n**Câmpuri din răspuns**\n\n| Câmp | Descriere |\n| --- | --- |\n| `price1, price2, price3` | Prețul pentru 1, 2, 3 bucăți, ca **șir** (`\"89.99\"`). |\n| `shipping_price` | Costul transportului, ca șir. |\n| `vendables[].vendable_type` | `product_variant` \\| `bundle` |\n| `vendables[].price_rule` | Pentru bundle: `price1`, `price2`, `price3`, `quantity` sau `count`. `null` pentru variante. |\n| `vendables[].name` | Eticheta din formular, altfel numele variantei sau al bundle-ului. |",
+        "x-access-level": "read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul landing page-ului",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 27
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 27,
+                  "name": "Ruj lichid mat",
+                  "price1": "99.99",
+                  "price2": "149.99",
+                  "price3": "199.99",
+                  "shipping_price": "15.00",
+                  "vendables": [
+                    {
+                      "vendable_id": 35,
+                      "vendable_type": "product_variant",
+                      "price_rule": null,
+                      "sku": "RJS-014-CHERRY",
+                      "name": "Cireșe"
+                    },
+                    {
+                      "vendable_id": 42,
+                      "vendable_type": "bundle",
+                      "price_rule": "price2",
+                      "sku": "RUJ-CIRESE-PIERSICA",
+                      "name": "Cireșe + Piersică"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "description": "Landing page-ul nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "landing_page": "Not Found"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/landing-pages/detalii"
+        }
+      }
+    },
+    "/api/v1/customers/{phone}": {
+      "get": {
+        "operationId": "customersByPhone",
+        "tags": [
+          "customers"
+        ],
+        "summary": "Client după telefon",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nClientul și toate comenzile lui, cele mai noi primele.\n\n**Câmpuri din răspuns**\n\n| Câmp | Descriere |\n| --- | --- |\n| `orders[].status` | Statusul comenzii, vezi Detaliile unei comenzi. |",
+        "x-access-level": "read",
+        "parameters": [
+          {
+            "name": "phone",
+            "in": "path",
+            "required": true,
+            "description": "Telefon, doar cifre, ca în CRM",
+            "schema": {
+              "type": "string"
+            },
+            "example": "0743137574"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 123,
+                  "fullname": "Ion Popescu",
+                  "last_order_id": 45213,
+                  "orders": [
+                    {
+                      "id": 45213,
+                      "status": "confirmed",
+                      "created_at": "2026-11-13T12:40:10.000000Z"
+                    },
+                    {
+                      "id": 41007,
+                      "status": "paid",
+                      "created_at": "2026-09-30T11:02:18.000000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Telefonul nu este numeric",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "phone": "Phone must be numeric"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "description": "Clientul nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "customer": "Not Found"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/clienti/dupa-telefon"
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "operationId": "ordersShow",
+        "tags": [
+          "orders"
+        ],
+        "summary": "Detaliile unei comenzi",
+        "description": "**Acces:** `read` (citire) sau `read_write`.\n\nComanda cu clientul, adresa, liniile, prețurile, curierul, datele de fulfillment și notele.\n\n**Câmpuri din răspuns**\n\n| Câmp | Descriere |\n| --- | --- |\n| `status` | `error`, `test`, `new`, `queued`, `pending`, `confirming`, `confirmed`, `hold`, `scheduled`, `paid`, `unpaid`, `returned`, `canceled`, `action_required`, `wrong_address` |\n| `source` | `organic`, `partial`, `facebook`, `tiktok`, `google`, `admin`, `inbound_call` |\n| `lines[].source` | `order` (din formular), `manual`, `pre_purchase`, `post_purchase`, `attachment` (adăugat automat) |\n| `lines[].unit_price` | Prețul unei bucăți, în moneda comenzii. |\n| `total` | Totalul comenzii, cu transport și reduceri. |\n| `fulfillment` | `fulfillment_id` este `null` până când comanda ajunge la furnizor; `fulfillability_status`: `fulfillable`, `not_fulfillable`, `on_hold`. |\n| `post_purchase_status` | `none`, `removed`, `unconfirmed`, `confirmed`, `confirmed_phone` |\n| `note / customer_note` | Nota internă / nota lăsată de client în formular. |\n| `session_meta` | Datele de sesiune salvate la plasare; cheile depind de sursa comenzii. Poate fi `null`. |",
+        "x-access-level": "read",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii (numeric)",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "id": 45213,
+                  "status": "confirmed",
+                  "source": "facebook",
+                  "navigated_from": null,
+                  "session_uuid": "0b9c1f4e-7a2d-4c1b-9e1a-5f3d2c8b7a61",
+                  "landing_page": {
+                    "id": 27,
+                    "name": "Lampa solara",
+                    "slug": "lampa-solara",
+                    "store_id": 3
+                  },
+                  "customer": {
+                    "id": 123,
+                    "fullname": "Ion Popescu",
+                    "phone": "0743137574",
+                    "email": null,
+                    "blacklisted": false
+                  },
+                  "address": {
+                    "county": "Cluj",
+                    "city": "Cluj-Napoca",
+                    "street": "Strada Unirii",
+                    "street_number": "15",
+                    "zip": "400001"
+                  },
+                  "lines": [
+                    {
+                      "id": 99812,
+                      "product_variant_id": 54,
+                      "sku": "LMP-SOL-01",
+                      "name": "Lampa solara - Negru | LMP-SOL-01",
+                      "quantity": 2,
+                      "unit_price": 74.5,
+                      "source": "order"
+                    }
+                  ],
+                  "currency": "RON",
+                  "shipping_price": 19.99,
+                  "discount": 0,
+                  "total": 168.99,
+                  "courier": {
+                    "id": 2,
+                    "name": "Sameday"
+                  },
+                  "fulfillment": {
+                    "fulfillment_id": "887412",
+                    "fulfilled_by": "helpship",
+                    "fulfillability_status": "fulfillable",
+                    "tracking_number": null,
+                    "invoice_url": null
+                  },
+                  "post_purchase_status": "none",
+                  "note": "Confirmat pe WhatsApp",
+                  "customer_note": null,
+                  "scheduled_at": null,
+                  "recovered": false,
+                  "session_meta": {
+                    "url": "https://example.ro/lampa-solara",
+                    "referer": "https://www.facebook.com/",
+                    "utmSource": "facebook"
+                  },
+                  "created_at": "2026-10-22T09:14:03.000000Z",
+                  "updated_at": "2026-10-22T09:20:41.000000Z"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "description": "Comanda nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Not Found"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi/detaliile-unei-comenzi"
+        }
+      }
+    },
+    "/api/v1/orders/{id}/cancel": {
+      "put": {
+        "operationId": "ordersCancel",
+        "tags": [
+          "orders"
+        ],
+        "summary": "Anulează o comandă",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nDacă a ajuns deja la furnizorul de fulfillment (Helpship), comanda este anulată întâi acolo. La fel ca acțiunea de anulare din panou; trimite webhook-ul `order.canceled`. Fără corp.\n\n- Anularea nu poate fi inversată prin API.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order canceled successfully",
+                  "order": {
+                    "id": 45213,
+                    "status": "canceled",
+                    "updated_at": "2026-10-22T10:02:11.000000Z"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Comanda este deja anulată",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Order #45213 is already canceled"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Furnizorul de fulfillment a refuzat anularea (de ex. coletul a plecat); comanda rămâne neschimbată",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Order #45213 could not be canceled in the fulfillment provider"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Eroare de server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Order could not be canceled"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi/anuleaza"
+        }
+      }
+    },
+    "/api/v1/orders/{id}/note": {
+      "put": {
+        "operationId": "ordersNote",
+        "tags": [
+          "orders"
+        ],
+        "summary": "Notă internă pe o comandă",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nÎnlocuiește nota internă (de ex. „Confirmat pe WhatsApp”). Trimite `null` ca s-o ștergi. Disponibil de la planul Silver.\n\n- Ca să păstrezi textul vechi, citește-l cu `GET /orders/{id}` și trimite valoarea combinată.\n- Nota rămâne în CRM; nu este trimisă furnizorului de fulfillment.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "note": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Textul notei; înlocuiește nota existentă"
+                  }
+                }
+              },
+              "example": {
+                "note": "Confirmat pe WhatsApp"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order note updated successfully",
+                  "order": {
+                    "id": 45213,
+                    "note": "Confirmat pe WhatsApp",
+                    "updated_at": "2026-10-22T10:05:37.000000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "note": [
+                      "The note field must be a string."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "description": "Notele nu sunt incluse în planul curent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "note": "Order notes are not available on the current plan"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Comanda nu există",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "order": "Not Found"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi/nota-interna"
+        }
+      }
+    },
+    "/api/v1/order/hold": {
+      "post": {
+        "operationId": "ordersHold",
+        "tags": [
+          "orders"
+        ],
+        "summary": "Pune comenzi în așteptare (hold)",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nPune în așteptare o comandă, după ID sau după ID-ul de la furnizorul de fulfillment, ori toate comenzile recente ale unui client, după telefon. O comandă `pending` trece direct în `hold`; una `confirmed` este pusă întâi în așteptare la Helpship.\n\n- Trimite unul dintre `order_id`, `fulfillment_id` sau `phone`.",
+        "x-access-level": "read_write",
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "integer",
+                    "description": "ID-ul comenzii"
+                  },
+                  "fulfillment_id": {
+                    "type": "string",
+                    "description": "ID-ul comenzii la furnizorul de fulfillment"
+                  },
+                  "phone": {
+                    "type": "string",
+                    "description": "Telefonul clientului: comenzile lui din ultimele zile"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "Înlocuiește nota internă a comenzilor"
+                  }
+                }
+              },
+              "example": {
+                "order_id": 45213,
+                "note": "Clientul a cerut amânarea"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "message": "Orders set to hold successfully",
+                  "success": true
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "Cel puțin o comandă a clientului nu a putut fi pusă în așteptare",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "At least one order could not be set to hold",
+                  "success": false
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "422": {
+            "description": "Comanda nu există sau nu poate fi pusă în așteptare în statusul ei",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "message": "Orders not found or could not be set to hold",
+                  "success": false
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/comenzi/pune-in-asteptare"
+        }
+      }
+    },
+    "/api/v1/orders/{id}/lines": {
+      "post": {
+        "operationId": "ordersLinesCreate",
+        "tags": [
+          "orders-lines"
+        ],
+        "summary": "Adaugă o linie",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nAdaugă o variantă de produs la comandă (sursa liniei: `manual`).\n\n- Liniile se pot schimba doar pe comenzile cu statusul `new`, `pending`, `hold`, `scheduled` sau `test`.\n- Verifică `helpship_synced`: schimbarea se salvează chiar dacă furnizorul de fulfillment o refuză, iar `helpship_errors` spune ce a eșuat.\n- Când se schimbă un preț sau o cantitate, ori se șterge o linie, actualizarea trimisă la Helpship pune în așteptare acolo comenzile care nu sunt `confirmed`, ca în panoul de administrare.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "SKU-ul variantei. Obligatoriu dacă lipsește product_variant_id. SKU-urile de bundle nu sunt acceptate"
+                  },
+                  "product_variant_id": {
+                    "type": "integer",
+                    "description": "Alternativă la sku; are prioritate când le trimiți pe amândouă"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "1–1000"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "description": "Prețul unei bucăți, minim 0, în moneda comenzii"
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "unit_price"
+                ]
+              },
+              "example": {
+                "sku": "LMP-2",
+                "quantity": 1,
+                "unit_price": 49.99
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order line created successfully",
+                  "line": {
+                    "id": 90312,
+                    "order_id": 45213,
+                    "product_variant_id": 96,
+                    "sku": "LMP-2",
+                    "quantity": 1,
+                    "unit_price": 49.99,
+                    "line_total": 49.99,
+                    "source": "manual",
+                    "in_helpship": true
+                  },
+                  "order": {
+                    "id": 45213,
+                    "total": 229.96,
+                    "updated_at": "2026-10-30T10:05:37.000000Z"
+                  },
+                  "helpship_synced": true,
+                  "helpship_errors": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "quantity": [
+                      "The quantity field is required."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda sau linia nu există, ori linia aparține altei comenzi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Comanda a fost plasată acum mai puțin de 10 secunde; nimic nu s-a schimbat. Reîncearcă după numărul de secunde din header-ul Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order 45213 was placed a few seconds ago and its creation is still in progress. Nothing was changed: try again in 4 seconds."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schimbare nepermisă: statusul comenzii, SKU necunoscut sau de bundle, ultima linie a comenzii",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "The lines of order 45213 cannot be changed: its status is \"paid\". Lines can only change while the order is new, pending, hold, scheduled, test."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Eroare de server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order line could not be changed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/linii-comanda/adauga"
+        }
+      }
+    },
+    "/api/v1/orders/{id}/lines/{lineId}": {
+      "put": {
+        "operationId": "ordersLinesUpdate",
+        "tags": [
+          "orders-lines"
+        ],
+        "summary": "Modifică o linie",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nTrimite doar ce se schimbă, cel puțin un câmp. Valorile de dinainte sunt în `previous`.\n\n- Liniile se pot schimba doar pe comenzile cu statusul `new`, `pending`, `hold`, `scheduled` sau `test`.\n- Verifică `helpship_synced`: schimbarea se salvează chiar dacă furnizorul de fulfillment o refuză, iar `helpship_errors` spune ce a eșuat.\n- Când se schimbă un preț sau o cantitate, ori se șterge o linie, actualizarea trimisă la Helpship pune în așteptare acolo comenzile care nu sunt `confirmed`, ca în panoul de administrare.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          },
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul liniei",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 90312
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sku": {
+                    "type": "string",
+                    "description": "Varianta nouă (sau product_variant_id)"
+                  },
+                  "product_variant_id": {
+                    "type": "integer",
+                    "description": "Varianta nouă, după ID"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "1–1000"
+                  },
+                  "unit_price": {
+                    "type": "number",
+                    "description": "Prețul nou al unei bucăți, minim 0"
+                  }
+                }
+              },
+              "example": {
+                "unit_price": 39.99
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order line updated successfully",
+                  "line": {
+                    "id": 90312,
+                    "order_id": 45213,
+                    "product_variant_id": 96,
+                    "sku": "LMP-2",
+                    "quantity": 1,
+                    "unit_price": 39.99,
+                    "line_total": 39.99,
+                    "source": "manual",
+                    "in_helpship": true
+                  },
+                  "previous": {
+                    "id": 90312,
+                    "order_id": 45213,
+                    "product_variant_id": 96,
+                    "sku": "LMP-2",
+                    "quantity": 1,
+                    "unit_price": 49.99,
+                    "line_total": 49.99,
+                    "source": "manual",
+                    "in_helpship": true
+                  },
+                  "order": {
+                    "id": 45213,
+                    "total": 219.96,
+                    "updated_at": "2026-10-30T10:07:02.000000Z"
+                  },
+                  "helpship_synced": true,
+                  "helpship_errors": []
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Date invalide",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": [
+                      "Send at least one of: sku, product_variant_id, quantity, unit_price."
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda sau linia nu există, ori linia aparține altei comenzi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Comanda a fost plasată acum mai puțin de 10 secunde; nimic nu s-a schimbat. Reîncearcă după numărul de secunde din header-ul Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order 45213 was placed a few seconds ago and its creation is still in progress. Nothing was changed: try again in 4 seconds."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schimbare nepermisă: statusul comenzii, SKU necunoscut sau de bundle, ultima linie a comenzii",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "The lines of order 45213 cannot be changed: its status is \"paid\". Lines can only change while the order is new, pending, hold, scheduled, test."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Eroare de server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order line could not be changed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/linii-comanda/modifica"
+        }
+      },
+      "delete": {
+        "operationId": "ordersLinesDelete",
+        "tags": [
+          "orders-lines"
+        ],
+        "summary": "Șterge o linie",
+        "description": "**Acces:** `read_write` (citire și scriere).\n\nUltima linie a unei comenzi nu poate fi ștearsă: modific-o sau adaugă întâi linia nouă.\n\n- Liniile se pot schimba doar pe comenzile cu statusul `new`, `pending`, `hold`, `scheduled` sau `test`.\n- Verifică `helpship_synced`: schimbarea se salvează chiar dacă furnizorul de fulfillment o refuză, iar `helpship_errors` spune ce a eșuat.\n- Când se schimbă un preț sau o cantitate, ori se șterge o linie, actualizarea trimisă la Helpship pune în așteptare acolo comenzile care nu sunt `confirmed`, ca în panoul de administrare.",
+        "x-access-level": "read_write",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul comenzii",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 45213
+          },
+          {
+            "name": "lineId",
+            "in": "path",
+            "required": true,
+            "description": "ID-ul liniei",
+            "schema": {
+              "type": "integer"
+            },
+            "example": 90312
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "message": "Order line deleted successfully",
+                  "deleted": {
+                    "id": 90312,
+                    "order_id": 45213,
+                    "product_variant_id": 96,
+                    "sku": "LMP-2",
+                    "quantity": 1,
+                    "unit_price": 49.99,
+                    "line_total": 49.99,
+                    "source": "manual",
+                    "in_helpship": true
+                  },
+                  "order": {
+                    "id": 45213,
+                    "total": 179.97,
+                    "updated_at": "2026-10-30T10:09:44.000000Z"
+                  },
+                  "helpship_synced": true,
+                  "helpship_errors": []
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "description": "Comanda sau linia nu există, ori linia aparține altei comenzi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Not Found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Comanda a fost plasată acum mai puțin de 10 secunde; nimic nu s-a schimbat. Reîncearcă după numărul de secunde din header-ul Retry-After",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order 45213 was placed a few seconds ago and its creation is still in progress. Nothing was changed: try again in 4 seconds."
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Schimbare nepermisă: statusul comenzii, SKU necunoscut sau de bundle, ultima linie a comenzii",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "The lines of order 45213 cannot be changed: its status is \"paid\". Lines can only change while the order is new, pending, hold, scheduled, test."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Eroare de server",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "errors": {
+                    "line": "Order line could not be changed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-mint": {
+          "href": "/api-reference/linii-comanda/sterge"
         }
       }
     }
   },
   "components": {
-    "schemas": {
-      "Plant": {
-        "required": [
-          "name"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "description": "The name of the plant",
-            "type": "string"
-          },
-          "tag": {
-            "description": "Tag to specify the type",
-            "type": "string"
-          }
-        }
-      },
-      "NewPlant": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Plant"
-          },
-          {
-            "required": [
-              "id"
-            ],
-            "type": "object",
-            "properties": {
-              "id": {
-                "description": "Identification number of the plant",
-                "type": "integer",
-                "format": "int64"
-              }
-            }
-          }
-        ]
-      },
-      "Error": {
-        "required": [
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "message": {
-            "type": "string"
-          }
-        }
-      }
-    },
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "description": "Cheia API din Setări › API (de forma ss_live_…)."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "description": "Validare: listă de mesaje per câmp. Altfel: un mesaj.",
+        "properties": {
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "errors"
+        ]
+      },
+      "AuthError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Cheie lipsă, greșită, revocată sau expirată",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AuthError"
+            },
+            "example": {
+              "error": "Invalid access token"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Cheie `read` pe o cerere de scriere, plan sub Gold sau funcție neinclusă în plan",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AuthError"
+            },
+            "example": {
+              "error": "This API key is read-only: it can only call GET endpoints."
+            }
+          }
+        }
       }
     }
   }

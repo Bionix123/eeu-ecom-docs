@@ -1,0 +1,35 @@
+---
+title: "Istoric versiuni"
+description: "Ce s-a schimbat în API, în webhook-uri și în conectarea asistenților AI."
+icon: "history"
+---
+
+Versiunea curentă: **2.0.0**.
+
+<Update label="2.0.0" description="14 noiembrie 2026">
+  - Chei API create din **Setări** › **API**, trimise în header-ul `Authorization: Bearer`, cu acces `read` sau `read_write`. Parametrul `access_token` rămâne acceptat.
+  - Webhook-urile se administrează din **Setări** › **API**.
+  - Documentație în română și engleză, cu exemple cURL, JavaScript, PHP și Python și specificație OpenAPI 3.1.
+  - Corecturi: confirmarea unei comenzi parțiale creează comanda și întoarce `order_id`; erorile de validare au liste de mesaje; prețurile landing page-urilor sunt șiruri; valori reale pentru `source` și `post_purchase_status`; `orderFulfillmentId` din webhook-uri e șir.
+</Update>
+
+<Update label="1.4.0" description="30 octombrie 2026">
+  - Linii de comandă: adăugare, modificare, ștergere.
+</Update>
+
+<Update label="1.3.0" description="27 octombrie 2026">
+  - Asistenți AI: duplicarea landing page-urilor, copierea recenziilor și upsell-urilor, refolosirea imaginilor existente.
+</Update>
+
+<Update label="1.2.0" description="26 octombrie 2026">
+  - Conectarea asistenților AI: Claude, ChatGPT și Codex.
+</Update>
+
+<Update label="1.1.0" description="23 octombrie 2026">
+  - Webhook-uri.
+  - Endpoint-urile de comenzi: detalii, anulare, notă.
+</Update>
+
+<Update label="1.0.0" description="14 ianuarie 2026">
+  - Prima versiune: comenzi parțiale, landing pages, clienți.
+</Update>
