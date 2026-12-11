@@ -1,0 +1,53 @@
+---
+title: "Livrare și curieri"
+description: "Curierul implicit, prețul plătit fiecărui curier, istoricul costurilor și alertele de rată de retur."
+icon: "truck"
+---
+
+{/* TODO: final pass after Settings move from iframe to React (shipping section labels, cost history page). */}
+
+Setările de livrare sunt în **Setări** › **Livrare**.
+
+<Frame caption="Setări, secțiunea Livrare">
+  <img src="/images/app/settings-shipping.png" alt="Secțiunea Livrare din Setări, cu curierul implicit, cardurile curierilor și alertele de rată de retur" />
+</Frame>
+
+## Curierul implicit
+
+Curierul folosit pentru comenzi, dacă județul nu are alt curier ales. Curierii pe județe se aleg din [Statistici retururi](/analitica/statistici-retururi#curierul-pe-județ).
+
+## Curierii
+
+Pentru fiecare curier setezi:
+
+| Câmp | Ce înseamnă |
+| --- | --- |
+| **Preț** | Cât plătești tu curierului pe o livrare, fără TVA. Nu e prețul de livrare plătit de client. |
+| **Prag rată retur** | Peste această rată de retur, județul e semnalat la confirmare. Implicit 17,5%. |
+| **Curier Helpship** | Curierul corespunzător din contul tău Helpship. |
+
+Apasă **Salvează** pe cardul curierului.
+
+<Note>
+Curierii noi îi adaugă echipa Startscale. Scrie-ne dacă ai nevoie de unul.
+</Note>
+
+## Istoricul costurilor
+
+Fiecare curier are un istoric al prețului. Rapoartele de profit folosesc prețul valabil în ziua comenzii. Deschide **Istoric costuri** de pe cardul curierului:
+
+- adaugă un preț nou cu data de la care se aplică;
+- corectează sau șterge o intrare greșită.
+
+Ultima intrare nu se poate șterge.
+
+<Tip>
+Când curierul își schimbă tariful, adaugă prețul nou cu data exactă. Profitul pe lunile trecute rămâne corect.
+</Tip>
+
+## Alertele de rată de retur
+
+Cu alertele pornite, la confirmarea unei comenzi apare un avertisment dacă județul are o rată de retur prea mare pentru curierul ales.
+
+- **Condiția**: pragul propriu al curierului sau media tuturor județelor;
+- **Perioada de referință**: luna trecută, ultimele 3 luni, ultimele 6 luni sau tot timpul.

@@ -1,0 +1,61 @@
+---
+title: "Oferte LP"
+description: "ROAS-ul zilnic, comenzile, cheltuielile, prețurile, stocul și upsell-urile fiecărui landing page activ sau în testare."
+icon: "badge-dollar-sign"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (toolbar labels, card tabs). */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Oferte LP** (`/app/overview/landing-pages`) e raportul zilnic al landing page-urilor: cum merge fiecare în ultimele zile, cu ROAS-ul colorat. Cere permisiunea Performanță pagini.
+
+<Frame caption="Oferte LP în vederea Tabel, cu ROAS-ul pe zile">
+  <img src="/images/app/analytics-landing-page-offers.png" alt="Ecranul Oferte LP în vederea tabel, cu un rând pe landing page și celulele ROAS colorate pe zile" />
+</Frame>
+
+## Ce alegi
+
+- Fila **Active** sau **Testing**: landing page-urile produselor active sau în testare.
+- Vederea **Carduri** sau **Tabel**.
+- **Produsul**, ca să vezi doar paginile lui.
+- Zilele afișate: 3, 5 sau 7.
+- Modul zilelor:
+  - **Calendar**: ultimele zile calendaristice;
+  - **Activitate**: doar zilele în care pagina a avut cheltuieli de reclame.
+- **Doar importante** sau **Toate**. Importante sunt paginile în testare, cele active cu comenzi în ultimele 48 de ore și cele modificate în ultimele 12 ore.
+
+Alegerile se păstrează pe dispozitivul tău.
+
+## Culorile ROAS
+
+| ROAS | Culoare |
+| --- | --- |
+| peste 4,5 | verde închis |
+| 3,5 – 4,5 | verde deschis |
+| 3 – 3,5 | galben |
+| 2,5 – 3 | portocaliu |
+| 2 – 2,5 | roșu deschis |
+| sub 2 | roșu închis |
+| fără cheltuieli | gri |
+
+## Tabelul
+
+Un rând pe landing page: numele, magazinul, produsul și data ultimei cheltuieli. Pe fiecare zi vezi ROAS-ul, comenzile și cheltuiala. La final: media ROAS pe zilele cu cheltuieli, totalul comenzilor și totalul cheltuielilor. Acțiunile duc la landing page, la ofertă și la recenzii.
+
+## Cardurile
+
+Fiecare card are patru file, aceleași pe toate cardurile:
+
+| Filă | Ce arată |
+| --- | --- |
+| **Prețuri** | Prețurile pentru 1, 2 și 3 bucăți și livrarea. |
+| **Vandabile** | Variantele și pachetele din formular, cu stocul. Stocul mic apare cu roșu. |
+| **Upsells** | Upsell-urile în formular și după comandă, cu prețul și stocul. |
+| **ROAS** | Media ROAS, comenzile, cheltuiala și lista zilelor. În modul **Activitate**, și schimbarea față de zilele anterioare. |
+
+Multiplicatorul ofertei apare cu roșu dacă e diferit de 1.
+
+<Tip>
+Folosește Oferte LP ca raport de dimineață. Paginile cu roșu două-trei zile la rând au nevoie de altă ofertă sau de altă reclamă.
+</Tip>

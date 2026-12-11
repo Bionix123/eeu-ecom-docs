@@ -1,0 +1,44 @@
+---
+title: "Performanță vânzări"
+description: "Vânzările, cheltuielile de reclame și ROAS-ul pe zile, pe landing page și comparat între landing page-uri."
+icon: "presentation"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (period filter vs month filter, labels). */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Performanță vânzări** (`/app/analytics/sales-roas`) compară vânzările cu cheltuielile de reclame. Răspunde la întrebarea „care landing page-uri aduc bani pe reclame?”. Cere permisiunea Vânzări și ROAS.
+
+<Frame caption="Performanță vânzări pe luna aceasta, toate landing page-urile">
+  <img src="/images/app/analytics-sales-roas.png" alt="Ecranul Performanță vânzări cu graficul de comparație ROAS, cardurile de cifre și tabelul zilnic" />
+</Frame>
+
+## Filtre
+
+- perioada; raportul se citește de obicei pe o lună: **Luna aceasta** sau **Luna trecută**;
+- **Include venitul din upsell-uri**: pornit implicit;
+- landing page-ul: unul anume sau toate.
+
+## Ce vezi
+
+| Bloc | Ce arată |
+| --- | --- |
+| **Comparația ROAS** | ROAS-ul zilnic al fiecărui landing page, pe același grafic. Atinge un landing page în legendă ca să-l vezi singur. |
+| **Cifrele** | Ad spend, vânzări, ROAS și comenzi pentru landing page-ul ales. |
+| **Tabelul zilnic** | Pe fiecare zi: ad spend, vânzări, valoarea medie, ROAS, comenzi, produse vândute și produse pe comandă, cu totalul jos. |
+| **Graficele zilnice** | Vânzări și ad spend, produse și comenzi, ROAS. |
+| **Metrici pe landing page** | ROAS, comenzi, produse vândute și ad spend, cu landing page-urile ordonate descrescător. Alegi câte apar. |
+
+ROAS-ul e colorat: roșu sub 2,5, galben între 2,5 și 3,5, verde de la 3,5 în sus.
+
+## Cum se calculează
+
+- **Vânzări** = produsele × prețul + transportul, din toate comenzile, fără cele de test și cele anulate. Comenzile returnate intră, pentru că reclama le-a adus.
+- <Tooltip tip="Return on ad spend: câți lei vânzări aduce un leu dat pe reclame.">**ROAS**</Tooltip> = vânzări ÷ ad spend.
+- Landing page-urile doar cu cheltuieli, fără vânzări, apar cu ROAS 0 și intră în totaluri.
+- Totalul pentru toate landing page-urile e în RON.
+
+<Note>
+Pentru profit, cu costuri și retururi, vezi [Raport venituri](/analitica/raport-venituri) și [Analiză afacere](/analitica/analiza-afacere).
+</Note>

@@ -1,0 +1,64 @@
+---
+title: "Statistici comenzi"
+description: "Câte comenzi și ce venituri ai, cât confirmi, de unde vin comenzile și care cer atenție acum."
+icon: "inbox"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (KPI names, tabs, chart titles). */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Statistici comenzi** (`/app/overview/orders`) arată volumul comenzilor, cât de bine confirmă call center-ul și ce trebuie rezolvat. Cere permisiunea Comenzi (dashboard).
+
+<Frame caption="Statistici comenzi pe ultimele 7 zile">
+  <img src="/images/app/analytics-orders.png" alt="Ecranul Statistici comenzi cu filtrele, cardurile de cifre, rata de confirmare și tabelul Comenzi după status" />
+</Frame>
+
+## Filtre
+
+- perioada (vezi [Despre statistici](/analitica/despre-statistici#perioada));
+- **Landing page**, colorat după statusul produsului;
+- **Sursă**: Meta, TikTok, Google, Organic, Parțial, Apel inbound, Admin.
+
+Două linkuri rapide, independente de perioadă, deschid lista de comenzi: comenzile cu upsell neconfirmat și cele de confirmat.
+
+## Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Venituri** | Totalul comenzilor, fără cele anulate. |
+| **Comenzi** | Numărul comenzilor din perioadă. |
+| **Valoare medie** | Venituri ÷ comenzi. |
+| **Produse vândute** | Bucățile din comenzi. |
+| **Rată upsell** | Comenzile cu upsell ÷ toate comenzile, plus partea din venituri adusă de upsell-uri. |
+| **Rată confirmare** | Confirmate ÷ (confirmate + anulate). Bara arată confirmatele, cele în lucru și anulatele. |
+| **Rată retur** | Vezi [definiția](/analitica/despre-statistici#rata-de-retur). Sub ea, comenzile încă pe drum. |
+
+Sub fiecare cifră vezi schimbarea față de perioada anterioară de aceeași lungime: verde dacă e bine, roșu dacă e rău.
+
+## Comenzi după status
+
+Tabelul are două file:
+
+- **Alertă**: comenzile care cer atenție acum, indiferent de perioadă: upsell neconfirmat, nelivrabile, oprite de mult, cu eroare, adresă greșită, neplătite, necesită acțiune, oprite. Coloana „> 24h” arată câte stau de peste o zi. Dedesubt, comenzile neconfirmate de peste 24 de ore și vârsta celei mai vechi.
+- **Principal**: comenzile din perioadă pe statusuri (confirmate, în așteptare, anulate, returnate, plătite).
+
+Click pe un rând deschide [Comenzi](/operatiuni/comenzi) cu filtrul lui.
+
+<Tip>
+Începe ziua cu fila **Alertă**. Rezolvă întâi comenzile cu upsell neconfirmat și pe cele cu eroare: ele nu pleacă la depozit până nu intervii.
+</Tip>
+
+## Graficele
+
+| Grafic | Ce arată |
+| --- | --- |
+| **Comenzi după sursă** | Câte comenzi și ce parte din total vin din fiecare sursă. |
+| **Creșterea veniturilor** | Veniturile în timp, totale și din upsell-uri, sau pe landing page. |
+| **Distribuția upsell-urilor** | Ce upsell-uri se vând, în formular și după comandă. |
+| **Top venituri** | Landing page-urile sau produsele cu cele mai mari venituri. |
+| **Comenzi pe ore** | O hartă cu zilele săptămânii și orele, ca să vezi când comandă clienții. |
+
+## Panoul de deasupra listei de comenzi
+
+Lista de [Comenzi](/operatiuni/comenzi) are deasupra o variantă scurtă a acestui ecran: comenzile care cer atenție, statusurile și cifrele de bază. Îl vede cine are permisiunea panoului, pe orice plan.

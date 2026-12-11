@@ -1,0 +1,42 @@
+---
+title: "Helpship"
+description: "Conexiunea cu depozitul Helpship: datele de acces, expeditorul, emailul, codurile poștale și costul de ambalare."
+icon: "warehouse"
+---
+
+{/* TODO: final pass after Settings move from iframe to React (Helpship section labels, test button). */}
+
+Helpship e depozitul care împachetează și trimite coletele. Startscale îi trimite comenzile, iar de la el primește stocul, AWB-urile și statusurile. Setările sunt în **Setări** › **Helpship**.
+
+## Conectarea
+
+1. Completează **Helpship – ID client** și **Helpship – cheie secretă**, primite de la Helpship.
+2. Apasă **Salvează**.
+3. Apasă **Testează conexiunea**. Vezi dacă Startscale se poate conecta.
+
+<Note>
+După salvare, cheia secretă nu mai e afișată. Vezi doar că e setată. O poți înlocui sau șterge.
+</Note>
+
+## Celelalte setări
+
+| Setare | Ce face |
+| --- | --- |
+| **Nume expeditor pe colet** | Numele expeditorului de pe colet. Gol = domeniul magazinului. Poți scrie `{store}`, care se înlocuiește cu domeniul, de exemplu „Magazin `{store}`”. |
+| **Primește emailuri de la Helpship** | Trimite emailul proprietarului magazinului cu comenzile către Helpship. Necesar pentru [recuperarea GLS](/acasa/add-ons#recuperarea-coletelor-gls). |
+| **Completare automată cod poștal** | Completează singur codul poștal când e sigur. |
+| **Cost ambalare per comandă** | Cât plătești depozitului pentru ambalarea unei comenzi. Intră în rapoartele de profit. |
+| **Ultimul raport de încasări (ramburs)** | Data ultimului raport COD procesat. Doar citire. |
+
+## Istoricul costului de ambalare
+
+Costul de ambalare are un istoric, ca rapoartele pe perioade vechi să folosească prețul de atunci. Deschide istoricul de lângă **Cost ambalare per comandă**:
+
+- adaugă un preț nou cu data de la care se aplică (poate fi și în trecut sau în viitor);
+- corectează sau șterge o intrare greșită.
+
+Ultima intrare nu se poate șterge.
+
+## Stocul
+
+Stocul variantelor vine din Helpship automat. Ca să-l aduci imediat, apasă **Sincronizează stocul** în [Produse](/continut/produse#stocul).

@@ -1,0 +1,61 @@
+---
+title: "Statistici retururi"
+description: "Rata de retur pe județe, pe hartă și în tabel, detaliul fiecărui județ și curierul ales pe județ."
+icon: "map"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (filter labels, county page route, override permission message). */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Statistici retururi** (`/app/analytics/return-rate-map`) îți arată în ce județe se returnează cele mai multe colete și cu ce curier. Cere permisiunea Harta retururilor.
+
+<Frame caption="Harta ratei de retur pe județe">
+  <img src="/images/app/analytics-return-rate-map.png" alt="Harta României colorată după rata de retur pe județe, cu tabelul județelor dedesubt" />
+</Frame>
+
+## Filtre
+
+- perioada;
+- **Filtrare după**: toate comenzile, un produs sau un landing page;
+- curierul: toți sau unul anume.
+
+Un județ apare cu date doar dacă are cel puțin 5 comenzi în perioadă.
+
+## Harta
+
+Comută între **Rată retur** și **Cotă de piață** (cât din comenzi vin din județ). Verdele e bun, roșul e rău. Ține mouse-ul pe un județ ca să vezi rata, cota, comenzile și curierii care livrează acolo. Click pe județ îi deschide detaliul.
+
+## Tabelul pe județe
+
+| Coloană | Ce arată |
+| --- | --- |
+| **Județ** | Numele și codul. |
+| **Rată** | Rata de retur. Vezi [definiția](/analitica/despre-statistici#rata-de-retur). |
+| **Cotă** | Partea din comenzi venită din județ. |
+| **Impact** | Rată × cotă: unde pierzi cei mai mulți bani pe retururi. |
+| **Total** | Comenzile, cu împărțirea pe curieri. |
+| **Pe drum** | Comenzile încă nelivrate, care nu intră în rată. |
+| **Curier** | Curierul ales pentru județ (vezi mai jos). |
+
+<Tip>
+Sortează după **Impact**, nu după **Rată**. Un județ cu rată mare și puține comenzi contează mai puțin decât unul mare cu rată medie.
+</Tip>
+
+## Detaliul unui județ
+
+Apasă pe județ sau pe **Vezi**. Detaliul are rata, cota, comenzile, returnatele și cele pe drum, plus tabele pe produs, pe landing page și pe curier. Așa vezi dacă un produs sau un curier anume strică rata județului.
+
+## Curierul pe județ
+
+Dacă un curier livrează prost într-un județ, alege altul din coloana **Curier**. La confirmare, comenzile din acel județ vor propune curierul ales, cu comutatorul **Folosește curierul județului**. Vezi [Confirmarea comenzilor](/operatiuni/confirmarea-comenzilor#adresa).
+
+<Info>
+Ca să schimbi curierul pe județ ai nevoie atât de permisiunea Harta retururilor, cât și de permisiunea Setări.
+</Info>
+
+**Implicit** revine la curierul implicit din [Livrare și curieri](/setari/livrare).
+
+## Alerte la confirmare
+
+Din [Livrare și curieri](/setari/livrare#alertele-de-rată-de-retur) poți porni alertele: la confirmare apare un avertisment dacă județul are o rată de retur prea mare pentru curierul ales.

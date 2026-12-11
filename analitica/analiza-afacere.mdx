@@ -1,0 +1,67 @@
+---
+title: "Analiză afacere"
+description: "Profitul real și estimat pe perioadă, unde merg banii, ce landing page-uri și produse pierd bani și cât cash e blocat în stoc."
+icon: "trending-up"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (KPI names, insight texts). Check that the menu label is still "Analiză afacere" for the profit screen. */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Analiză afacere** (`/app/overview/profit`) îți spune cât câștigi pe perioada aleasă, inclusiv pe comenzile încă pe drum, și unde pierzi bani. Cere permisiunea Profit.
+
+<Frame caption="Analiză afacere: sugestiile, cifrele și unde merg banii">
+  <img src="/images/app/analytics-profit.png" alt="Ecranul Analiză afacere cu sugestiile sus, cardurile Profit, Venit, Marjă, ROAS și bara Unde merg banii" />
+</Frame>
+
+## Profit realizat și estimat
+
+- **Realizat**: comenzile încheiate (plătite sau returnate).
+- **Estimat**: comenzile încă deschise. Pentru ele, venitul și retururile se estimează din rata de retur a produsului, din cea mai apropiată perioadă cu date.
+
+Linia de sus îți spune câte zile din perioadă au încă comenzi deschise. Partea estimată apare hașurată pe carduri și pe grafic.
+
+## Filtre
+
+Perioada, **Landing page** și **Produs**. Filtrul de produs păstrează landing page-urile al căror produs principal e acela.
+
+## Sugestii
+
+Sus apar până la 8 sugestii, cele mai importante primele: un landing page care pierde bani, un ROAS sub pragul de rentabilitate, stoc care stă. Click pe o sugestie te duce la rândul ei din tabel.
+
+## Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Profit** | Profitul total, cu partea estimată și schimbarea față de perioada anterioară. |
+| **Venit** | Încasările, cu TVA. |
+| **Marjă** | Profit ÷ venit. Schimbarea e în puncte procentuale. |
+| **Profit / comandă** | Profitul mediu pe o comandă. |
+| **Ad spend** | Cheltuielile de reclame, cu <Tooltip tip="Profit on ad spend: profit ÷ cheltuieli de reclame.">POAS</Tooltip> (sub 1 pierzi bani). |
+| **ROAS** | Comparat cu ROAS-ul minim de rentabilitate (break-even). |
+| **Comenzi** | Plătite, returnate și încă deschise. |
+
+## Unde merg banii
+
+O bară împarte venitul în TVA, produse, transport, ambalare, reclame și profit. Dacă pierzi bani, vezi cât depășesc costurile venitul.
+
+## Graficele
+
+- **Profitul pe zile**: profitul realizat (verde, roșu dacă e negativ), cel estimat (hașurat) și cheltuiala de reclame. Zilele cu comenzi deschise sunt marcate.
+- **Profitul pe comandă**: câte comenzi au adus fiecare nivel de profit și ce procent din comenzi pierd bani.
+
+## Tabelul pe landing page
+
+Comenzi, venit, ad spend, profit (cu partea estimată), profit pe comandă, marjă, ROAS față de rentabilitate, POAS, rata de retur folosită și trendul. Sortează după orice coloană. Eticheta „N pierd bani” filtrează paginile pe pierdere.
+
+## Tabelul pe produs și stoc
+
+Unități, venit, profit, marjă, rata de retur, stoc, **cash blocat** în stoc, randamentul stocului, rotațiile pe an și **zilele de stoc**. Rata magazinului e marcată acolo unde produsul nu are destule comenzi încheiate.
+
+## Ipotezele
+
+Secțiunea **Ipoteze** explică cum se calculează estimarea. Rata de retur a unui produs se ia din cele 30 de zile care s-au încheiat acum 14 zile. Dacă produsul are sub 20 de comenzi încheiate în acest interval, se folosește rata întregului magazin.
+
+<Note>
+Profitul are nevoie de prețul unitar și TVA-ul produselor, de cheltuielile de reclame și de costurile de livrare și ambalare. Vezi [ce trebuie completat](/analitica/despre-statistici#ce-trebuie-completat-ca-cifrele-să-fie-corecte).
+</Note>

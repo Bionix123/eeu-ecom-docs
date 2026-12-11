@@ -1,0 +1,63 @@
+---
+title: "Inventar produse"
+description: "Valoarea stocului, ce trebuie comandat și până când, stocul mort, cele mai vândute produse și volumul stocului."
+icon: "warehouse"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (tab names, KPI names, packing labels). */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Inventar produse** (`/app/overview/inventory`) îți spune cât valorează stocul, ce trebuie să comanzi de la furnizor și ce marfă stă nevândută. Cere permisiunea Stocuri.
+
+Cifrele se calculează după setările de stoc din [Setări](/setari/general#stoc). Sus vezi setările folosite și linkul spre ele.
+
+<Frame caption="Inventar produse, fila Stoc">
+  <img src="/images/app/analytics-inventory.png" alt="Ecranul Inventar produse cu cardurile Valoare stoc, Unități, De reaprovizionat, În curând și Stoc mort, plus lista de reaprovizionare" />
+</Frame>
+
+## Fila Stoc
+
+### Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Valoare stoc** | Stoc × preț unitar, pentru produsele active și cu stoc rămas, fără și cu TVA. |
+| **Unități** | Bucățile în stoc și câte SKU-uri au stoc. |
+| **De reaprovizionat** | Variantele de comandat acum, inclusiv cele fără stoc. Click filtrează tabelul. |
+| **În curând** | Variantele care vor trebui comandate în câteva zile. |
+| **Stoc mort** | Valoarea variantelor fără vânzări în ultimele 30, 60 sau 90 de zile. |
+
+### Lista de reaprovizionare
+
+Variantele de comandat, cele mai urgente primele: stocul disponibil, cererea pe zi, punctul de reaprovizionare, ziua în care se termină stocul și ziua până la care trebuie să comanzi.
+
+<Tip>
+Pornește de la lista de reaprovizionare: „Comandă acum” înseamnă că marfa nu va ajunge înainte să se termine stocul.
+</Tip>
+
+### Celelalte blocuri
+
+- **Top vânzări**: cele mai vândute 10 produse în ultimele 7 sau 30 de zile;
+- **Stoc mort**: variantele cu stoc și fără vânzări de 30, 60 sau 90 de zile;
+- **Trend vânzări**: bucățile vândute zilnic (30 de zile) sau lunar (12 luni);
+- **Toate produsele**: tabelul complet, cu căutare, filtre pe status și stoc și sortare pe orice coloană.
+
+## Fila Volum și greutate
+
+- volumul total al stocului (m³) și greutatea (kg);
+- câte containere sau paleți îți trebuie, cu gradul de umplere. Alegi un palet, o cutie sau dimensiuni proprii;
+- produsele care ocupă cel mai mult loc;
+- variantele fără dimensiuni sau greutate, cu link spre editare.
+
+Dimensiunile se completează pe fiecare variantă, în [Produse](/continut/produse).
+
+## Cum se calculează
+
+| Termen | Calcul |
+| --- | --- |
+| **Cererea pe zi** | Bucățile vândute în ultimele N zile ÷ N, fără comenzile anulate, de test sau cu eroare. |
+| **Punctul de reaprovizionare** | Vânzările din timpul de livrare al furnizorului, plus o rezervă pentru întârzieri. |
+| **Zile rămase** | Stoc ÷ cererea pe zi. |
+
+N, timpul de livrare și rezerva se setează din [Setări](/setari/general#stoc).

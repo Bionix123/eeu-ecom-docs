@@ -1,0 +1,55 @@
+---
+title: "Utilizatori"
+description: "Cine se poate autentifica în aplicație și ce poate face fiecare: adăugare cu parolă temporară, roluri, permisiuni în plus, ștergere."
+icon: "user-cog"
+---
+
+**Utilizatori** (`/app/users`) arată cine se poate autentifica în contul tău. Coloanele: **Utilizator**, **Roluri**, **Status** și **Ultima modificare**. Caută după nume, email sau ID.
+
+## Adaugă un utilizator
+
+<Badge color="gray">Silver</Badge>
+
+<Steps>
+  <Step title="Deschide formularul">
+    Apasă **Adaugă utilizator**.
+  </Step>
+  <Step title="Completează datele">
+    **Nume**, **Email** (cu el se autentifică) și **Limba interfeței** (limba aplicației și a emailurilor lui).
+  </Step>
+  <Step title="Alege parola temporară">
+    Apasă **Generează**, apoi **Copiază parola**.
+  </Step>
+  <Step title="Dă-i acces">
+    Bifează **Roluri**. Permisiunile lor apar imediat în matrice. Dacă îi trebuie ceva în plus, bifează la **Permisiuni suplimentare**.
+  </Step>
+  <Step title="Creează">
+    Apasă **Creează utilizatorul**. Trimite-i în privat emailul și parola temporară.
+  </Step>
+</Steps>
+
+La prima autentificare, utilizatorul e obligat să-și aleagă propria parolă. Până atunci, statusul lui e **Așteaptă prima autentificare**.
+
+<Frame caption="Utilizator nou, cu rolul Agent call center bifat">
+  <img src="/images/app/user-new.png" alt="Formularul Utilizator nou cu datele, parola temporară generată și matricea de permisiuni" />
+</Frame>
+
+## Fișa unui utilizator
+
+- **Detalii**: nume, email, limbă și **Parolă nouă** (gol, parola rămâne aceeași). O parolă nouă trebuie schimbată la următoarea autentificare.
+- **Roluri și permisiuni**: rolurile și permisiunile date doar lui. Ce vine din roluri e bifat automat și se schimbă din pagina rolului.
+
+## Protecții
+
+- Nu îți poți modifica singur rolurile și permisiunile.
+- Proprietarul contului și contul tehnic Startscale nu pot fi șterși, iar accesul lor nu se poate schimba.
+- Rolul **Master Admin** îl poate da sau lua doar un Master Admin.
+- Un email deja folosit e refuzat.
+
+## Șterge un utilizator
+
+În fișă apasă **Șterge utilizatorul**. Nu se mai poate autentifica, dar istoricul lui rămâne. Îl restaurezi din fila **Șterse**.
+
+<Tip>
+Când un coleg pleacă, șterge-i utilizatorul în aceeași zi. Accesul se oprește imediat, inclusiv pentru asistenții AI conectați de el.
+</Tip>

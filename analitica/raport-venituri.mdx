@@ -1,0 +1,68 @@
+---
+title: "Raport venituri"
+description: "Încasările reale, costurile, profitul, ROI-ul și TVA-ul de plată pe zile și pe landing page, fără estimări."
+icon: "chart-column"
+---
+
+{/* TODO: final pass after this screen moves from iframe to React (toggle labels, KPI names). Check that the menu label is still "Raport venituri" for the cost & profit screen. */}
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Raport venituri** (`/app/analytics/cost-profit`) arată profitul din banii încasați deja, zi cu zi. Nu face estimări: o comandă intră în venit abia când e plătită. Cere permisiunea Costuri și profit.
+
+Pentru profitul cu estimări pe comenzile încă pe drum, vezi [Analiză afacere](/analitica/analiza-afacere).
+
+<Frame caption="Raport venituri pe luna trecută, cu tabelul zilnic">
+  <img src="/images/app/analytics-cost-profit.png" alt="Ecranul Raport venituri cu comutatoarele, cardurile Venit, Profit, ROI, Ad spend și tabelul zilnic cu zilele deschise marcate" />
+</Frame>
+
+## Filtre și comutatoare
+
+- perioada; raportul se citește de obicei pe o lună încheiată: **Luna trecută**;
+- landing page-ul: unul anume sau toate;
+- **Include upsell-urile** în venit;
+- **Plătitor de TVA**: schimbă calculul profitului și arată TVA-ul de plată;
+- **Include cheltuielile de testare** la ad spend.
+
+## Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Venit** | Încasările din comenzile plătite. |
+| **Comenzi încasate** | Câte comenzi sunt plătite și câte sunt încă deschise. |
+| **TVA de plată** | TVA-ul din venit minus TVA-ul deductibil (produse, transport, ambalare). Doar pentru plătitorii de TVA. |
+| **Profit** | Venit minus costuri și reclame, cu marja medie. |
+| **ROI** | Profit ÷ costul produselor. |
+| **Ad spend** | Cheltuielile de reclame, cu ROAS-ul mediu. |
+| **Rată retur** | Vezi [definiția](/analitica/despre-statistici#rata-de-retur). |
+
+## Tabelul zilnic
+
+Pe fiecare zi: venit, comenzi încasate, ad spend, cost total, profit, profit %, ROAS, POAS și rata de retur. Jos sunt totalurile și mediile.
+
+- Zilele care au încă comenzi deschise sunt marcate. Profitul lor va crește pe măsură ce comenzile se încasează.
+- **Cost total** = produse + transport + ambalare (plus TVA, dacă nu ești plătitor). Ține mouse-ul pe cost ca să vezi defalcarea.
+- Pe telefon, fiecare zi apare ca un card. Atinge-l pentru detalii.
+
+## Graficele
+
+- profitul față de cheltuiala de reclame;
+- ROAS-ul pe zile;
+- rata de retur și profitul în procente.
+
+## Comparația pe landing page
+
+Rata de retur, profitul în procente, profitul, ROI-ul, costul produselor și POAS-ul fiecărui landing page. Din setările comparației poți ascunde paginile cu ROI negativ, cu costuri mici de produs sau cu ROI neobișnuit de mare, ca să vezi doar paginile relevante.
+
+## De unde vin costurile
+
+| Cost | De unde |
+| --- | --- |
+| Produse | Prețul unitar și TVA-ul din [Produse](/continut/produse), pentru comenzile nereturnate. |
+| Transport | Prețul curierului valabil în ziua comenzii, din [Livrare și curieri](/setari/livrare). |
+| Ambalare | Costul de ambalare valabil în acea zi, din [Helpship](/setari/helpship). |
+| Reclame | [Conturi de ads](/operatiuni/conturi-de-ads). |
+
+<Tip>
+Când se schimbă prețul unui curier, adaugă-l în istoricul de costuri cu data corectă. Rapoartele vechi rămân corecte.
+</Tip>

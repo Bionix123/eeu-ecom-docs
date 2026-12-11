@@ -1,0 +1,81 @@
+---
+title: "Despre statistici"
+description: "Ce ecrane are Analitică, cum alegi perioada și cum se calculează rata de retur, moneda și valoarea stocului."
+icon: "chart-line"
+---
+
+{/* TODO: final pass after the analytics screens move from iframes to React (period labels, filter bar, exports). */}
+
+Ecranele din **Analitică** arată cum merge afacerea: comenzi, vânzări, profit, retururi și stoc. Toate cer planul <Badge color="orange">Gold Plus</Badge>, iar fiecare are permisiunea lui. Vezi [Planuri și permisiuni](/primii-pasi/planuri-si-permisiuni#permisiunile-ecranelor-din-analitică).
+
+## Ecranele
+
+<Columns cols={2}>
+  <Card title="Statistici comenzi" icon="inbox" href="/analitica/statistici-comenzi">
+    Volumul, confirmarea, sursele și comenzile care cer atenție.
+  </Card>
+  <Card title="Oferte LP" icon="badge-dollar-sign" href="/analitica/oferte-lp">
+    ROAS-ul zilnic, prețurile și stocul fiecărui landing page.
+  </Card>
+  <Card title="Analiză afacere" icon="trending-up" href="/analitica/analiza-afacere">
+    Profitul real și estimat, unde merg banii, sugestii.
+  </Card>
+  <Card title="Performanță vânzări" icon="presentation" href="/analitica/performanta-vanzari">
+    Vânzări, cheltuieli de reclame și ROAS pe zile și pe landing page.
+  </Card>
+  <Card title="Raport venituri" icon="chart-column" href="/analitica/raport-venituri">
+    Încasări, costuri, profit și TVA pe zile, doar din date reale.
+  </Card>
+  <Card title="Statistici retururi" icon="map" href="/analitica/statistici-retururi">
+    Rata de retur pe județe și curierul pe județ.
+  </Card>
+  <Card title="Inventar produse" icon="warehouse" href="/analitica/inventar-produse">
+    Valoarea stocului, ce de comandat, stocul mort.
+  </Card>
+</Columns>
+
+## Perioada
+
+Toate ecranele au același filtru de perioadă: **Azi**, **Ieri**, **Ultimele 7 zile**, **Ultimele 30 de zile**, **Luna aceasta**, **Luna trecută** sau un interval ales în calendar.
+
+Perioada rămâne în adresa paginii. Copiază adresa ca să trimiți unui coleg exact aceeași vedere. Pe telefon, filtrele se deschid din butonul de filtre.
+
+## Rata de retur
+
+Peste tot, rata de retur se calculează la fel:
+
+> **Rata de retur** = comenzi returnate ÷ (comenzi ridicate + comenzi returnate)
+
+- **Ridicate** sunt comenzile **Plătite** și **Neplătite** (livrate, cu banii încă la curier).
+- Comenzile încă pe drum (**Confirmată**, **Necesită acțiune**, **Adresă greșită**) nu intră în calcul. Sub cifră vezi „X comenzi încă pe drum”: până ajung, rata nu e definitivă.
+- Comenzile anulate, de test sau care n-au ajuns la curier nu intră în calcul.
+
+<Tip>
+Pentru o rată de retur sigură, alege o perioadă care s-a încheiat de cel puțin două săptămâni. Comenzile recente sunt încă pe drum.
+</Tip>
+
+## Moneda
+
+- Pe un cont în RON, cifrele sunt în RON.
+- Pe un cont dintr-o altă țară (de exemplu în HUF), statisticile se afișează în RON. Vânzările se convertesc la cursul de azi, și pentru perioadele vechi. Un mesaj mic îți amintește asta.
+
+Cheltuielile de reclame se convertesc din moneda fiecărui cont de ads.
+
+## Valoarea stocului
+
+> **Valoarea stocului** = stoc × preț unitar, doar pentru produsele **Active** și cu **Stoc rămas**
+
+Produsele în testare sau pe pauză nu intră în total. Aceeași regulă se aplică în [Produse](/continut/produse) și în [Inventar produse](/analitica/inventar-produse).
+
+## Ce trebuie completat ca cifrele să fie corecte
+
+| Dată | Unde o completezi |
+| --- | --- |
+| Prețul unitar și cota de TVA ale produselor | [Produse](/continut/produse) |
+| Cheltuielile de reclame, zilnic | [Conturi de ads](/operatiuni/conturi-de-ads) |
+| Prețurile curierilor și costul de ambalare | [Livrare și curieri](/setari/livrare) și [Helpship](/setari/helpship) |
+| Statusurile finale ale comenzilor | Sincronizarea zilnică cu Helpship, automat pe Gold Plus |
+
+## Exporturi
+
+Tabelele mari (oferte LP, performanță vânzări, raport venituri, inventar) se pot descărca în CSV.
