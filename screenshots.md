@@ -48,7 +48,6 @@ Defaults for every capture, unless the row says otherwise:
 | [ ] | `images/app/page-builder.png` | `site/editor-pagini-produs.mdx` | `/app/landing-pages/{id}/content` | Editor with the panel list on the left (Galerie și preț open), desktop preview on the right, save state visible. | desktop | A landing page with images and content. **Note:** Skipped: demo has no Site Startscale (CMS) store. |
 | [ ] | `images/app/static-page-templates.png` | `site/pagini-statice.mdx` | `/app/stores/{id}/pages` | The "Adaugă din șablon" dialog open over the static pages list, one template marked "Adăugată". | desktop | A CMS store. **Note:** Skipped: demo has no Site Startscale (CMS) store. |
 | [ ] | `images/app/media-library.png` | `site/media.mdx` | `/app/stores/{id}/media` | Media grid with the "Nefolosite" filter or the details panel of one file ("Folosită în"). | desktop | 10+ media files. **Note:** Skipped: demo has no Site Startscale (CMS) store. |
-| [ ] | `images/app/store-returns.png` | `site/retururi.mdx` | `/app/stores/{id}/returns` | Return requests list with different statuses and one request open with its fields. Return form link active. | desktop | 2–3 return requests with fake data. **Note:** Skipped: demo has no Site Startscale (CMS) store. |
 
 ## Operațiuni
 
