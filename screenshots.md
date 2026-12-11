@@ -8,7 +8,6 @@ Defaults for every capture, unless the row says otherwise:
 - **Theme:** light (user menu › Temă › Luminoasă). Language: Română.
 - **User:** a Master Admin on a **Gold Plus** plan, so no screen is locked.
 - **Data:** realistic Romanian names, no real customer phone numbers or emails visible (blur them if needed).
-- Pages marked **after migration** must be captured only after the screen moved from iframe to React.
 
 ## Primii pași
 
@@ -21,8 +20,8 @@ Defaults for every capture, unless the row says otherwise:
 
 | Done | File | Docs page | App URL | What must be visible | Viewport | Data needed |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `images/app/addons.png` | `acasa/add-ons.mdx` | `/app/addons` | **After migration.** Corecto panel with credit balance and the buy-credits form (100 lei selected, totals visible), GLS tab visible in the selector. Do not click buy or toggle GLS (Stripe). | desktop | Some Corecto credits. |
-| [ ] | `images/app/calculator.png` | `acasa/calculator-pret.mdx` | `/app/calculator` | **After migration.** Shared settings filled, three offers (1 buc., 2 buc., 3+1) and the comparison table with the best offer badge. | desktop | Example: price 149/249/299, cost 35 lei, shipping 18, packing 3, return rate 15%, target ROAS 3. |
+| [ ] | `images/app/addons.png` | `acasa/add-ons.mdx` | `/app/addons` | Hero with "Corectare adrese" and "Recuperare GLS" numbers, the selector with both tabs ("Corectarea adreselor cu AI" selected, Activ / Inactiv badges), the Corecto panel with "Sold curent", "Tariful tău" and "Cumpără credite" (100 lei selected, Vei primi / TVA 21% / Total de plată visible). Do not click "Continuă la plată" or toggle GLS (Stripe). | desktop | Some Corecto credits; an instance where the GLS tab is shown. |
+| [ ] | `images/app/calculator.png` | `acasa/calculator-pret.mdx` | `/app/calculator` | Title "Calculator profit și ROI", "Setări comune" filled, three offers (1x, 2x, 3+1 with 4 Buc. livrate) and "Comparație oferte" with the "Cea mai profitabilă" badge. | desktop | Example: price 149/249/299, cost 35 lei, shipping 18, packing 3, return rate 15%, ROAS țintă 3. |
 
 ## Gestionare conținut
 
@@ -67,17 +66,18 @@ Defaults for every capture, unless the row says otherwise:
 | [ ] | `images/app/ad-account-spend.png` | `operatiuni/conturi-de-ads.mdx` | `/app/ad-accounts/{id}/spend` | KPIs, chart per day, "Unde s-a cheltuit" and "Cheltuieli zilnice". | desktop | 30 days of ad spend on 2–3 landing pages. |
 | [ ] | `images/app/ad-spend-import.png` | `operatiuni/conturi-de-ads.mdx` | `/app/ad-accounts/{id}/spend` › Importă CSV | Import preview after choosing a CSV: totals, rows to import and ignored rows with reasons. Close without importing. | desktop | A sample CSV with tagged (`#EEU{id}`) and untagged campaigns. |
 
-## Analitică (all after migration)
+## Analitică
 
 | Done | File | Docs page | App URL | What must be visible | Viewport | Data needed |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `images/app/analytics-orders.png` | `analitica/statistici-comenzi.mdx` | `/app/overview/orders` | Period "Ultimele 7 zile", KPI cards with deltas, confirmation bar, "Comenzi după status" on the Alertă tab. | desktop | Orders over the last 14 days in several statuses. |
-| [ ] | `images/app/analytics-landing-page-offers.png` | `analitica/oferte-lp.mdx` | `/app/overview/landing-pages` | Tabel view, Active tab, 7 days, colored ROAS cells. | desktop | Ad spend and orders per day on several landing pages. |
-| [ ] | `images/app/analytics-profit.png` | `analitica/analiza-afacere.mdx` | `/app/overview/profit` | Insights strip, KPI cards (profit with estimated part), "Unde merg banii" bar. | desktop | Paid, returned and open orders plus ad spend; unit prices set. |
-| [ ] | `images/app/analytics-sales-roas.png` | `analitica/performanta-vanzari.mdx` | `/app/analytics/sales-roas` | Luna aceasta, all landing pages: ROAS comparison chart, KPI row, start of the daily table. | desktop | A month of orders and ad spend. |
-| [ ] | `images/app/analytics-cost-profit.png` | `analitica/raport-venituri.mdx` | `/app/analytics/cost-profit` | Luna trecută, toggles visible, KPI cards, daily table with open days marked. | desktop | Previous month with paid orders, costs and ad spend. |
-| [ ] | `images/app/analytics-return-rate-map.png` | `analitica/statistici-retururi.mdx` | `/app/analytics/return-rate-map` | Map in "Rată retur" mode with the county table below (sorted by Impact). | desktop | Returned and paid orders across many counties. |
-| [ ] | `images/app/analytics-inventory.png` | `analitica/inventar-produse.mdx` | `/app/overview/inventory` | Stoc tab: KPI cards and the reorder list. | desktop | Products with stock, sales and unit prices; at least one variant to reorder. |
+| [ ] | `images/app/analytics-orders.png` | `analitica/statistici-comenzi.mdx` | `/app/overview/orders?period=7d` | Period "Ultimele 7 zile", the five KPI cards with deltas, "Rată confirmare" bar and "Rată retur" with the "încă pe drum" note, then "Necesită atenție" and "Comenzi după status" side by side. | desktop | Orders over the last 14 days in several statuses, some in transit and some in alert. |
+| [ ] | `images/app/analytics-landing-page-offers.png` | `analitica/oferte-lp.mdx` | `/app/overview/landing-pages` | Tabel view, "Active" tab with its count, 7 zile, Calendaristice, ROAS legend and colored ROAS cells, the "Medie" column. | desktop | Ad spend and orders per day on several landing pages. |
+| [ ] | `images/app/analytics-profit.png` | `analitica/analiza-afacere.mdx` | `/app/overview/profit` | Period "Ultimele 7 zile", the open-days line, "Ce ar trebui să știi" strip, KPI cards ("Profit total" with Real / Estimat and the estimated badge), "Unde se duc banii" bar. | desktop | Paid, returned and open orders plus ad spend; unit prices set. |
+| [ ] | `images/app/analytics-sales-roas.png` | `analitica/performanta-vanzari.mdx` | `/app/analytics/sales-roas` | Luna aceasta with the ‹ › arrows, all landing pages: KPI row (Cost reclame, Vânzări, ROAS, Comenzi), "ROAS pe zile, pe landing page" chart, start of the "Pe zile" table. | desktop | A month of orders and ad spend on 3+ landing pages. |
+| [ ] | `images/app/analytics-cost-profit.png` | `analitica/raport-venituri.mdx` | `/app/analytics/cost-profit?period=last_month` | Luna trecută, the "Date reale, fără estimări" note, KPI cards (Venit încasat … Rată retur, with TVA de plată), "Pe zile" table with yellow dots on open days. | desktop | Previous month with paid orders, a few still open, costs and ad spend. |
+| [ ] | `images/app/analytics-return-rate-map.png` | `analitica/statistici-retururi.mdx` | `/app/analytics/return-rate-map` | Ultimele 30 de zile, the four cards (Rată retur with the in-transit note), map in "Rată retur" with a county tooltip open, the "Județe" table below ordered by Impact. | desktop | Returned and paid orders across many counties, some still in transit. |
+| [ ] | `images/app/analytics-county-detail.png` | `analitica/statistici-retururi.mdx` | `/app/analytics/return-rate-map/counties/{code}` (e.g. `/counties/B`) | County page: the cards (Rată retur, Cotă din comenzi, Comenzi, Returnate, Pe drum) and the tables Pe produse, Pe landing page-uri, Pe curieri. | desktop | A county with orders on 2+ products and 2 couriers. |
+| [ ] | `images/app/analytics-inventory.png` | `analitica/inventar-produse.mdx` | `/app/overview/inventory` | "Stoc și vânzări" tab: the "Calculat cu" settings line, the five KPI cards and the "De reaprovizionat" list. | desktop | Products with stock, sales and unit prices; at least one variant to reorder. |
 
 ## Echipă
 
@@ -86,16 +86,17 @@ Defaults for every capture, unless the row says otherwise:
 | [ ] | `images/app/user-new.png` | `echipa/utilizatori.mdx` | `/app/users/new` | Form filled (fake name/email), temporary password generated, role "Agent call center" checked, inherited permissions visible in the matrix. Do not save, or delete the user after. | desktop | A role named "Agent call center". |
 | [ ] | `images/app/role-permissions.png` | `echipa/roluri-si-permisiuni.mdx` | `/app/roles/{id}/permissions` | Permission matrix with groups expanded, one sensitive permission and one plan-locked permission visible if possible. | desktop | A custom role. |
 
-## Setări (after migration)
+## Setări
 
 | Done | File | Docs page | App URL | What must be visible | Viewport | Data needed |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `images/app/settings-general.png` | `setari/general.mdx` | `/app/settings` | General tab: current period card and the Comenzi settings with the section save button. | desktop | None. |
-| [ ] | `images/app/settings-shipping.png` | `setari/livrare.mdx` | `/app/settings/shipping` | Default courier, courier cards with price, return-rate threshold and Helpship courier, return-rate alerts. | desktop | Couriers configured. |
+| [ ] | `images/app/settings-general.png` | `setari/general.mdx` | `/app/settings` | General tab: "Perioadă curentă" card and the "Comenzi" card with its Salvează button. | desktop | None. |
+| [ ] | `images/app/settings-shipping.png` | `setari/livrare.mdx` | `/app/settings/shipping` | "Curier implicit", the "Curieri" cards (Preț livrare, Prag rată retur (%), Curier Helpship, Istoric costuri) with "Istoric preț ambalare" in the header, "Alerte rată retur". | desktop | Couriers configured. |
+| [ ] | `images/app/settings-cost-history.png` | `setari/livrare.mdx` | `/app/settings/shipping/couriers/{id}/costs` | "Istoric costuri {curier}": "Adaugă un preț" form, "Cronologie" bar and the "Istoric" table with an "Actual" row (and a "Programat" one if possible). Do not add or delete prices. The packing history (`/app/settings/shipping/packing-costs`) looks the same. | desktop | A courier with 2–3 prices in its history. |
 
-## Integrări (after Settings migration)
+## Integrări
 
 | Done | File | Docs page | App URL | What must be visible | Viewport | Data needed |
 | --- | --- | --- | --- | --- | --- | --- |
-| [ ] | `images/app/settings-api-keys.png` | `integrari/api.mdx` | `/app/settings/api` | API keys form and a list with one key (prefix only). Webhooks list may show a webhook.site URL. Never show a full key. | desktop | One test API key, revoked after. |
-| [ ] | `images/app/settings-mcp.png` | `integrari/asistenti-ai.mdx` | `/app/settings/ai` | MCP server address with copy button, connection steps and the connected apps list. | desktop | One test connection, if possible. |
+| [ ] | `images/app/settings-api-keys.png` | `integrari/api/autentificare.mdx` | `/app/settings/api` | "API și Webhooks" tab: Webhooks form and list, "Chei API" form and a list with one key (prefix only). Webhooks list may show a webhook.site URL. Never show a full key. | desktop | One test API key, revoked after. |
+| [ ] | `images/app/settings-mcp.png` | `integrari/asistenti-ai.mdx` | `/app/settings/ai` | "Asistenți AI (MCP)": server address with copy button, connection steps, "Aplicațiile conectate" list. | desktop | One test connection, if possible. |
