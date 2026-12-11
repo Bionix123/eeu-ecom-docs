@@ -1,0 +1,71 @@
+---
+title: "Site Startscale"
+description: "Site-ul găzduit de noi, construit din aplicație: unde îl găsești, din ce e făcut și pașii până la lansare."
+icon: "layout-template"
+sidebarTitle: "Despre Site Startscale"
+---
+
+Un **Site Startscale** e un magazin al cărui site îl găzduim noi. Îl construiești din aplicație: aspectul, paginile de produs, paginile legale, meniul și subsolul. Nu plătești hosting, iar formularul de comandă e deja pe fiecare pagină de produs.
+
+## Unde îl găsești
+
+Deschide **Magazine** și alege magazinul. Secțiunile site-ului sunt în grupul **Site**:
+
+| Secțiune | Ce faci | Pagina din documentație |
+| --- | --- | --- |
+| **Aspect** | Logo, font, culori, cookie-uri, catalog | [Aspect](/site/aspect) |
+| **Pagini de produs** | Landing page-urile magazinului | [Editorul paginilor de produs](/site/editor-pagini-produs) |
+| **Pagini statice** | Termeni, confidențialitate, retur, contact | [Pagini statice](/site/pagini-statice) |
+| **Antet & Subsol** | Meniul, subsolul, datele firmei, contactul | [Antet și subsol](/site/antet-si-subsol) |
+| **Categorii** | Gruparea produselor în catalog | [Categorii](/site/categorii) |
+| **Pagina de mulțumire** | Ce vede clientul după comandă | [Pagina de mulțumire](/site/pagina-de-multumire) |
+| **Media** | Imaginile și clipurile site-ului | [Media](/site/media) |
+| **Retururi** | Cererile din formularul de retur | [Retururi](/site/retururi) |
+
+Domeniul se setează din grupul **Configurare** › **Domeniu**. Vezi [Domeniu și DNS](/site/domeniu-si-dns).
+
+<Info>
+Secțiunile grupului **Site** apar doar dacă ai permisiunea Editor site.
+</Info>
+
+## Din ce e făcut site-ul
+
+| Pagina | Adresa | De unde vine |
+| --- | --- | --- |
+| Prima pagină | `/` | Catalogul de produse sau un mesaj de bun venit. Vezi [Aspect](/site/aspect#catalog-și-navigare). |
+| Pagină de produs | `/link-ul-paginii` | Un landing page publicat. |
+| Categorie | `/categories/...` | O categorie, dacă paginile de categorii sunt pornite. |
+| Pagină statică | `/pages/...` | O pagină statică publicată. |
+| Formular de retur | adresa din **Retururi** › **Vezi formularul** | Cererile ajung în **Retururi**. |
+
+## Adresa de test
+
+Site-ul se deschide imediat pe o adresă de test, fără DNS. O vezi în **Domeniu** și pe ecranul de după adăugarea magazinului. Pe adresa de test site-ul nu apare în Google. După ce domeniul merge, adresa de test duce la domeniu.
+
+## Pașii până la lansare
+
+<Steps>
+  <Step title="Aspectul">
+    Încarcă logo-ul și alege culorile din **Aspect**.
+  </Step>
+  <Step title="Datele firmei">
+    Completează datele firmei și contactul din **Antet & Subsol**. Ele completează și paginile legale.
+  </Step>
+  <Step title="Paginile legale">
+    Verifică și publică termenii, confidențialitatea, politica de retur și cookie-urile din **Pagini statice**.
+  </Step>
+  <Step title="Paginile de produs">
+    Construiește și publică landing page-urile.
+  </Step>
+  <Step title="Domeniul">
+    Setează înregistrarea DNS în Cloudflare și apasă **Verifică DNS**.
+  </Step>
+</Steps>
+
+<Tip>
+Construiește și verifică totul pe adresa de test. Setează DNS-ul când ești gata să primești vizitatori.
+</Tip>
+
+## Modificările apar pe site
+
+După salvare, modificările ajung pe site în câteva minute. Dacă nu le vezi, reîncarcă pagina fără cache (Ctrl + Shift + R, pe Mac Cmd + Shift + R).

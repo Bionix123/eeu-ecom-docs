@@ -1,0 +1,113 @@
+---
+title: "Magazine"
+description: "Adaugi și configurezi magazinele: tipul de site, domeniul, seria comenzilor, tracking-ul, ștergerea și limita planului."
+icon: "store"
+---
+
+Un magazin este domeniul pe care vinzi. Are landing page-urile lui, seria lui de comenzi și pixelii lui. Lista e în **Gestionare conținut** › **Magazine** (`/app/stores`).
+
+<Frame caption="Lista de magazine, cu tipul și starea domeniului">
+  <img src="/images/app/stores-list.png" alt="Lista de magazine cu coloanele Magazin, Tip, Domeniu, Landing pages și Comenzi (30 zile)" />
+</Frame>
+
+## Site Startscale sau site propriu
+
+| | Site Startscale | Site propriu |
+| --- | --- | --- |
+| Cine găzduiește site-ul | Noi | Tu (WordPress, Shopify...) |
+| Unde construiești paginile | În aplicație, cu editorul | Pe site-ul tău |
+| Formularul de comandă | E deja pe pagină | Copiezi un cod în pagină |
+| Domeniul | DNS-ul în Cloudflare, o înregistrare `CNAME` | Rămâne unde e |
+
+Un site propriu poate trece mai târziu pe Site Startscale. Invers nu se poate. Detalii despre construirea site-ului în [Site Startscale](/site/despre).
+
+## Lista de magazine
+
+Coloanele: **Magazin**, **Tip**, **Domeniu** (cu starea lui), **Landing pages** și **Comenzi (30 zile)**. Sub domeniu, **Deschide site** deschide site-ul într-un tab nou.
+
+- Caută după domeniu sau ID.
+- Filtrează după **Tip** sau după starea **Domeniu**, de exemplu **Așteaptă DNS-ul clientului**.
+- Schimbă ordinea din **Sortează**.
+- Fila **Șterse** arată magazinele șterse. **Restaurează** le aduce înapoi, cu landing page-urile lor.
+
+Lângă **Adaugă magazin** vezi câte magazine ai folosit din plan. La limită, butonul devine inactiv. Vezi [limita de magazine](/primii-pasi/planuri-si-permisiuni#limita-de-magazine).
+
+## Adaugă un magazin
+
+<Steps>
+  <Step title="Tip de site">
+    Alege **Site Startscale** sau **Site propriu**.
+  </Step>
+  <Step title="Identitate magazin">
+    Scrie domeniul, fără `www` și fără `https://`. Pentru Site Startscale poate fi un domeniu (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`). Sub câmp vezi dacă domeniul poate fi folosit.
+
+    **Seria comenzilor** se completează singură din domeniu. O poți schimba (cel mult 4 caractere).
+  </Step>
+  <Step title="Setări (doar site propriu)">
+    Alege culorile formularului de comandă. La Site Startscale, formularul preia culorile site-ului.
+  </Step>
+  <Step title="Tracking">
+    Opțional. Scrie pixelii și tokenurile Meta și TikTok acum sau mai târziu. Vezi [Tracking](/continut/tracking).
+  </Step>
+</Steps>
+
+Apasă **Adaugă magazinul**. La Site Startscale, ecranul final îți arată **Adresa de test** și înregistrarea DNS de setat. Vezi [Domeniu și DNS](/site/domeniu-si-dns).
+
+<Frame caption="Primul pas al ghidului: tipul de site">
+  <img src="/images/app/store-wizard-type.png" alt="Ghidul Adaugă magazin, pasul Tip de site, cu opțiunile Site Startscale și Site propriu" />
+</Frame>
+
+## Pagina magazinului
+
+Click pe un magazin îi deschide pagina. Secțiunile din stânga:
+
+| Secțiune | Ce faci |
+| --- | --- |
+| **Prezentare** | Pașii rămași (domeniu, primul landing page, publicare), cifrele magazinului și starea tracking-ului. |
+| **Pagini de produs** | Landing page-urile magazinului. |
+| **Domeniu** | Adresa site-ului și, la Site Startscale, înregistrarea DNS. |
+| **Tracking** | Pixelii și tokenurile Meta și TikTok. Vezi [Tracking](/continut/tracking). |
+| **Setări** | Seria comenzilor, culorile formularului, conversia, ștergerea. |
+
+La un Site Startscale apar și secțiunile grupului **Site**: **Aspect**, **Pagini statice**, **Antet & Subsol**, **Categorii**, **Pagina de mulțumire**, **Media** și **Retururi**. Le vezi dacă ai permisiunea Editor site. Vezi [Site Startscale](/site/despre).
+
+<Frame caption="Prezentarea unui Site Startscale">
+  <img src="/images/app/store-overview.png" alt="Secțiunea Prezentare a unui magazin, cu lista Pune site-ul online și cardurile Landing pages, Comenzi și Tracking" />
+</Frame>
+
+## Seria comenzilor
+
+Seria apare în fața numărului fiecărei comenzi trimise la Helpship: `{serie}-COD-{id}`, de exemplu `MGM-COD-144`. Așa recunoști magazinul din care vine comanda. O schimbi din **Setări**.
+
+<Warning>
+Comenzile trimise deja rămân în Helpship cu seria veche. Dacă schimbi seria, ele nu mai pot fi găsite automat la resincronizare. Nu schimba seria unui magazin care a trimis deja comenzi.
+</Warning>
+
+## Culorile formularului (site propriu)
+
+În **Setări** alegi patru culori, cu previzualizare: **Buton**, **Accent (prețuri)**, **Fundal în jurul formularului** și **Card formular (zona cu câmpuri)**. Le scrii ca cod, de exemplu `#BA0202`. Landing page-urile magazinului le folosesc, dacă nu au culorile lor.
+
+La Site Startscale, culorile formularului se aleg din **Aspect**, odată cu culorile site-ului. Vezi [Aspect](/site/aspect#culori).
+
+## Treci pe Site Startscale
+
+La un site propriu, în **Setări** apare cardul **Treci pe Site Startscale**.
+
+1. Apasă **Convertește** și confirmă.
+2. În **Domeniu** vezi înregistrarea DNS. Până nu o setezi, domeniul afișează site-ul tău actual.
+
+Landing page-urile, comenzile și tracking-ul rămân la fel.
+
+<Warning>
+Conversia nu se poate anula.
+</Warning>
+
+## Șterge un magazin
+
+În **Setări** › **Zonă periculoasă** apasă **Șterge magazinul** și scrie domeniul ca să confirmi.
+
+- Se șterg magazinul și landing page-urile lui.
+- La un Site Startscale, domeniul nu mai afișează site-ul.
+- Comenzile rămân.
+
+Îl poți restaura din fila **Șterse**. Restaurarea e refuzată dacă ai atins limita de magazine sau dacă domeniul e folosit acum de alt magazin.

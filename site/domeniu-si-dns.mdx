@@ -1,0 +1,127 @@
+---
+title: "Domeniu și DNS"
+description: "Pui un Site Startscale pe domeniul tău: DNS-ul în Cloudflare, o înregistrare CNAME cu norul gri, verificarea și schimbarea domeniului."
+icon: "globe"
+---
+
+Un Site Startscale se deschide pe domeniul tău după ce setezi o singură înregistrare DNS în Cloudflare. Până atunci merge pe adresa de test.
+
+## Ce domeniu poți folosi
+
+- un domeniu (`magazinul-meu.ro`) sau un subdomeniu (`shop.magazinul-meu.ro`);
+- fără `www` în față și fără `https://`;
+- un domeniu pe care nu îl folosește alt magazin din cont;
+- DNS-ul domeniului trebuie să fie în Cloudflare.
+
+## 1. Mută DNS-ul domeniului în Cloudflare
+
+Faci asta o singură dată pe domeniu. Planul gratuit Cloudflare e suficient. Dacă domeniul e deja în Cloudflare, sari la pasul 2.
+
+<Steps>
+  <Step title="Creează un cont Cloudflare">
+    Intră pe [dash.cloudflare.com/sign-up](https://dash.cloudflare.com/sign-up).
+  </Step>
+  <Step title="Adaugă domeniul">
+    Deschide **Domains** › **Overview** și apasă **Onboard Domain**. Scrie domeniul, alege planul **Free** și confirmă cu **Continue activation**.
+    <Frame>
+      <img src="/images/cloudflare-onboard-domain.png" alt="Butonul Onboard Domain din Cloudflare" />
+    </Frame>
+  </Step>
+  <Step title="Copiază cele două nameservere">
+    La final, Cloudflare îți dă două nameservere.
+    <Frame>
+      <img src="/images/cloudflare-nameservers.png" alt="Cele două nameservere date de Cloudflare" />
+    </Frame>
+  </Step>
+  <Step title="Schimbă nameserverele la furnizorul domeniului">
+    În contul de unde ai cumpărat domeniul, înlocuiește nameserverele cu cele de la Cloudflare. De exemplu, la CyberFolks: **Domenii** › ⚙️ lângă domeniu › **Nameservere** › **Modificare nameservere**.
+    <Frame>
+      <img src="/images/cyberfolks-nameservers-config.png" alt="Schimbarea nameserverelor în contul CyberFolks" />
+    </Frame>
+  </Step>
+</Steps>
+
+<Info>
+Schimbarea nameserverelor durează de la câteva minute la 24 de ore. Cloudflare îți trimite un email când domeniul e activ.
+</Info>
+
+## 2. Adaugă înregistrarea DNS
+
+În aplicație, deschide magazinul › **Domeniu**. Caseta **Înregistrare DNS** arată valorile de copiat:
+
+| Tip | Nume | Valoare |
+| --- | --- | --- |
+| `CNAME` | `@` pentru domeniu, sau partea din față pentru un subdomeniu (de exemplu `shop`) | `shops.eeu-ecom.app` |
+
+<Steps>
+  <Step title="Deschide DNS-ul în Cloudflare">
+    Alege domeniul și deschide **DNS** › **Records** › **Add record**.
+  </Step>
+  <Step title="Completează">
+    **Type** `CNAME`, apoi **Name** și **Target** copiate din aplicație.
+  </Step>
+  <Step title="Oprește proxy-ul">
+    Pune **Proxy status** pe oprit („DNS only”, norul gri), apoi apasă **Save**.
+  </Step>
+  <Step title="Verifică">
+    Întoarce-te în aplicație și apasă **Verifică DNS**.
+  </Step>
+</Steps>
+
+<Frame caption="Secțiunea Domeniu, cu înregistrarea de copiat">
+  <img src="/images/app/store-domain-dns.png" alt="Secțiunea Domeniu a unui magazin, cu adresa de test și caseta Înregistrare DNS" />
+</Frame>
+
+<Warning>
+Cloudflare pornește proxy-ul implicit (norul portocaliu). Cu norul portocaliu nu putem verifica înregistrarea, iar setările contului tău Cloudflare pot opri site-ul. Lasă mereu norul gri, și după ce domeniul merge.
+</Warning>
+
+## Rezultatul verificării
+
+Sub valoare apare unul din mesajele:
+
+- **Setat corect**: înregistrarea e bună.
+- **Nu e setat încă**: înregistrarea lipsește sau nu s-a propagat. Așteaptă și verifică din nou.
+- **Acum indică spre ...**: înregistrarea are altă valoare. Corecteaz-o.
+- Domeniul răspunde prin Cloudflare: proxy-ul e pornit sau o înregistrare `*` preia domeniul. Pune norul gri.
+
+Schimbările DNS pot dura de la câteva minute la câteva ore. Domeniul se verifică din nou automat când deschizi secțiunea.
+
+## Stările domeniului
+
+| Stare | Ce faci |
+| --- | --- |
+| **Domeniu activ** | Nimic. Domeniul afișează site-ul. |
+| **Așteaptă DNS-ul clientului** | Adaugi înregistrarea în Cloudflare și apeși **Verifică DNS**. |
+| **Eroare la activare** | Apeși **Reîncearcă**. Dacă eroarea rămâne, scrie-ne. |
+| **Fără domeniu** | Adaugi domeniul și verifici DNS-ul. |
+
+## Schimbă domeniul
+
+Scrie noul domeniu în **Domeniu** și apasă **Salvează**. Dacă site-ul merge deja, se deschide fereastra **Muți site-ul pe ...?**:
+
+- dacă noul domeniu indică deja spre Startscale, apasă **Mută site-ul**. Site-ul se deschide pe el în câteva minute, cât se emite certificatul SSL;
+- dacă nu, adaugă întâi înregistrarea în Cloudflare și apasă **Verifică din nou**.
+
+Adresa de test rămâne aceeași.
+
+<Warning>
+După mutare, vechiul domeniu nu mai deschide site-ul. Ca linkurile vechi să meargă, fă în Cloudflare o regulă de redirect de pe vechiul domeniu spre cel nou.
+</Warning>
+
+## Probleme frecvente
+
+<AccordionGroup>
+  <Accordion title="Am scris domeniul cu www">
+    Domeniul se scrie fără `www`. Folosește `magazinul-meu.ro` sau un subdomeniu precum `shop.magazinul-meu.ro`.
+  </Accordion>
+  <Accordion title="Verificarea spune că domeniul răspunde prin Cloudflare">
+    Proxy-ul e pornit (norul portocaliu) sau ai o înregistrare `*` care preia domeniul. Pune înregistrarea `CNAME` pe „DNS only”.
+  </Accordion>
+  <Accordion title="Am setat înregistrarea, dar site-ul nu se deschide">
+    Așteaptă câteva minute după **Setat corect**, cât se emite certificatul SSL. Dacă starea e **Eroare la activare**, apasă **Reîncearcă**.
+  </Accordion>
+  <Accordion title="Domeniul e la alt furnizor de DNS">
+    Mută DNS-ul în Cloudflare (pasul 1). Înregistrarea pe `@` merge doar în Cloudflare.
+  </Accordion>
+</AccordionGroup>

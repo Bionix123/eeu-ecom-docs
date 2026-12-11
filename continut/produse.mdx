@@ -1,0 +1,93 @@
+---
+title: "Produse"
+description: "Produsele și variantele lor: SKU-uri, stocul din Helpship, prețul unitar, cota de TVA și statusul."
+icon: "package"
+---
+
+Un produs este ce vinzi. Variantele lui sunt culorile, mărimile sau modelele, fiecare cu SKU-ul și stocul ei. Lista e în **Gestionare conținut** › **Produse** (`/app/products`).
+
+## Statusul produsului
+
+| Status | Ce înseamnă |
+| --- | --- |
+| **Activ** | Se vinde constant. Comenzile pleacă la depozit. |
+| **În testare** | Îl testezi cu reclame, înainte să ai stoc. Comenzile primesc statusul **Test** și nu pleacă la depozit. Stocul nu se numără. |
+| **Stoc rămas** | Vinzi ce a mai rămas din stoc. |
+| **Pe pauză** | Nu se mai vinde. Nu poate fi pus în pachete noi, iar comenzile primesc statusul **Test**. |
+
+<Tip>
+Când primești marfa pentru un produs testat, treci-l pe **Activ**. Apoi trimite la depozit comenzile lui de test din [Comenzi](/operatiuni/comenzi#comenzile-de-test).
+</Tip>
+
+## Lista
+
+Coloanele: **Produs**, **Variante**, **Stoc**, **Preț unitar**, **Valoare inventar** și **Status**. Pe <Badge color="orange">Gold Plus</Badge> apar și **Cerere / zi** și **Zile rămase**, cu alertele **Fără stoc**, **De comandat** și **Pe terminate**.
+
+- Filtrul **Status** pornește pe **Activ**.
+- Caută după nume, SKU sau ID.
+- Selectează mai multe produse ca să schimbi deodată **Schimbă statusul** sau **Schimbă cota TVA**.
+
+Deasupra listei vezi **Valoarea inventarului**: stoc × preț unitar, fără TVA, doar pentru produsele active și cu stoc rămas. Produsele cu stoc fără preț unitar nu sunt incluse, iar numărul lor apare separat.
+
+<Frame caption="Lista de produse, cu valoarea inventarului deasupra">
+  <img src="/images/app/products-list.png" alt="Lista Produse cu filtrul Status pe Activ, coloanele de stoc și cardul Valoarea inventarului" />
+</Frame>
+
+## Stocul
+
+Stocul vine doar din Helpship. Nu se editează de mână.
+
+- Se actualizează automat.
+- **Sincronizează stocul** îl aduce imediat din Helpship, pentru toate produsele.
+
+## Adaugă un produs
+
+<Steps>
+  <Step title="Produs">
+    Scrie numele și alege statusul: **În testare** dacă îl testezi cu reclame, **Activ** dacă îl vinzi deja.
+  </Step>
+  <Step title="Prima variantă">
+    - **Imagine**: apare în formular și în pachete.
+    - **Variantă**: numele, de exemplu „Negru” sau „Mărimea M”.
+    - **SKU**: codul din depozit, cu litere mari, cifre și cratime (de exemplu `LAMPA-ROSU`). Trebuie să fie identic cu cel din Helpship și unic.
+    - **Serviciu**: bifează pentru ce nu are stoc fizic (montaj, garanție extinsă).
+    - **Dimensiuni și greutate** pentru o bucată, opțional.
+  </Step>
+</Steps>
+
+Apasă **Adaugă produsul**. Apoi adaugi alte variante și creezi landing page-ul.
+
+## Pagina produsului
+
+| Secțiune | Ce găsești |
+| --- | --- |
+| **Prezentare** | Imaginile, stocul pe variante, valoarea stocului, landing page-urile care îl folosesc și statisticile produsului. |
+| **Variante** | Tabelul variantelor, cu stoc și prognoză. Click pe o variantă o deschide pentru editare. |
+| **Setări** | **Nume**, **Status**, **Cotă TVA**, **Preț unitar**, ștergerea. |
+
+<Frame caption="Variantele unui produs">
+  <img src="/images/app/product-variants.png" alt="Secțiunea Variante a unui produs, cu stocul, cererea pe zi și zilele rămase pentru fiecare SKU" />
+</Frame>
+
+### Prețul unitar și TVA-ul
+
+- **Preț unitar**: prețul de achiziție al unei bucăți, fără TVA.
+- **Cotă TVA**: cota produsului.
+
+Amândouă intră în valoarea stocului și în rapoartele de profit. Fără ele, profitul nu e corect.
+
+### Statisticile produsului
+
+<Badge color="orange">Gold Plus</Badge>
+
+În **Prezentare** vezi vânzările pe perioada aleasă, cererea pe variante și rata de retur a produsului, cu comenzile încă pe drum afișate separat.
+
+### Meta Content ID
+
+Fiecare variantă are un **Meta Content ID**, folosit în evenimentele trimise către Meta. Se generează automat și nu se schimbă când modifici SKU-ul. Îl copiezi din tabel, ca să-l folosești în catalogul Meta.
+
+## Șterge un produs
+
+În **Setări** apasă **Șterge produsul**. Produsul și variantele lui se mută la **Șterse**, de unde le restaurezi. Landing page-urile care îl folosesc nu se modifică.
+
+O variantă ștearsă nu mai poate fi aleasă în formulare și pachete. O restaurezi din **Variante**.

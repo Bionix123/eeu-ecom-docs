@@ -1,0 +1,64 @@
+---
+title: "Reguli de atașare"
+description: "Adaugi automat un produs gratuit în comenzile care îndeplinesc o condiție: cadou la 2 bucăți, mostră la orice comandă, oferte 2+1."
+icon: "gift"
+---
+
+<Badge color="gray">Silver</Badge>
+
+O regulă de atașare adaugă singură un produs gratuit în comenzile noi care îndeplinesc o condiție. Produsul apare în comandă cu preț 0 și pleacă în colet. Lista e în **Gestionare conținut** › **Reguli de atașare** (`/app/attachment-rules`).
+
+Exemple:
+
+- la 2 lămpi, clientul primește gratuit un încărcător;
+- o mostră la orice comandă;
+- 2+1 gratis: cadoul e același produs cu cel comandat.
+
+## Lista
+
+Fiecare regulă apare ca o propoziție: „Dacă comanda are ... atunci primește gratuit ...”, cu landing page-urile și perioada ei. Comutatorul din dreapta o oprește sau o pornește.
+
+Filele: **Toate**, **Active**, **Programate**, **Expirate**, **Oprite**.
+
+## Creează o regulă
+
+Apasă **Regulă nouă**. Regula are patru pași:
+
+<Steps>
+  <Step title="1. Când se aplică">
+    Alege produsele din comandă care aduc cadoul. Cu mai multe produse, alegi **Oricare dintre ele** sau **Toate**. Setează câte bucăți (**Minim**, **Maxim**). Bucățile se numără pe fiecare produs, nu adunate.
+
+    **Numără și produsele luate din upsell-uri**: oprit, contează doar oferta principală a formularului.
+  </Step>
+  <Step title="2. Ce primește clientul">
+    **Produs gratuit** și **Bucăți**. Vezi stocul produsului ales.
+  </Step>
+  <Step title="3. Unde se aplică">
+    **Pe toate landing page-urile** (inclusiv cele create de acum înainte) sau **Doar pe anumite landing page-uri**.
+  </Step>
+  <Step title="4. Perioadă și stare">
+    **Începe pe** și **Se termină pe** (opționale; datele includ toată ziua) și comutatorul **Regula e pornită**.
+  </Step>
+</Steps>
+
+În dreapta vezi efectul regulii pe ofertele unui landing page. La **Testează o comandă** compui o comandă și vezi dacă primește cadoul.
+
+<Frame caption="Editorul unei reguli, cu efectul pe oferte în dreapta">
+  <img src="/images/app/attachment-rule-editor.png" alt="Editorul Regulă nouă cu cei patru pași în stânga și testul unei comenzi în dreapta" />
+</Frame>
+
+Apasă **Creează regula**.
+
+<Warning>
+Dacă produsul gratuit nu are stoc, comenzile îl primesc oricum. Verifică stocul înainte să pornești regula.
+</Warning>
+
+## Din pagina unui landing page
+
+Secțiunea **Reguli de atașare** a unui landing page arată ce primește clientul la fiecare ofertă și regulile care acoperă pagina. **Regulă pentru această pagină** creează o regulă cu produsul paginii deja ales.
+
+## Oprește sau șterge
+
+- Ca să faci o pauză, oprește regula din comutator. O pornești înapoi oricând.
+- **Șterge** o scoate definitiv. Comenzile deja create rămân cum sunt.
+- **Duplică** face o copie, de exemplu pentru o altă perioadă.

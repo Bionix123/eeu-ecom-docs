@@ -1,0 +1,65 @@
+---
+title: "Tracking"
+description: "Pixelii și tokenurile Meta și TikTok: pe magazin sau pe landing page, din browser și de pe server."
+icon: "radar"
+---
+
+Tracking-ul trimite vizitele și comenzile către Meta și TikTok, ca reclamele să știe ce vând. Îl setezi o dată pe magazin, iar landing page-urile îl preiau. Un landing page poate avea pixelii lui.
+
+Merge la fel pe Site Startscale și pe site propriu, pe toate planurile.
+
+## Unde îl setezi
+
+<Tabs>
+  <Tab title="Pe magazin">
+    **Magazine** › magazinul › **Tracking**:
+    - **ID Pixel Meta** și **Token Conversions API**;
+    - **ID Pixel TikTok** și **Token Events API**;
+    - comutatoarele **Din browser** și **De pe server (Conversions API și Events API)**.
+  </Tab>
+  <Tab title="Pe landing page">
+    **Landing pages** › pagina › **Tracking**. Un câmp gol folosește valoarea magazinului.
+
+    La **Opțiuni avansate**, **Nume eveniment personalizat** adaugă un nume la evenimentele trimise către Meta. De exemplu, `LampaSolara` trimite `PurchaseLampaSolara`.
+  </Tab>
+</Tabs>
+
+Tokenurile le generezi în Events Manager (Meta), respectiv TikTok Events Manager, la setările pixelului.
+
+## Din browser sau de pe server
+
+| Comutator | Ce face |
+| --- | --- |
+| **Din browser** | Pune automat pixelul Meta și TikTok pe pagini. Poate fi blocat de ad-blockere. |
+| **De pe server** | Trimite comenzile direct la Meta și TikTok, chiar dacă vizitatorul blochează reclamele. Are nevoie de token. |
+
+Evenimentele de pe server pleacă doar dacă **De pe server** e pornit și pe magazin, și pe landing page. Fiecare platformă primește de pe server doar vizitatorii veniți din reclamele ei.
+
+<Tip>
+Folosește ambele. Platforma primește mai multe date despre client, iar raportarea e mai precisă. Fiecare comandă se numără o singură dată.
+</Tip>
+
+## Ce se trimite
+
+- **Vizualizare** (ViewContent): vizitatorul deschide landing page-ul.
+- **Checkout început** (InitiateCheckout): vizitatorul începe formularul.
+- **Comandă** (Purchase): pleacă la circa 6 minute după comandă, ca să includă și upsell-urile de după comandă.
+
+Comenzile confirmate dintr-un parțial trimit și ele un Purchase către platforma de unde a venit vizitatorul. Opțiunea se poate opri din [Setări](/setari/general#comenzi).
+
+## Tokenurile se pot doar scrie
+
+După salvare, un token nu mai e afișat. În câmp vezi doar **Setat**. Apasă **Înlocuiește** ca să scrii altul sau **Șterge** ca să-l scoți la salvare.
+
+<Warning>
+Tokenurile sunt date sensibile. Nu le trimite pe chat sau pe email.
+</Warning>
+
+## Bannerul de cookie-uri
+
+Pe un Site Startscale, cu bannerul de cookie-uri pornit, pixelii din browser se încarcă doar după ce vizitatorul acceptă. Trimiterea de pe server nu e afectată. Vezi [Aspect](/site/aspect#cookie-uri).
+
+## Verifică
+
+- Folosește extensiile Meta Pixel Helper și TikTok Pixel Helper în browser.
+- Plasează o comandă de test și urmărește evenimentele în Events Manager.
