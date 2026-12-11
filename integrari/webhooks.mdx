@@ -4,22 +4,22 @@ description: "Trimiți automat evenimentele comenzilor și parțialelor către a
 icon: "webhook"
 ---
 
-{/* TODO: final pass after Settings move from iframe to React (webhook form labels in Settings > API). */}
-
 <Badge color="yellow">Gold</Badge>
 
 Un webhook trimite automat o cerere `POST` către adresa ta când se întâmplă ceva cu o comandă sau un parțial. Așa conectezi Startscale la Zapier, Make, un serviciu de SMS sau alt CRM.
 
 ## Adaugă un webhook
 
-1. Deschide **Setări** › **API**.
-2. La webhook-uri, scrie adresa (URL) care primește cererea.
-3. Alege evenimentul.
-4. Salvează.
+1. Deschide **Setări** › **API și Webhooks** (`/app/settings/api`).
+2. La **Webhooks**, scrie **Adresa (URL)** care primește cererea.
+3. Alege **Eveniment**.
+4. Apasă **Adaugă webhook**.
 
 Fiecare webhook trimite un singur eveniment. Pentru mai multe evenimente adaugă mai multe webhook-uri, chiar cu aceeași adresă.
 
-Webhook-urile nu se editează. Ca să schimbi adresa sau evenimentul, șterge webhook-ul și adaugă altul.
+Webhook-urile nu se editează. Ca să schimbi adresa sau evenimentul, apasă **Șterge**, confirmă cu **Șterge webhook-ul** și adaugă altul.
+
+Lista o vede cine are permisiunea de webhook-uri. Adăugarea și ștergerea cer permisiunile lor separate.
 
 <Note>
 Adresa trebuie să fie publică. Adresele interne (de exemplu `127.0.0.1` sau `10.0.0.5`) și adresa contului tău sunt refuzate.

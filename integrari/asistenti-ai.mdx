@@ -4,8 +4,6 @@ description: "Conectezi Claude, ChatGPT sau Codex la contul tău și lucrezi în
 icon: "sparkles"
 ---
 
-{/* TODO: final pass after Settings move from iframe to React (labels in Settings > Asistenți AI). */}
-
 Poți conecta **Claude**, **ChatGPT** sau **Codex** la contul tău Startscale. Apoi îi ceri în limbaj natural: „arată-mi comenzile în așteptare de azi”, „adaugă o recenzie cu poza asta”, „fă raportul pe Oferte LP”.
 
 Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care asistenții AI folosesc aplicații externe.
@@ -15,7 +13,7 @@ Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care a
 - Te autentifici cu utilizatorul tău Startscale. Asistentul lucrează în numele tău.
 - Vede și face doar ce îți permit rolul, permisiunile și planul, exact ca în aplicație.
 - Acțiunile lui au aceleași reguli ca butoanele din aplicație, inclusiv trimiterea la Helpship.
-- Fiecare acțiune a asistentului e salvată în **Activitatea AI**.
+- Fiecare acțiune a asistentului e salvată în **Activitate AI**.
 - Nu ai nevoie de o cheie API. Parola ta nu ajunge niciodată la asistent.
 
 ## Disponibilitate
@@ -26,7 +24,7 @@ Conectarea se face prin **MCP** (Model Context Protocol), standardul prin care a
 
 ## Conectare
 
-Datele de conectare sunt în **Setări** › **Asistenți AI**: adresa serverului MCP (de exemplu `https://numele-tau.eeu-ecom.app/mcp`), numele recomandat al conectorului și pașii pentru fiecare asistent.
+Datele de conectare sunt în **Setări** › **Asistenți AI** (`/app/settings/ai`): **Adresa serverului MCP** (de exemplu `https://numele-tau.eeu-ecom.app/mcp`), cu buton de copiere, numele recomandat al conectorului și pașii pentru fiecare asistent. **Instrucțiuni complete** deschide ghidul detaliat.
 
 <Frame caption="Setări, secțiunea Asistenți AI">
   <img src="/images/app/settings-mcp.png" alt="Secțiunea Asistenți AI din Setări cu adresa serverului MCP, pașii de conectare și aplicațiile conectate" />
@@ -153,8 +151,8 @@ Fișiere acceptate: JPG, PNG, WEBP și GIF (recenzii și upsell-uri), MP4 (doar 
 
 În **Setări** › **Asistenți AI**:
 
-- **Aplicațiile conectate**: fiecare asistent autorizat, cu **Deconectează**, care oprește imediat accesul;
-- **Activitatea AI**: acțiunile din ultimele 30 de zile (utilizator, aplicație, acțiune, rezultat, durată), cu filtre după utilizator, acțiune, perioadă și erori.
+- **Aplicațiile conectate**: fiecare asistent autorizat (aplicație, utilizator, când s-a conectat, ultima folosire), cu **Deconectează**, care oprește imediat accesul;
+- **Activitate AI**: acțiunile din ultimele 30 de zile (data, utilizator, aplicație, acțiune, rezultat), cu filtrele **Toți utilizatorii**, **Toate acțiunile**, **De la** / **Până la** și **Doar erori**. Apasă pe un rând ca să vezi argumentele, durata și IP-ul.
 
 Fără permisiunea de auditare, vezi doar aplicațiile și activitatea ta.
 
