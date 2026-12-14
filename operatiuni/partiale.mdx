@@ -24,6 +24,13 @@ Un parțial apare când un client începe formularul de comandă și nu îl trim
 
 La **Status / dată** vezi și cine s-a ocupat de parțial („De: nume”).
 
+Culorile statusurilor: galben **În așteptare** (de sunat), albastru **Mai târziu**, verde **Acceptat**, roșu **Refuzat**, **Nerăspuns** și **Duplicat**, gri **Test**.
+
+## Semnele din listă
+
+- **Numele clientului cu roșu**: telefonul are deja comenzi. Ține mouse-ul pe nume ca să vezi „Clientul are deja comenzi: verifică dacă e un duplicat.” Click pe nume deschide fișa clientului, cu comenzile lui.
+- **Adresa**: coloana **Adresă** arată **Județ**, **Localitate**, **Stradă** și, dacă există, **Număr** și **Cod poștal**. Dacă lipsește județul, localitatea sau strada, eticheta e roșie și în loc de valoare apare „?”. Așa vezi o adresă incompletă înainte să deschizi parțialul.
+
 ## Coada de apeluri
 
 1. Filtrează **Status** › **În așteptare**.
@@ -54,6 +61,12 @@ Caută după `#id`, nume sau telefon. Filtrele: **Status**, **Landing page**, **
 
 Comanda creată intră în [Comenzi](/operatiuni/comenzi), iar parțialul devine **Acceptat**.
 
+Dacă nu confirmi, notezi rezultatul direct din fereastră: în stânga jos ai **Refuză**, **Nerăspuns**, **Duplicat** și **Mai târziu**. Fiecare cere confirmare, ca în bara de jos a listei, iar după ea fereastra se închide. Vezi doar butoanele pentru care ai permisiune și plan.
+
+Fereastra nu are buton **Anulează**. O închizi cu X, cu <kbd>Esc</kbd> sau cu un click în afara ei.
+
+În avertismente, **Vezi** deschide într-un tab nou istoricul comenzilor clientului.
+
 <Frame caption="Fereastra de confirmare a unui parțial">
   <img src="/images/app/partial-confirm-dialog.png" alt="Fereastra Confirmă parțialul cu datele clientului, oferta landing page-ului, alegerea produsului și adresa" />
 </Frame>
@@ -64,7 +77,7 @@ Un parțial mai nou de 10 minute nu se poate confirma: clientul poate fi încă 
 
 ## Notează rezultatul
 
-Selectează parțialele și alege acțiunea din bara de jos:
+Selectează parțialele și alege acțiunea din bara de jos. Pentru un singur parțial, **Mai târziu**, **Nerăspuns**, **Duplicat** și **Refuză** sunt și în meniul **…** din dreapta rândului.
 
 | Acțiune | Când o folosești |
 | --- | --- |
