@@ -25,6 +25,7 @@
               "index",
               "primii-pasi/prima-configurare",
               "primii-pasi/contul-tau",
+              "primii-pasi/cautare",
               "primii-pasi/planuri-si-permisiuni",
               "primii-pasi/terminologie"
             ]
@@ -47,6 +48,7 @@
               "continut/upsell-uri-si-recenzii",
               "continut/tracking",
               "continut/produse",
+              "analitica/inventar-produse",
               "continut/pachete",
               "continut/reguli-de-atasare"
             ]
@@ -75,9 +77,10 @@
               "operatiuni/confirmarea-comenzilor",
               "operatiuni/statusuri-comenzi",
               "operatiuni/partiale",
+              "operatiuni/clienti",
+              "operatiuni/cereri-retur",
               "operatiuni/apeluri-inbound",
               "operatiuni/recuperari-comenzi",
-              "operatiuni/clienti",
               "operatiuni/conturi-de-ads"
             ]
           },
@@ -87,12 +90,11 @@
             "pages": [
               "analitica/despre-statistici",
               "analitica/statistici-comenzi",
+              "analitica/statistici-retururi",
               "analitica/oferte-lp",
               "analitica/analiza-afacere",
               "analitica/performanta-vanzari",
-              "analitica/raport-venituri",
-              "analitica/statistici-retururi",
-              "analitica/inventar-produse"
+              "analitica/raport-venituri"
             ]
           },
           {
@@ -427,7 +429,7 @@
     },
     {
       "source": "/cms/admin-cereri-retur",
-      "destination": "/site/retururi"
+      "destination": "/operatiuni/cereri-retur"
     },
     {
       "source": "/cms/mutare-din-cms-vechi",
