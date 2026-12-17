@@ -83,7 +83,7 @@ Selectează comenzile, apoi alege acțiunea din bara de jos. Fiecare cere confir
 | Acțiune | Ce face |
 | --- | --- |
 | **Exportă CSV** | Descarcă toată lista filtrată. |
-| **Schimbă statusul** | Schimbă statusul doar în Startscale, nu și în Helpship. Comenzile netrimise sau oprite își păstrează statusul. |
+| **Schimbă statusul** | Schimbă statusul doar în Startscale, nu și în Helpship. Comenzile netrimise sau oprite își păstrează statusul. **Test** se poate alege doar pentru comenzile care n-au ajuns în Helpship (de exemplu anulate înainte de trimitere sau cu post-achiziția neconfirmată). |
 | **Notă** | Înlocuiește nota internă. <Badge color="gray">Silver</Badge> |
 | **Oprește** | Pune comanda pe pauză. Una confirmată se oprește și în Helpship, cât timp acolo e încă în așteptare. |
 | **Deblochează** | Scoate comanda de pe pauză. Fără cod poștal sau număr de stradă, revine în așteptare. |
@@ -121,6 +121,12 @@ Când adaugi sau schimbi un produs, lista de variante are doar produsele **Activ
 Pe comenzile din apeluri apare și **Apelul cu agentul AI**, cu înregistrarea. Pe comenzile cu livrări GLS eșuate apare **Recuperări GLS**.
 
 Acțiunile din antet apar doar unde au sens: **Oprește** pe comenzile în așteptare sau confirmate, **Deblochează** pe cele oprite, **Sincronizează** pe cele trimise.
+
+### Refă o comandă anulată
+
+Pe o comandă anulată care a fost în Helpship, meniul din antet are **Refă într-o comandă nouă**. Se creează o comandă nouă cu același client, aceeași adresă și aceleași produse, care pleacă la Helpship. Comanda anulată rămâne anulată, iar notele le leagă: pe cea veche scrie „Duplicate in a new order: #ID”, pe cea nouă „Duplicate of order: #ID”. Ai nevoie de permisiunea **Reîncearcă trimiterea**.
+
+O comandă anulată înainte să ajungă în Helpship nu are nevoie de asta: o trimiți cu **Reîncearcă trimiterea**.
 
 <Frame caption="Fișa unei comenzi">
   <img src="/images/app/order-detail.png" alt="Fișa comenzii cu antetul, cardurile Produse, Client, Adresă de livrare, Livrare și Detalii" />
