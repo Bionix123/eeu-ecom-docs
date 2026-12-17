@@ -1,0 +1,140 @@
+---
+title: "Landing pages"
+description: "Pagina unui produs, cu oferta și formularul de comandă: cum o creezi, cum setezi prețurile și formularul, cum o publici, duplici sau ștergi."
+icon: "layout-template"
+---
+
+Un landing page vinde un produs. Are oferta (prețurile pentru una, două și trei bucăți), formularul de comandă, recenziile și upsell-urile. Lista e în **Gestionare conținut** › **Landing pages** (`/app/landing-pages`).
+
+## Lista
+
+Coloanele: **Landing page**, **Magazin**, **Preț**, **Status**, **Comenzi** și **Modificat**.
+
+- Caută după nume, link, produs sau ID.
+- Filtrează după **Magazin**, **Tip**, **Status** (**Publicat** / **Ciornă**), **Unde apare** și **Produs**.
+- Fila **Șterse** arată paginile șterse, cu **Restaurează**.
+
+Meniul **…** al fiecărui rând are: **Deschide**, **Construiește pagina** (Site Startscale), **Vezi pagina live**, **Copiază linkul paginii**, **Copiază linkul formularului** și **Duplică**.
+
+<Frame caption="Lista de landing pages filtrată pe un magazin">
+  <img src="/images/app/landing-pages-list.png" alt="Lista Landing pages cu filtrul Magazin activ și meniul unui rând deschis" />
+</Frame>
+
+## Adaugă un landing page
+
+Apasă **Adaugă landing page**. Dacă lista e filtrată pe un magazin, el e deja ales.
+
+<Steps>
+  <Step title="Magazin">
+    Pagina va fi pe domeniul acestui magazin.
+  </Step>
+  <Step title="Produs">
+    Produsul vândut, pentru rapoarte și stoc. Un produs pe pauză nu se poate vinde.
+  </Step>
+  <Step title="Nume și link">
+    **Numele** e doar pentru tine (apare în listă și în rapoarte). **Linkul** îl văd clienții: scurt, fără diacritice, de exemplu `lampa-solara`.
+  </Step>
+  <Step title="Ofertă">
+    Prețurile totale pentru **O bucată**, **Două bucăți**, **Trei bucăți**, plus **Preț tăiat** și **Livrare**.
+  </Step>
+  <Step title="Formular">
+    Varianta preselectată și dacă produsul are variante de ales. Restul îl schimbi oricând.
+  </Step>
+</Steps>
+
+După **Adaugă landing page-ul**: la Site Startscale construiești pagina, la site propriu copiezi codul formularului.
+
+## Secțiunile unui landing page
+
+| Secțiune | Ce faci |
+| --- | --- |
+| **Conținut** | Doar Site Startscale: deschide editorul paginii. Vezi [Editorul paginilor de produs](/site/editor-pagini-produs). |
+| **Prezentare** | Linkul paginii, cifrele (comenzi, ultima comandă) și **Pași următori**. |
+| **Ofertă** | Prețurile, prețul tăiat, livrarea, multiplicatorul. |
+| **Formular de comandă** | Ce se comandă, variantele, câmpurile, butonul, culorile. |
+| **Upsell-uri** | Produse în plus, în formular sau după comandă. <Badge color="yellow">Gold</Badge> |
+| **Reguli de atașare** | Cadourile adăugate automat pe această pagină. <Badge color="gray">Silver</Badge> |
+| **Recenzii** | Comentariile în stil Facebook de lângă formular. |
+| **Tracking** | Pixelii proprii ai paginii. Vezi [Tracking](/continut/tracking). |
+| **Cheltuieli reclame** | Cheltuielile paginii, pe conturi și zile. <Badge color="orange">Gold Plus</Badge> |
+| **Cod pentru site** | Doar site propriu: codurile de pus pe site. |
+| **Setări** | Numele, linkul, magazinul, duplicarea și ștergerea. |
+
+Upsell-urile și recenziile sunt explicate în [Upsell-uri și recenzii](/continut/upsell-uri-si-recenzii).
+
+## Oferta
+
+<Frame caption="Secțiunea Ofertă, cu previzualizarea Ce vede clientul">
+  <img src="/images/app/landing-page-offer.png" alt="Secțiunea Ofertă cu cele trei prețuri, prețul tăiat, livrarea și previzualizarea" />
+</Frame>
+
+- **O bucată**, **Două bucăți**, **Trei bucăți**: scrie prețul total, nu pe bucată.
+- **Preț tăiat**: prețul unei bucăți dinainte de reducere. Dacă e egal cu prețul unei bucăți sau mai mic, prețul tăiat și etichetele de reducere nu apar.
+- **Livrare**: cât plătește clientul pentru livrare. `0` înseamnă livrare gratuită.
+- **Multiplicator ofertă**: înmulțește bucățile trimise. La 2, „O bucată” trimite 2 bucăți, iar „Două bucăți” trimite 4 (oferte 1+1). Lasă 1 pentru ofertele obișnuite.
+
+În dreapta, **Ce vede clientul** îți arată prețul pe bucată și reducerea fiecărui pachet. **Calculează prețul** deschide [Calculator preț](/acasa/calculator-pret).
+
+<Warning>
+Prin lege, prețul tăiat trebuie să fie cel mai mic preț la care ai vândut produsul în ultimele 30 de zile dinaintea reducerii.
+</Warning>
+
+## Formularul de comandă
+
+- **Varianta preselectată**: ce primește clientul dacă nu alege altceva.
+- **Produsul are variante**: clientul alege culoarea sau mărimea. Fiecare variantă are un nume afișat de cel mult 20 de caractere.
+- **Textele pachetelor** și **Etichete pe pachete**, de exemplu „Cel mai vândut”.
+- **Câmpuri în plus**: **Email**, **Cod poștal** și **Notă de la client**, fiecare **Ascuns**, **Opțional** sau **Obligatoriu**. Numele, telefonul și adresa sunt mereu cerute.
+- **Textul butonului** de comandă.
+- **Aspect**: versiunea formularului și culorile. La site propriu, tot aici setezi **Pagina de mulțumire**, unde ajunge clientul după comandă.
+
+## Publicarea (Site Startscale)
+
+O pagină nouă e **Ciornă**. Din butonul de stare din antet alegi **Publică pagina** sau **Treci pagina în ciornă**, plus **Unde apare**:
+
+| Opțiune | Unde apare pagina |
+| --- | --- |
+| **În catalog** | În lista de produse a magazinului. |
+| **Doar cu link** | Nicăieri în site. Ajungi la ea din reclame sau cu linkul. |
+| **Doar în categorie** | Doar pe pagina categoriei ei. |
+
+O pagină fără conținut nu se poate publica. Construiește-o întâi.
+
+## Formularul pe site propriu
+
+Secțiunea **Cod pentru site** are codurile de pus pe site, în ordine. Le lipești ca bloc HTML (WordPress), secțiune „Custom Liquid” (Shopify) sau direct în pagină.
+
+| Cod | Unde îl pui |
+| --- | --- |
+| **Formularul de comandă** | Pe pagina produsului, unde vrei formularul. |
+| **Widgetul de recenzii** | Pe pagina produsului, de obicei sub formular. |
+| **Upsell-ul de după comandă** | Pe pagina de mulțumire. |
+
+Poți folosi și linkul formularului, care deschide formularul direct.
+
+<Frame caption="Codurile de pus pe site propriu">
+  <img src="/images/app/landing-page-embed.png" alt="Secțiunea Cod pentru site cu codurile formularului, al widgetului de recenzii și al upsell-ului de după comandă" />
+</Frame>
+
+## Duplică un landing page
+
+Din meniul rândului sau din **Setări** apasă **Duplică**. Copia are aceeași ofertă, același formular și același tracking, cu alt nume și alt link. Bifează **Copiază și recenziile** și **Copiază și upsell-urile active** dacă le vrei. La Site Startscale, conținutul se copiază ca ciornă.
+
+<Tip>
+Duplicarea e cea mai rapidă cale să testezi alte prețuri sau o ofertă 1+1. Comenzile și cheltuielile nu se copiază, deci testul pornește de la zero.
+</Tip>
+
+## Schimbă linkul sau magazinul
+
+În **Setări**:
+
+- schimbarea **Linkului** mută pagina la o adresă nouă, iar linkul vechi din reclame nu mai merge;
+- mutarea pe alt magazin (doar între site-uri proprii) schimbă linkul și codul formularului.
+
+## Șterge un landing page
+
+În **Setări** apasă **Șterge landing page-ul**. Pagina dispare de pe site. O restaurezi din **Landing pages** › **Șterse**.
+
+<Note>
+O pagină care are comenzi nu se poate șterge. Ca să nu mai primească comenzi, treci-o în ciornă sau scoate formularul de pe site.
+</Note>

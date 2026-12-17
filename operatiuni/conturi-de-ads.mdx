@@ -1,0 +1,89 @@
+---
+title: "Conturi de ads"
+description: "Conturile din care plătești reclamele și cheltuielile lor zilnice pe landing page: adăugare manuală, import CSV, ștergere."
+icon: "megaphone"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Conturi de ads** (`/app/ad-accounts`) ține cât ai cheltuit pe reclame, pe fiecare landing page și zi. Fără aceste cheltuieli, rapoartele de profit și ROAS nu au de unde ști cât te costă o comandă.
+
+## Adaugă un cont
+
+1. Apasă **Adaugă cont**.
+2. Completează **Nume** (de exemplu „Meta România”), **Platformă** (Meta, TikTok sau altă platformă) și **Monedă** (moneda în care plătești reclamele din acest cont).
+3. Opțional, **ID cont Meta**: îl găsești în Meta Ads Manager, în adresa paginii (`act=476107121417312`). Ajută la potrivirea rapoartelor importate.
+4. Apasă **Adaugă contul**.
+
+<Warning>
+Schimbarea monedei nu convertește cheltuielile deja trecute. Ele vor fi citite în moneda nouă.
+</Warning>
+
+## Lista
+
+Coloanele: **Cont**, **Platformă**, **Monedă**, **Ultimele 7 zile**, **Ultimele 30 de zile** și **Ultima cheltuială**. Sumele sunt în moneda fiecărui cont.
+
+**Arată cheltuielile pe toate conturile** deschide un panou cu totalul, graficul în timp și împărțirea pe platforme și pe conturi, pentru perioada, landing page-ul și tipul alese. Sumele din alte monede sunt convertite la cel mai recent curs.
+
+## Trece cheltuielile
+
+Deschide contul. În secțiunea **Cheltuieli** ai trei acțiuni.
+
+<Tabs>
+  <Tab title="Adaugă cheltuială">
+    Pentru o zi:
+    1. Apasă **Adaugă cheltuială**.
+    2. Alege **Landing page**, **Ziua** și scrie **Suma**, în moneda contului.
+    3. Apasă **Salvează**.
+
+    Dacă ziua are deja o sumă pentru acel landing page, noua sumă o înlocuiește. Cheltuiala unui produs în testare intră la **Testare**.
+  </Tab>
+  <Tab title="Importă CSV">
+    Pentru raportul exportat din platforma de reclame:
+    1. Apasă **Importă CSV** și alege fișierul.
+    2. Verifică ce se importă: sumele pe landing page și zi, plus liniile ignorate și motivul.
+    3. Apasă butonul de import.
+
+    Raportul are trei coloane: numele campaniei, ziua (`AAAA-LL-ZZ`) și suma. Se importă doar campaniile care au în nume eticheta landing page-ului.
+  </Tab>
+  <Tab title="Șterge cheltuieli">
+    Pentru o perioadă greșită:
+    1. Apasă **Șterge cheltuieli**.
+    2. Alege zilele și un landing page sau toate.
+    3. Verifică numărul de zile și suma, apoi confirmă.
+
+    Ștergerea nu se poate anula.
+  </Tab>
+</Tabs>
+
+<Frame caption="Cheltuielile unui cont, cu graficul și cheltuielile zilnice">
+  <img src="/images/app/ad-account-spend.png" alt="Secțiunea Cheltuieli a unui cont de ads, cu totalurile, graficul pe zile, Unde s-a cheltuit și tabelul Cheltuieli zilnice" />
+</Frame>
+
+### Eticheta campaniilor
+
+Ca importul să știe pe ce landing page a fost o campanie, pune în numele campaniei `#EEU` urmat de ID-ul landing page-ului:
+
+```text
+Creion pentru sprancene #EEU28
+Reclama cercei #EEU6
+```
+
+Dacă un cont Meta rulează campanii pentru mai multe conturi Startscale, adaugă și prefixul contului, de exemplu `#EEU-GRC10`. Fiecare cont importă doar campaniile cu prefixul lui și pe cele fără prefix.
+
+<Frame caption="Previzualizarea importului, înainte de confirmare">
+  <img src="/images/app/ad-spend-import.png" alt="Fereastra Importă raportul de cheltuieli cu totalul, liniile care se importă și liniile ignorate cu motivul" />
+</Frame>
+
+## Ce vezi pe cont
+
+- **Cheltuit**: în perioada aleasă, ultimele 7 zile, ultimele 30 de zile și total;
+- **Cheltuieli în timp**: pe zile sau, pentru perioade lungi, pe luni;
+- **Unde s-a cheltuit**: landing page-urile cu cea mai mare cheltuială;
+- **Cheltuieli zilnice**: fiecare înregistrare.
+
+Filtrele de perioadă, **Tip** (**Vânzări** sau **Testare**) și landing page schimbă toate cifrele odată.
+
+## Șterge un cont
+
+Din **Setări** apasă **Șterge contul**. Cheltuielile lui rămân în rapoarte. Contul se restaurează din lista conturilor șterse.

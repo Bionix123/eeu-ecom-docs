@@ -6,7 +6,11 @@
 drafts/
 *.draft.mdx
 
-# Not published: superseded by the crm/* pages (old Notion export kept for reference)
+# Not published: old Notion export kept for reference
 old_crm_docs/
-# Stub without content (inbound calls are enabled only on a few instances)
-crm/inbound-calls.mdx
+
+# Local editor history (not tracked)
+.history/
+
+# Screenshot checklist for the team (not a docs page)
+screenshots.md

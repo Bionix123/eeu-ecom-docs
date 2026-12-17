@@ -1,0 +1,60 @@
+---
+title: "Statistici comenzi"
+description: "Câte comenzi și ce venituri ai, cât confirmi, de unde vin comenzile și care cer atenție acum."
+icon: "inbox"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Statistici comenzi** (`/app/overview/orders`) arată veniturile, cât de bine confirmă call center-ul, retururile și comenzile care au nevoie de tine acum. Cere permisiunea Comenzi (dashboard). Perioada pornește pe **Azi**.
+
+<Frame caption="Statistici comenzi pe ultimele 7 zile">
+  <img src="/images/app/analytics-orders.png" alt="Ecranul Statistici comenzi cu filtrele, cardurile de cifre, rata de confirmare, rata de retur și blocurile Necesită atenție și Comenzi după status" />
+</Frame>
+
+## Filtre
+
+- perioada (vezi [Despre statistici](/analitica/despre-statistici#perioada));
+- **Pagină**, cu căutare. Culoarea arată statusul produsului: verde activ, albastru în testare, galben stoc rămas, roșu pe pauză. Cu o pagină aleasă intră și comenzile de test;
+- **Sursă**: Facebook, TikTok, Google, Organic, Parțiale, Admin, Apel primit.
+
+La **De rezolvat**, linkurile **Upsell neconfirmat** și **De confirmat** deschid lista de comenzi cu acele comenzi, indiferent de perioadă.
+
+## Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Venituri** | Totalul comenzilor, fără cele anulate și de test. |
+| **Comenzi** | Comenzile din perioadă, fără cele anulate și de test. |
+| **Valoare medie** | Venituri ÷ comenzi. |
+| **Produse vândute** | Bucățile din toate liniile comenzilor, inclusiv upsell-urile. |
+| **Rată upsell** | Comenzile cu cel puțin un upsell ÷ toate comenzile, plus partea din venituri adusă de upsell-uri. |
+| **Rată confirmare** | Confirmate ÷ (confirmate + anulate). Comenzile încă în lucru nu intră, ca o zi în curs să nu pară proastă. Bara arată confirmatele, cele în lucru și anulatele. |
+| **Rată retur** | Vezi [definiția](/analitica/despre-statistici#rata-de-retur). Dedesubt, câte comenzi sunt încă pe drum. |
+
+Sub fiecare cifră vezi schimbarea față de perioada anterioară de aceeași lungime: verde dacă e bine, roșu dacă e rău. Pe **Azi**, comparația e cu ieri până la aceeași oră.
+
+## Necesită atenție și statusurile
+
+- **Necesită atenție**: comenzile care așteaptă pe cineva acum, indiferent de perioadă: upsell neconfirmat, nelivrabile, blocate la depozit, cu eroare, adresă greșită, neplătite, necesită acțiune, oprite. Coloana **> 24h** arată câte stau în status de peste o zi. Dedesubt, **Neconfirmate de peste 24h**, cu vârsta celei mai vechi. Lista se actualizează la un minut.
+- **Comenzi după status**: comenzile perioadei pe fiecare status, cu valoarea lor.
+
+Click pe un rând deschide [Comenzi](/operatiuni/comenzi) cu filtrul și perioada lui. Când sunt comenzi în alertă, o bandă sus îți spune câte și te duce la ele.
+
+<Tip>
+Începe ziua cu **Necesită atenție**. Rezolvă întâi comenzile cu upsell neconfirmat și pe cele cu eroare: ele nu pleacă la depozit până nu intervii.
+</Tip>
+
+## Graficele
+
+| Grafic | Ce arată |
+| --- | --- |
+| **Creștere venituri** | Veniturile pe zile: **Total** (totale și din upsell-uri) sau **Pe pagină**. Dedesubt, din ce vin veniturile suplimentare: pre-purchase, post-purchase și produse similare (\*RP). |
+| **Comenzi după sursă** | Comenzile, venitul și rata de retur pe fiecare sursă. |
+| **Distribuție upsell-uri** | Ce upsell-uri se vând: toate, pre-purchase sau post-purchase. |
+| **Top venituri** | Paginile sau produsele cu cele mai mari venituri, cu **Export CSV**. Venitul pe produs nu ține cont de pagina aleasă. |
+| **Comenzi pe zi și oră** | Zilele săptămânii și orele, ca să vezi când comandă clienții. |
+
+## Panoul de deasupra listei de comenzi
+
+Lista de [Comenzi](/operatiuni/comenzi#panoul-de-statistici) are deasupra o variantă scurtă a acestui ecran. Îl vede cine are permisiunea Panou comenzi, pe orice plan.

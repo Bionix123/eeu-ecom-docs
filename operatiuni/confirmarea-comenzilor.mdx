@@ -1,0 +1,81 @@
+---
+title: "Confirmarea comenzilor"
+description: "Cum confirmi o comandă la telefon: verifici clientul, citești avertismentele, corectezi adresa, alegi codul poștal și trimiți comanda."
+icon: "phone-call"
+---
+
+Fiecare comandă **În așteptare** se verifică la telefon înainte să plece. Agentul confirmă clientul și adresa, apoi trimite comanda spre livrare.
+
+## Pașii
+
+<Steps>
+  <Step title="Deschide comanda">
+    În [Comenzi](/operatiuni/comenzi), fila **În așteptare**, apasă butonul verde **Confirmă** de pe rând. Se deschide fereastra **Confirmă comanda**.
+  </Step>
+  <Step title="Citește avertismentele">
+    Sus apar avertismentele despre client (vezi mai jos). Dacă ceva nu e în regulă, discută cu clientul înainte să confirmi.
+  </Step>
+  <Step title="Verifică datele personale">
+    **Nume complet** și **Număr de telefon**. Un număr care nu pare valid pentru țara comenzii e marcat. <Badge color="gray">Silver</Badge>
+  </Step>
+  <Step title="Corectează adresa">
+    Verifică **Județ**, **Localitate**, **Adresă**, **Detalii adresă** și **Cod poștal** cu clientul.
+  </Step>
+  <Step title="Alege codul poștal">
+    La **Coduri poștale recomandate** alege codul potrivit, din recomandările Helpship.
+  </Step>
+  <Step title="Livrare și programare">
+    Dacă e cazul, alege **Data programată** (cel mult 10 zile înainte), schimbă **Preț transport** sau adaugă **Reducere**. <Badge color="gray">Silver</Badge>
+  </Step>
+  <Step title="Trimite">
+    Verifică **Sumar comandă** și apasă **Salvează și trimite**. Comanda devine **Confirmată** sau, cu dată, **Programată**.
+  </Step>
+</Steps>
+
+<Frame caption="Fereastra de confirmare, cu avertismentele sus">
+  <img src="/images/app/order-confirm-dialog.png" alt="Fereastra Confirmă comanda cu avertismentele despre client, datele personale, adresa de livrare și codurile poștale recomandate" />
+</Frame>
+
+## Avertismentele
+
+| Avertisment | Ce faci |
+| --- | --- |
+| Limita de comenzi a planului e aproape atinsă | Anunță administratorul contului. |
+| Clientul are deja comenzi în ultimele zile | Verifică să nu fie o comandă dublă. Poți [combina comenzile](/operatiuni/comenzi#acțiuni-în-bloc). |
+| Comenzi de pe același IP | Click deschide lista comenzilor de pe acel IP. Pot fi comenzi false. |
+| Clientul e pe lista neagră | Vezi motivul. Comenzile lui se anulează automat. |
+| Comenzi returnate | Câte comenzi a returnat clientul și dacă ultima a fost returnată. |
+| Rata de retur a județului | Județul are o rată de retur mare pentru curierul ales. |
+
+Pe avertismentele despre client, **Vezi** deschide într-un tab nou istoricul comenzilor lui (fișa clientului › **Comenzi**), unde vezi pentru fiecare comandă statusul, magazinul, landing page-ul și sursa. Pe avertismentul despre IP, **Vezi** deschide comenzile de pe acel IP.
+
+Din avertismente poți pune clientul pe lista neagră sau îl poți scoate de pe ea. <Badge color="gray">Silver</Badge>
+
+Câte zile se verifică pentru comenzile duble și dacă se verifică și IP-ul setezi din [Setări](/setari/general#comenzi).
+
+## Adresa
+
+- **Curăță și completează** curăță strada și o completează. Butoanele de lângă anulează sau refac completarea.
+- Dacă adresa a fost schimbată, vezi sub câmpuri județul, localitatea și strada inițiale, cu buton de copiere.
+- Lângă județ vezi codul lui și curierul care livrează. Dacă județul are un curier ales special, pornești **Folosește curierul județului**. Curierii pe județe se aleg din [Statistici retururi](/analitica/statistici-retururi#curierul-pe-județ).
+
+## Codurile poștale
+
+Recomandările vin din Helpship, pentru adresa salvată. Dacă schimbi adresa, apasă **Reîncarcă**: adresa se salvează și primești recomandări noi.
+
+<Note>
+Adresa unei comenzi se schimbă doar din această fereastră.
+</Note>
+
+## Când nu poți confirma
+
+Doar comenzile **În așteptare** sau **Programate**, deja trimise în Helpship, se confirmă. Pe celelalte, fereastra spune de ce și butonul e blocat.
+
+## Scurtături
+
+- **Enter** trimite formularul.
+- **Esc** închide întâi o listă deschisă, apoi fereastra.
+
+## Comenzile din apeluri
+
+Comenzile create de agentul AI din [apeluri inbound](/operatiuni/apeluri-inbound) au și ele butonul **Confirmă**. Fereastra arată verificările clientului, înregistrarea apelului cu momentele în care clientul își spune datele și câmpurile de corectat. Apasă **Salvează și trimite** după verificare.

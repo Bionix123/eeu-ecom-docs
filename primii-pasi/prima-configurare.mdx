@@ -1,0 +1,58 @@
+---
+title: "Prima configurare"
+description: "Pașii de la un cont nou la prima comandă: Helpship, produs, magazin, landing page, publicare și comanda de test."
+icon: "list-checks"
+---
+
+Urmează pașii în ordine. Ecranul **Acasă** îți arată și el lista **Primii pași**, cu ce ți-a mai rămas.
+
+<Steps>
+  <Step title="Conectează Helpship">
+    Helpship este depozitul care împachetează și trimite coletele. Deschide **Setări** › **Helpship** și completează ID-ul de client și cheia secretă primite de la Helpship. Apasă **Testează conexiunea**.
+
+    Tot în **Setări** › **Livrare** verifici curierii și prețurile lor. Detalii în [Helpship](/setari/helpship) și [Livrare și curieri](/setari/livrare).
+
+    <Tip>
+      Dacă ești încă în perioada de testare, poți sări peste acest pas. Conectează Helpship înainte de primele comenzi reale.
+    </Tip>
+  </Step>
+  <Step title="Adaugă produsul">
+    Deschide **Produse** › **Adaugă produs**. Scrii numele, alegi statusul și adaugi prima variantă, cu SKU-ul exact ca în Helpship. Apoi completezi **Preț unitar** și **Cotă TVA**, ca rapoartele de profit să fie corecte. Detalii în [Produse](/continut/produse).
+
+    <Tip>
+      Un produs pe care îl testezi poate avea orice SKU unic. Recomandăm formatul `TEST-NUME-PRODUS`. Când produsul are statusul **În testare**, SKU-ul variantei se completează singur în acest format.
+    </Tip>
+  </Step>
+  <Step title="Adaugă magazinul">
+    Deschide **Magazine** › **Adaugă magazin**. Alegi **Site Startscale** sau **Site propriu**, scrii domeniul și, dacă le ai, pixelii Meta și TikTok. Detalii în [Magazine](/continut/magazine).
+  </Step>
+  <Step title="Adaugă un landing page">
+    Deschide **Landing pages** › **Adaugă landing page**. Alegi magazinul, produsul, linkul și prețurile pentru una, două și trei bucăți. Detalii în [Landing pages](/continut/landing-pages).
+  </Step>
+  <Step title="Pune pagina online">
+    <Tabs>
+      <Tab title="Site Startscale">
+        1. Construiește pagina din **Construiește pagina** și apasă **Publică pagina**. Vezi [Editorul paginilor de produs](/site/editor-pagini-produs).
+        2. Setează înregistrarea DNS a domeniului în Cloudflare. Până atunci, site-ul merge pe adresa de test. Vezi [Domeniu și DNS](/site/domeniu-si-dns).
+        3. Publică paginile legale (termeni, confidențialitate, retur). Vezi [Pagini statice](/site/pagini-statice).
+      </Tab>
+      <Tab title="Site propriu">
+        Copiază codul formularului din secțiunea **Cod pentru site** a landing page-ului și lipește-l în pagina produsului de pe site-ul tău. Vezi [Formularul pe site propriu](/continut/landing-pages#formularul-pe-site-propriu).
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Fă o comandă de test">
+    Plasează o comandă din formular. Ea apare în [Comenzi](/operatiuni/comenzi). O comandă cu un produs în testare primește statusul **Test** și nu pleacă la depozit.
+  </Step>
+</Steps>
+
+<Check>
+Gata. Comenzile noi intră singure în listă, iar call center-ul le confirmă din [Confirmarea comenzilor](/operatiuni/confirmarea-comenzilor).
+</Check>
+
+## Ce poți face după
+
+- Adaugă recenzii și upsell-uri pe landing page. Vezi [Upsell-uri și recenzii](/continut/upsell-uri-si-recenzii).
+- Conectează pixelii Meta și TikTok, cu trimitere de pe server. Vezi [Tracking](/continut/tracking).
+- Trece zilnic cheltuielile de reclame, ca să vezi profitul. Vezi [Conturi de ads](/operatiuni/conturi-de-ads).
+- Conectează un asistent AI (Claude, ChatGPT). Vezi [Asistenți AI](/integrari/asistenti-ai).

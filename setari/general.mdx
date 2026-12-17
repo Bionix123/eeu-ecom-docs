@@ -1,0 +1,61 @@
+---
+title: "Setări generale"
+description: "Perioada curentă a planului, setările comenzilor, setările de stoc și avertismentele contului."
+icon: "settings"
+sidebarTitle: "General"
+---
+
+**Setări** (`/app/settings`) conține setările întregului cont. Ecranul îl vede doar cine are permisiunea Setări; ceilalți văd „Nu ai acces la această pagină”.
+
+Setările sunt împărțite pe secțiuni. Pe calculator le vezi ca file, pe telefon ca listă:
+
+| Secțiune | Ce conține |
+| --- | --- |
+| **General** | Perioada curentă, comenzile, stocul, avertismentele. Pe această pagină. |
+| **Helpship** | Conexiunea cu depozitul și costul de ambalare. Vezi [Helpship](/setari/helpship). |
+| **Livrare** | Curierul implicit, curierii, istoricul costurilor, alertele de retur. Vezi [Livrare și curieri](/setari/livrare). |
+| **API și Webhooks** | Webhook-uri și chei API. Vezi [Webhook-uri](/integrari/webhooks) și [Autentificare](/integrari/api/autentificare). |
+| **Asistenți AI** | Conectarea Claude, ChatGPT, Codex. Vezi [Asistenți AI](/integrari/asistenti-ai). Apare doar dacă ai acces la asistentul AI. |
+| **Add-ons** | Deschide ecranul [Add-ons](/acasa/add-ons): corectarea adreselor și recuperarea GLS. |
+
+<Note>
+Fiecare card de setări are butonul lui **Salvează**, inclusiv pentru comutatoare. Cu modificări nesalvate apare și **Renunță**. Dacă pleci de pe pagină cu modificări nesalvate, aplicația te întreabă înainte. O valoare greșită (de exemplu litere într-un câmp numeric) apare cu roșu sub câmp și nu se salvează nimic din card.
+</Note>
+
+<Frame caption="Setări, secțiunea General">
+  <img src="/images/app/settings-general.png" alt="Ecranul Setări pe secțiunea General, cu perioada curentă și cardul Comenzi" />
+</Frame>
+
+## Perioada curentă
+
+Planul, comenzile din perioada de facturare din limita planului, bara de consum și datele perioadei de facturare, cu linkul **Gestionează abonamentul**. Peste 80% apare un avertisment, la limită o alertă care îți spune ce se oprește. Aceleași cifre apar pe [Acasă](/acasa/acasa).
+
+## Comenzi
+
+| Setare | Ce face |
+| --- | --- |
+| **Serie implicită comenzi** | Prefixul numărului comenzii (de exemplu `BUY` dă `BUY-COD-1234`), pentru magazinele fără serie proprie. Cel mult 4 caractere. |
+| **Interval verificare comenzi duplicate (zile)** | În câte zile două comenzi ale aceluiași client sunt semnalate ca duplicate. Cel mult 100. |
+| **Verifică duplicatele și după IP** | Avertizează și pentru comenzile de pe aceeași adresă IP din ultimele 5 zile, chiar cu alt telefon. |
+| **Afișează numărul comenzii** | Clientul vede numărul comenzii pe pagina de după comandă. |
+| **Tracking conversie pentru parțiale confirmate** | Trimite un Purchase către Meta când un parțial venit din Facebook devine comandă. |
+| **Informații landing page în comenzile parțiale** | Arată linkul, prețurile și totalul estimat în fereastra de confirmare a parțialului. |
+
+## Stoc
+
+Aceste valori calculează prognoza din [Produse](/continut/produse) și [Inventar produse](/analitica/inventar-produse):
+
+| Setare | Ce înseamnă |
+| --- | --- |
+| **Timp estimat de livrare (zile)** | În câte zile ajunge de obicei marfa comandată la furnizor. |
+| **Timp maxim de livrare (zile)** | Cât poate dura cel mult. Zilele peste timpul estimat devin rezervă. |
+| **Zile pentru calculul cererii medii** | Pe câte zile se calculează vânzările pe zi. Mai puține reacționează mai repede, mai multe netezesc vârfurile. |
+| **Avertizare cu câte zile înainte** | Cu câte zile de vânzări înainte de punctul de reaprovizionare ești avertizat: varianta apare „Pe terminate” și primești o notificare de stoc scăzut. |
+
+<Info>
+**Exemplu:** vinzi 10 bucăți pe zi, livrarea durează de obicei 7 zile și cel mult 10. Comanzi când stocul ajunge la 100 de bucăți: 70 pentru cele 7 zile, plus 30 rezervă pentru 3 zile de întârziere. Cu avertizarea la 3 zile, ești anunțat la 130 de bucăți.
+</Info>
+
+## Avertismente
+
+Problemele detectate azi care pot cere o schimbare de setări, cel mult 20. **Reîncarcă** aduce lista din nou. Cardul îl vede doar un Master Admin.

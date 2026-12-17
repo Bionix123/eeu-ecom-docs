@@ -1,0 +1,59 @@
+---
+title: "Clienți"
+description: "Un client pentru fiecare număr de telefon, cu comenzile lui: căutare, date de contact, statistici și lista neagră."
+icon: "users"
+---
+
+Fiecare număr de telefon e un client. Clienții apar singuri, odată cu prima comandă. Nu se creează și nu se șterg de mână. Lista e în **Operațiuni** › **Clienți** (`/app/customers`).
+
+## Caută un client
+
+| Cauți după | Exemplu | Cum se potrivește |
+| --- | --- | --- |
+| Telefon | `0743 137` sau `+40743` | Telefonul începe așa. |
+| Nume sau email | `popescu` | Oriunde în text. |
+| ID | `#342` | Exact clientul cu acel ID. |
+
+<Note>
+Adresele comenzilor nu sunt căutate aici. Ca să găsești o comandă după oraș sau stradă, caută în [Comenzi](/operatiuni/comenzi).
+</Note>
+
+Filtrele: **Are email** și **Pe lista neagră** (<Badge color="gray">Silver</Badge>). **Exportă CSV** descarcă toată lista filtrată.
+
+## Fișa clientului
+
+**Detalii**:
+
+- **Date de contact**: nume, telefon, email. Le poți corecta. Telefonul se salvează ca în formular (`+40 743…` devine `0743…`), iar după el sunt recunoscute comenzile și parțialele clientului.
+- **Statistici comenzi**: comenzile, cele returnate și dacă ultima a fost returnată. Fără comenzile în așteptare și cele anulate. <Badge color="orange">Gold Plus</Badge>
+- **Listă neagră**: starea și motivul.
+
+**Comenzi**: toate comenzile clientului, cele mai noi primele, în același tabel ca lista [Comenzi](/operatiuni/comenzi): aceleași coloane, butonul **Confirmă**, meniul **…** al fiecărui rând și acțiunile în bloc pe comenzile selectate. Click pe una o deschide.
+
+Fără acces la lista de comenzi, vezi un tabel scurt: **Comanda**, **Status**, **Magazin / pagină**, **Sursă**, **Data** și **Total**.
+
+<Frame caption="Fișa unui client pe lista neagră">
+  <img src="/images/app/customer-detail.png" alt="Fișa clientului cu datele de contact, statisticile comenzilor și cardul Listă neagră cu motivul" />
+</Frame>
+
+<Frame caption="Secțiunea Comenzi a unui client">
+  <img src="/images/app/customer-orders.png" alt="Secțiunea Comenzi din fișa clientului: tabelul comenzilor lui, cu statusurile colorate, coloana Confirmare și meniul … al fiecărui rând" />
+</Frame>
+
+## Lista neagră
+
+<Badge color="gray">Silver</Badge>
+
+Un client pe lista neagră:
+
+- are parțialele refuzate automat;
+- are comenzile anulate automat;
+- apare cu avertisment și motiv în ecranul de confirmare.
+
+### Adaugă pe lista neagră
+
+1. În fișa clientului apasă **Adaugă pe lista neagră**.
+2. Scrie motivul, de exemplu „a refuzat ultimele două colete”. Motivul îl vede oricine îi confirmă comenzile.
+3. Confirmă.
+
+**Scoate de pe lista neagră** îl tratează din nou normal și îi șterge motivul. Poți face ambele și direct din fereastra de confirmare a unei comenzi.

@@ -1,0 +1,77 @@
+---
+title: "Autentificare"
+description: "Cheile API: cum le creezi, cum le trimiți, nivelurile de acces și erorile de autentificare."
+icon: "key-round"
+---
+
+Fiecare cerere către `/api/v1/*` are nevoie de o **cheie API**. Cheile funcționează de la planul <Badge color="yellow">Gold</Badge>.
+
+## Creează o cheie
+
+Cheile se creează în **Setări** › **API și Webhooks** (`/app/settings/api`), la **Chei API**. Secțiunea o vede doar cine are permisiunile Setări și Gestionare API keys.
+
+<Steps>
+  <Step title="Completează formularul">
+    Scrie **Nume** (de exemplu numele integrării), alege **Acces** (**Doar citire** sau **Citire și scriere**) și, opțional, data la **Expiră**. Apasă **Creează cheie**.
+  </Step>
+  <Step title="Copiază cheia">
+    Cheia completă apare **o singură dată**, cu buton de copiere. Copiaz-o într-un loc sigur, de exemplu un manager de parole sau variabilele de mediu ale serverului, apoi apasă **Am copiat-o**.
+  </Step>
+</Steps>
+
+<Frame caption="Cheile API din Setări">
+  <img src="/images/app/settings-api-keys.png" alt="Secțiunea API din Setări cu formularul de creare a unei chei și lista cheilor existente" />
+</Frame>
+
+O cheie are forma `ss_live_` urmat de 40 de litere și cifre (48 de caractere în total). După creare, lista arată doar primele 12 caractere, de exemplu `ss_live_a3YU…`, plus accesul, **Creată de**, **Creată la**, **Ultima folosire** și **Expiră**.
+
+## Trimite cheia
+
+Trimite cheia în header-ul `Authorization`:
+
+```http
+Authorization: Bearer CHEIA_TA
+```
+
+```bash
+curl "https://numele-tau.eeu-ecom.app/api/v1/orders/45213" \
+  -H "Authorization: Bearer CHEIA_TA" \
+  -H "Accept: application/json"
+```
+
+Cheia e acceptată și ca parametru `access_token` în URL, ca în integrările vechi. Dacă îl trimiți, are prioritate față de header. Evită-l: URL-urile ajung în loguri și în istoricul browserului.
+
+```http
+GET /api/v1/partials/index?access_token=CHEIA_TA
+```
+
+## Niveluri de acces
+
+| Acces | Ce permite |
+| --- | --- |
+| **Doar citire** (`read`) | Doar cereri `GET` (și `HEAD`). Orice altă metodă (`PUT`, `POST`, `DELETE`) primește `403`. |
+| **Citire și scriere** (`read_write`) | Toate endpoint-urile: citire, confirmări, anulări, note, linii de comandă. |
+
+Fiecare pagină din Referință API scrie accesul minim cerut.
+
+## Erori de autentificare
+
+| Cod | Când | Răspuns |
+| --- | --- | --- |
+| `401` | Nu ai trimis nicio cheie. | `{"error":"Access token required"}` |
+| `401` | Cheia e greșită, revocată sau expirată. | `{"error":"Invalid access token"}` |
+| `403` | Cheie `read` pe o cerere care nu e `GET` sau `HEAD`. | `{"error":"This API key is read-only: it can only call GET endpoints."}` |
+| `403` | Plan sub Gold sau funcție neinclusă în plan. | — |
+| `500` | Contul nu are nicio cheie API și niciun token de cont. | `{"error":"Access token not configured"}` |
+
+## Revocă o cheie
+
+În lista din **Setări** › **API și Webhooks**, **Revocă** (confirmat cu **Revocă cheia**) oprește imediat accesul aplicațiilor care folosesc cheia. Revocă pe loc o cheie compromisă și creează alta.
+
+<Warning>
+O cheie dă acces la comenzi, parțiale și clienți. Folosește-o doar pe server, niciodată în codul unui site sau al unei aplicații mobile. Creează câte o cheie pentru fiecare integrare, cu accesul minim necesar: `read` pentru rapoarte și sincronizări care doar citesc.
+</Warning>
+
+## Tokenul de cont (vechi)
+
+Tokenul de cont folosit înainte de cheile API e încă acceptat, în URL sau în header-ul `Bearer`, cu acces complet (citire și scriere). Pentru integrări noi folosește chei API: pot fi limitate la citire, pot expira și pot fi revocate una câte una.

@@ -1,0 +1,42 @@
+---
+title: "Performanță vânzări"
+description: "Vânzările, cheltuielile de reclame și ROAS-ul pe zile, pe landing page și comparat între landing page-uri."
+icon: "presentation"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Performanță vânzări** (`/app/analytics/sales-roas`) compară vânzările cu costul reclamelor, pe zile și pe landing page. Răspunde la întrebarea „care landing page-uri aduc bani pe reclame?”. Cere permisiunea Vânzări și ROAS.
+
+<Frame caption="Performanță vânzări pe luna aceasta, toate landing page-urile">
+  <img src="/images/app/analytics-sales-roas.png" alt="Ecranul Performanță vânzări cu cardurile de cifre, graficul ROAS pe zile pe landing page și tabelul zilnic" />
+</Frame>
+
+## Filtre
+
+- perioada: pornește pe **Luna aceasta**. Cu o lună întreagă aleasă, săgețile **‹ ›** trec la luna anterioară sau următoare;
+- **Landing page**: toate sau unul anume, cu căutare. Schimbă cifrele, tabelul zilnic și graficele;
+- **Include upsell-urile**: adaugă la vânzări produsele cumpărate ca upsell. Pornit implicit.
+
+## Ce vezi
+
+| Bloc | Ce arată |
+| --- | --- |
+| **Cifrele** | **Cost reclame**, **Vânzări** (cu sau fără upsell-uri), **ROAS** și **Comenzi**, cu valoarea medie și produsele pe comandă. |
+| **ROAS pe zile, pe landing page** | ROAS-ul zilnic al landing page-urilor cu cele mai mari vânzări, pe același grafic. Atinge un landing page în legendă ca să-l vezi doar pe el. |
+| **Pe zile** | Tabelul zilnic: cost reclame, vânzări, valoare medie, ROAS, comenzi, produse vândute și produse pe comandă, cu totalul jos și **Export CSV**. |
+| **Graficele zilnice** | **Vânzări și cost reclame**, **Produse vândute și comenzi**, **ROAS**. |
+| **Pe landing page** | Clasamentul landing page-urilor după metrica aleasă: ROAS, comenzi, produse vândute sau cost reclame. Caută un landing page și alege câte arăți (**Primele N**). Are **Export CSV**. |
+
+ROAS-ul e colorat cu aceleași culori ca în [Oferte LP](/analitica/oferte-lp#culorile-roas): verde închis peste 4,5, roșu închis sub 2.
+
+## Cum se calculează
+
+- **Vânzări** = produsele × prețul + livrarea, din toate comenzile, fără cele anulate și de test. Comenzile returnate intră, pentru că reclama le-a adus.
+- <Tooltip tip="Return on ad spend: câți lei vânzări aduce un leu dat pe reclame.">**ROAS**</Tooltip> = vânzări ÷ costul reclamelor de vânzări. Fără cost de reclame, ROAS-ul nu se poate calcula și apare „—”.
+- Landing page-urile doar cu cost de reclame, fără vânzări, apar cu ROAS 0 și intră în totaluri.
+- Totalul pentru toate landing page-urile e în RON.
+
+<Note>
+Pentru profit, cu costuri și retururi, vezi [Raport venituri](/analitica/raport-venituri) și [Analiză afacere](/analitica/analiza-afacere).
+</Note>

@@ -1,0 +1,121 @@
+---
+title: "Parțiale"
+description: "Formularele începute și netrimise: suni clientul, apoi confirmi comanda sau notezi rezultatul."
+icon: "phone-outgoing"
+---
+
+Un parțial apare când un client începe formularul de comandă și nu îl trimite. Agentul îl sună, completează datele lipsă și confirmă comanda sau notează rezultatul. Lista e în **Operațiuni** › **Parțiale** (`/app/partials`).
+
+<Frame caption="Lista de parțiale, cu butonul Confirmă">
+  <img src="/images/app/partials-list.png" alt="Lista Parțiale cu coloanele Client, Produs, Prețuri, Landing page, Notă, Status / dată și Confirmare" />
+</Frame>
+
+## Statusuri
+
+| Status | Ce înseamnă |
+| --- | --- |
+| **În așteptare** | De sunat. |
+| **Acceptat** | Clientul a confirmat, iar parțialul a devenit comandă. |
+| **Refuzat** | Clientul nu mai vrea comanda. |
+| **Nerăspuns** | Clientul nu a răspuns la telefon. |
+| **Mai târziu** | Clientul a cerut să fie sunat altă dată. |
+| **Duplicat** | Clientul are deja o comandă sau alt parțial pentru același produs. |
+| **Test** | Parțial de test. |
+
+La **Status / dată** vezi și cine s-a ocupat de parțial („De: nume”).
+
+Culorile statusurilor: galben **În așteptare** (de sunat), albastru **Mai târziu**, verde **Acceptat**, roșu **Refuzat**, **Nerăspuns** și **Duplicat**, gri **Test**.
+
+## Semnele din listă
+
+- **Numele clientului cu roșu**: telefonul are deja comenzi. Ține mouse-ul pe nume ca să vezi „Clientul are deja comenzi: verifică dacă e un duplicat.” Click pe nume deschide fișa clientului, cu comenzile lui.
+- **Adresa**: coloana **Adresă** arată **Județ**, **Localitate**, **Stradă** și, dacă există, **Număr** și **Cod poștal**. Dacă lipsește județul, localitatea sau strada, eticheta e roșie și în loc de valoare apare „?”. Așa vezi o adresă incompletă înainte să deschizi parțialul.
+
+## Coada de apeluri
+
+1. Filtrează **Status** › **În așteptare**.
+2. Sortează cu cele mai vechi primele.
+3. Sună pe rând și notează rezultatul.
+
+Caută după `#id`, nume sau telefon. Filtrele: **Status**, **Landing page**, **Sursă**, **Țară**, **Magazin**, **SKU** și **Perioadă**.
+
+## Confirmă un parțial
+
+<Steps>
+  <Step title="Apasă Confirmă">
+    Se deschide fereastra **Confirmă parțialul**.
+  </Step>
+  <Step title="Verifică avertismentele">
+    Limita de comenzi, comenzile recente ale clientului, lista neagră, retururile și rata de retur a județului.
+  </Step>
+  <Step title="Completează datele">
+    Numele se poate corecta, telefonul nu. Adresa păstrează codul poștal și numărul scrise de client.
+  </Step>
+  <Step title="Alege produsul">
+    Întâi vezi produsele paginii. **Încarcă toate variantele** caută în toate produsele. Cantitatea e între 1 și 3. Un pachet are cantitate fixă.
+  </Step>
+  <Step title="Trimite">
+    Verifică oferta, transportul și totalul estimat. Opțional, adaugă **Reducere** sau **Data programată** (<Badge color="gray">Silver</Badge>). Apasă **Salvează și trimite**.
+  </Step>
+</Steps>
+
+Comanda creată intră în [Comenzi](/operatiuni/comenzi), iar parțialul devine **Acceptat**.
+
+Dacă nu confirmi, notezi rezultatul direct din fereastră: în stânga jos ai **Refuză**, **Nerăspuns**, **Duplicat** și **Mai târziu**. Fiecare cere confirmare, ca în bara de jos a listei, iar după ea fereastra se închide. Vezi doar butoanele pentru care ai permisiune și plan.
+
+Fereastra nu are buton **Anulează**. O închizi cu X, cu <kbd>Esc</kbd> sau cu un click în afara ei.
+
+În avertismente, **Vezi** deschide într-un tab nou istoricul comenzilor clientului.
+
+<Frame caption="Fereastra de confirmare a unui parțial">
+  <img src="/images/app/partial-confirm-dialog.png" alt="Fereastra Confirmă parțialul cu datele clientului, oferta landing page-ului, alegerea produsului și adresa" />
+</Frame>
+
+<Note>
+Un parțial mai nou de 10 minute nu se poate confirma: clientul poate fi încă în formular. Vezi „Poți confirma în X min”.
+</Note>
+
+## Notează rezultatul
+
+Selectează parțialele și alege acțiunea din bara de jos. Pentru un singur parțial, **Mai târziu**, **Nerăspuns**, **Duplicat** și **Refuză** sunt și în meniul **…** din dreapta rândului.
+
+| Acțiune | Când o folosești |
+| --- | --- |
+| **Mai târziu** | Clientul vrea să fie sunat altă dată. Poți scrie o notă. <Badge color="gray">Silver</Badge> |
+| **Nerăspuns** | Nu a răspuns la telefon. <Badge color="gray">Silver</Badge> |
+| **Duplicat** | Există deja o comandă pentru el. Se aplică pe toate parțialele selectate. <Badge color="gray">Silver</Badge> |
+| **Refuză** | Nu mai vrea comanda. |
+| **Exportă CSV** | Descarcă toată lista filtrată. |
+
+Click pe un rând deschide panoul parțialului, cu toate datele, comanda creată și sesiunea din formular.
+
+## Curățenie
+
+**Curățenie** face ordine în listă:
+
+- șterge parțialele în așteptare care au devenit deja comenzi;
+- refuză parțialele **Mai târziu** neatinse de 7 zile.
+
+## Statistici
+
+Sub <Badge color="orange">Gold Plus</Badge>, deasupra listei vezi **Parțiale de sunat**, **Rezultatele de azi** și **Comenzi oprite**.
+
+Pe Gold Plus, în locul lor apare panoul **Statistici parțiale**, pentru aceeași perioadă și același landing page ca lista. Linia de sus arată mereu perioada, câte parțiale ai, rata de acceptare și două insigne: **X așteaptă un apel** și **X de resunat (mai târziu)**, cu „expiră curând” când e cazul. Click pe o insignă deschide lista filtrată. Deschis, panoul are:
+
+| Bloc | Ce arată |
+| --- | --- |
+| **Parțiale** | Parțialele din perioadă și câte sunt încă în așteptare. |
+| **Rată acceptare** | Acceptate ÷ (acceptate + refuzate + fără răspuns). |
+| **Rată conversie** | Acceptate ÷ toate parțialele perioadei, fără cele de test și duplicate. |
+| **Venit recuperat** | Valoarea comenzilor din parțialele acceptate, fără cele anulate. |
+| **Valoare medie** | Media comenzilor din parțialele acceptate. |
+| **Rată retur** | Rata de retur a acestor comenzi. Vezi [definiția](/analitica/despre-statistici#rata-de-retur). |
+| **Agenți** | Pe fiecare agent: **Procesate**, Acceptat, Refuzat, Nerăspuns, Mai târziu, Duplicat, **Rată acceptare**, **În 1h** (partea rezolvată în prima oră) și **Venit recuperat**, cu rândul **Total**. |
+
+Pe o perioadă mai lungă de o zi apar și graficele **Rezultatele apelurilor**, **Tendința ratei de acceptare** (în timp sau pe pagină) și **Viteza de apel** (cât durează până la rezultat și câte parțiale devin comenzi în fiecare interval).
+
+Click pe titlu pliază sau deschide panoul; alegerea se păstrează în browser.
+
+<Tip>
+Sună parțialele cât mai repede, cât clientul își amintește de produs.
+</Tip>

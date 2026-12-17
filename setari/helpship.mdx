@@ -1,0 +1,42 @@
+---
+title: "Helpship"
+description: "Conexiunea cu depozitul Helpship: datele de acces, expeditorul, emailul, codurile poștale și costul de ambalare."
+icon: "warehouse"
+---
+
+Helpship e depozitul care împachetează și trimite coletele. Startscale îi trimite comenzile, iar de la el primește stocul, AWB-urile și statusurile. Setările sunt în **Setări** › **Helpship** (`/app/settings/helpship`).
+
+## Conectarea
+
+1. Completează **Helpship – ID client** și **Helpship – cheie secretă**, primite de la Helpship.
+2. Apasă **Salvează**. Datele noi se verifică imediat.
+3. Oricând vrei să verifici din nou, apasă **Testează conexiunea**. Vezi „Conexiunea cu Helpship funcționează.” sau un mesaj că Helpship nu acceptă datele.
+
+<Note>
+După salvare, cheia secretă nu mai e afișată: vezi doar că e **Setat**. Lasă câmpul neatins ca să păstrezi cheia actuală, sau înlocuiește-o ori șterge-o.
+</Note>
+
+## Celelalte setări
+
+| Setare | Ce face |
+| --- | --- |
+| **Nume expeditor pe colet** | Numele expeditorului de pe colet. Gol = domeniul magazinului. Poți scrie `{store}`, care se înlocuiește cu domeniul, de exemplu „Magazin `{store}`”. |
+| **Primește emailurile Helpship ale comenzilor** | Trimite emailul proprietarului magazinului la Helpship cu fiecare comandă, ca să primească notificările coletelor. Necesar pentru [recuperarea GLS](/acasa/add-ons#recuperarea-comenzilor-din-gls). |
+| **Completare automată cod poștal** | Completează singur codul poștal al comenzilor când e sigur. |
+| **Cost ambalare per comandă** | Cât plătești depozitului pentru ambalarea unei comenzi. Intră în costuri și în profit. |
+| **Ultimul raport de încasări (ramburs)** | Data ultimului raport COD procesat. Doar citire. |
+
+Toate se salvează cu **Salvează** din card.
+
+## Istoricul prețului de ambalare
+
+Costul de ambalare are un istoric, ca rapoartele pe perioade vechi să folosească prețul de atunci. Fiecare comandă folosește prețul valabil în ziua în care a fost creată. Deschide **Istoric preț ambalare** de sub **Cost ambalare per comandă** (pagina `/app/settings/shipping/packing-costs`):
+
+- **Adaugă un preț** cu data **Valabil de la**, în trecut sau în viitor. Dacă ziua are deja un preț, acesta se înlocuiește;
+- **Editează** sau **Șterge** o intrare greșită.
+
+Ultimul preț din istoric nu se poate șterge. Detalii în [Istoricul costurilor](/setari/livrare#istoricul-costurilor).
+
+## Stocul
+
+Stocul variantelor vine din Helpship automat. Ca să-l aduci imediat, apasă **Sincronizează stocul** în [Produse](/continut/produse#stocul).

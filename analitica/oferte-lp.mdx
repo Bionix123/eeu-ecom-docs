@@ -1,0 +1,62 @@
+---
+title: "Oferte LP"
+description: "ROAS-ul zilnic, comenzile, cheltuielile, prețurile, stocul și upsell-urile fiecărui landing page activ sau în testare."
+icon: "badge-dollar-sign"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Oferte LP** (`/app/overview/landing-pages`) e raportul zilnic al landing page-urilor: prețurile, stocul, upsell-urile și ROAS-ul colorat al fiecărei pagini în ultimele zile. Cere permisiunea Performanță pagini.
+
+<Frame caption="Oferte LP în vederea Tabel, cu ROAS-ul pe zile">
+  <img src="/images/app/analytics-landing-page-offers.png" alt="Ecranul Oferte LP în vederea tabel, cu un rând pe landing page și celulele ROAS colorate pe zile" />
+</Frame>
+
+## Ce alegi
+
+- Fila **Active** sau **În testare**, cu numărul de pagini: paginile produselor active sau în testare.
+- **Vizualizare**: **Carduri** sau **Tabel**.
+- **Produs**, ca să vezi doar paginile lui. Se resetează când schimbi fila.
+- **Zile afișate**: 3, 5 sau 7.
+- **Zile**:
+  - **Calendaristice**: aceleași ultime zile pentru toate paginile, inclusiv zilele fără cost reclame;
+  - **Cu activitate**: ultimele zile în care fiecare pagină a avut cost reclame. Datele pot diferi de la o pagină la alta.
+- **Tab implicit** (doar la carduri): fila deschisă pe toate cardurile.
+- **Pagini**: **Doar importante** sau **Toate paginile**. Importante sunt produsele în testare și produsele active cu comenzi în ultimele 48 de ore sau cu pagina modificată în ultimele 12 ore.
+
+Alegerile se păstrează pe dispozitivul tău. **Export CSV** descarcă exact ce vezi: fila, produsul, zilele și modul lor.
+
+## Culorile ROAS
+
+| ROAS | Culoare |
+| --- | --- |
+| peste 4,5 | verde închis |
+| 3,5 – 4,5 | verde deschis |
+| 3 – 3,5 | galben |
+| 2,5 – 3 | portocaliu |
+| 2 – 2,5 | roșu deschis |
+| sub 2 | roșu închis |
+| fără cost reclame | „—”, fără culoare |
+
+## Tabelul
+
+Un rând pe landing page. Coloana paginii rămâne fixă când derulezi spre dreapta. Pe fiecare zi vezi ROAS-ul, comenzile și costul reclamelor. Coloana **Medie** arată media ROAS-ului zilnic pe zilele afișate cu cost reclame, plus totalul comenzilor și al costului reclamelor din aceleași zile.
+
+Linkurile fiecărei pagini: **Deschide pagina** și **Editează oferta** (în aplicație), **Vezi pagina publică** și **Recenzii** (într-un tab nou).
+
+## Cardurile
+
+Fiecare card arată magazinul, slug-ul, produsul și multiplicatorul de cantitate (cu roșu dacă e diferit de 1). Are patru file:
+
+| Filă | Ce arată |
+| --- | --- |
+| **Prețuri** | Prețurile pentru 1, 2 și 3 bucăți și livrarea. |
+| **Produse** | Variantele și pachetele din formular, cu stocul. Stocul mic apare cu roșu. |
+| **Upsell-uri** | Upsell-urile **Înainte de comandă** și **După comandă**, cu prețul și stocul. |
+| **ROAS** | **Medie**, comenzile, costul reclamelor și lista zilelor. În modul **Cu activitate**, și schimbarea față de cele 3 zile cu activitate dinainte. |
+
+Când schimbi fila pe un card, se schimbă pe toate.
+
+<Tip>
+Folosește Oferte LP ca raport de dimineață. Paginile cu roșu două-trei zile la rând au nevoie de altă ofertă sau de altă reclamă.
+</Tip>

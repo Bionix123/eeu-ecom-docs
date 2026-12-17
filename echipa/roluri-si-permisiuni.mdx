@@ -1,0 +1,81 @@
+---
+title: "Roluri și permisiuni"
+description: "Seturi de permisiuni pe care le dai utilizatorilor: șabloane, matricea de permisiuni, dependențe, permisiuni sensibile și blocate de plan."
+icon: "id-card"
+---
+
+<Badge color="gray">Silver</Badge>
+
+Un rol e un set de permisiuni, de exemplu „Agent call center”. Îl dai utilizatorilor, iar când modifici rolul, toți cei care îl au primesc modificarea. Lista e în **Echipă** › **Roluri** (`/app/roles`).
+
+Fiecare rol arată câți utilizatori are și un rezumat al permisiunilor, de exemplu „Comenzi 5/13 · Produse 2/20”. **Rolul tău** și **Master Admin** sunt marcate.
+
+## Creează un rol
+
+<Steps>
+  <Step title="Rol nou">
+    Apasă **Adaugă rol** și scrie **Numele rolului**.
+  </Step>
+  <Step title="Alege permisiunile">
+    Bifează în matrice ce are voie să facă rolul. **Doar cele bifate** îți arată ce ai ales.
+  </Step>
+  <Step title="Salvează">
+    Apasă **Creează rolul**. Apoi dă-l utilizatorilor din fila **Utilizatori** a rolului sau din pagina lor.
+  </Step>
+</Steps>
+
+<Tip>
+Dă doar permisiunile de care rolul are nevoie. E mai sigur să adaugi mai târziu decât să dai acces larg și să restrângi apoi.
+</Tip>
+
+## Matricea de permisiuni
+
+<Frame caption="Matricea de permisiuni a unui rol">
+  <img src="/images/app/role-permissions.png" alt="Fila Permisiuni a unui rol, cu grupele de permisiuni, coloanele de drepturi și o permisiune sensibilă marcată" />
+</Frame>
+
+Permisiunile sunt grupate: **Comenzi**, **Parțiale (comenzi abandonate)**, **Clienți**, **Produse și stoc**, **Magazine și pagini de vânzare**, **Publicitate**, **Rapoarte și dashboard-uri**, **Livrare, țări și monede**, **Echipă și roluri**, **Setări și integrări**.
+
+Pentru fiecare resursă bifezi ce poate face: să vadă lista, să vadă detaliile, să creeze, să editeze, să șteargă. Acțiunile speciale, ca anularea comenzilor, sunt separat. Ține mouse-ul pe o permisiune ca să vezi ce permite.
+
+### Dependențe
+
+Unele permisiuni au nevoie de altele. Când bifezi una, se bifează și cele necesare. Când debifezi una, se debifează și cele care depind de ea. Un mesaj îți spune ce s-a schimbat.
+
+### Permisiuni sensibile
+
+Permisiunile care șterg sau expun date ori schimbă cine ce poate face sunt marcate. De exemplu: anularea și combinarea comenzilor, ștergerile, utilizatorii și rolurile, **Setări**, webhook-urile și cheile API. Dă-le doar oamenilor de încredere.
+
+### Permisiuni blocate de plan
+
+Permisiunile pentru funcții neincluse în plan apar cu lacăt și **Disponibil de la** planul necesar. Nu se pot bifa până nu treci pe acel plan.
+
+## Permisiuni utile de știut
+
+| Permisiune | Ce permite |
+| --- | --- |
+| Editor site | Secțiunile site-ului și editorul paginilor, pe Site Startscale. |
+| Setări | Ecranul **Setări**: comenzi, Helpship, curieri, alerte. |
+| Gestionare add-on-uri | Pornirea, oprirea și cumpărarea add-on-urilor. |
+| Gestionare API keys | Crearea și revocarea cheilor API. |
+| Folosește asistentul AI | Conectarea unui asistent AI, doar cu citire. |
+| Asistentul AI poate modifica date | Asistentul poate face modificări, în limita permisiunilor utilizatorului. |
+| Auditare asistenți AI | Vede activitatea AI a tuturor utilizatorilor. |
+
+Fiecare ecran din **Analitică** are permisiunea lui. Vezi [Planuri și permisiuni](/primii-pasi/planuri-si-permisiuni#permisiunile-ecranelor-din-analitică).
+
+## Utilizatorii unui rol
+
+În fila **Utilizatori** a rolului, **Adaugă utilizatori** dă rolul cuiva, iar **Scoate** i-l ia. Utilizatorul păstrează permisiunile date de celelalte roluri.
+
+## Redenumește sau șterge
+
+Din fila **Setări** a rolului. La ștergere, utilizatorii lui pierd permisiunile date de el.
+
+<Warning>
+Înainte să ștergi un rol, dă utilizatorilor lui alt rol, ca să nu rămână fără acces.
+</Warning>
+
+## Permisiuni pentru un singur om
+
+Dacă cineva are nevoie de câteva drepturi în plus față de rolul lui, nu crea un rol nou. Bifează-le la **Permisiuni suplimentare**, în pagina lui. Vezi [Utilizatori](/echipa/utilizatori).

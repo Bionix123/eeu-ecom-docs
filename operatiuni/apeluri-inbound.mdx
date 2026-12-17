@@ -1,0 +1,46 @@
+---
+title: "Apeluri inbound"
+description: "Apelurile preluate de agentul AI: înregistrarea, transcriptul, comanda creată și cum transformi un apel în comandă."
+icon: "phone-incoming"
+---
+
+Clienții pot comanda sunând la un număr de telefon. Un agent AI preia apelul, notează datele și creează comanda. **Apeluri inbound** (`/app/inbound-calls`) arată fiecare apel, cu înregistrarea, transcriptul și comanda lui.
+
+<Info>
+Ecranul apare doar pe conturile unde agentul AI pentru apeluri e activat. Dacă vrei să-l folosești, scrie-ne.
+</Info>
+
+## Lista
+
+Coloanele: **Client**, **Produse**, **Landing page**, **Durată**, **Rezultat** (**Comanda #**, **Eroare** sau **Fără comandă**) și **Primit**.
+
+- Caută după nume, telefon sau ID-ul apelului.
+- Filtrează după **Landing page**, **Comandă** (**Cu comandă** / **Fără comandă**) și perioadă.
+
+Deasupra listei, **Statistici** arată apelurile, comenzile create și conversia, valoarea comenzilor cu rata de retur, costul agentului AI și landing page-urile cu cele mai multe apeluri.
+
+## Un apel
+
+Click pe un apel îl deschide:
+
+- **Înregistrare**: player cu forma de undă, viteză și momentele în care clientul își spune numele, adresa, localitatea și județul;
+- **Transcript**: click pe un mesaj sare în înregistrare la momentul lui;
+- **Client și adresă**, produsele și comanda creată;
+- **Ultimele comenzi ale clientului**.
+
+<Frame caption="Un apel, cu înregistrarea și transcriptul">
+  <img src="/images/app/inbound-call.png" alt="Pagina unui apel inbound cu player-ul înregistrării, transcriptul și cardul comenzii" />
+</Frame>
+
+## Apelurile fără comandă
+
+Un apel cu **Eroare** nu a devenit comandă. Deschide-l, verifică datele din înregistrare și alege:
+
+- **Transformă în comandă**: corectezi datele și produsele, apoi apeși **Creează comanda**. Comanda intră direct **În așteptare**, cu prețurile landing page-ului. Vezi întâi verificările clientului (listă neagră, comenzi recente, retururi);
+- **Asociază o comandă**: legi apelul de o comandă care există deja, de exemplu una creată manual în timpul apelului. Scrii numărul de după `COD-`.
+
+Comenzile create de agent se confirmă apoi ca orice comandă. Vezi [Confirmarea comenzilor](/operatiuni/confirmarea-comenzilor#comenzile-din-apeluri).
+
+## Șterge un apel
+
+**Șterge apelul** îl scoate definitiv, cu transcriptul. Comanda creată din el rămâne.

@@ -1,0 +1,50 @@
+---
+title: "Pachete"
+description: "Un SKU format din mai multe variante, vândut ca un singur produs în formular și în upsell-uri."
+icon: "boxes"
+---
+
+Un pachet (bundle) grupează mai multe variante sub un singur SKU. De exemplu, „Lampă solară x2” sau „Set cremă + ser”. SKU-ul pachetului e intern: nu trebuie să existe în Helpship. Când cineva comandă pachetul, aplicația pune pe comandă câte o linie pentru fiecare variantă din pachet, cu cantitatea ei, iar la depozit pleacă aceste linii. Lista e în **Gestionare conținut** › **Pachete** (`/app/bundles`).
+
+Coloanele listei: **Pachet**, **Compoziție**, **Preț în formular**, **Stoc** și **Status**.
+
+## Adaugă un pachet
+
+<Steps>
+  <Step title="Compoziție">
+    Apasă **Adaugă pachet** și alege variantele, cu câte bucăți din fiecare. Poți adăuga doar produse active, în testare sau cu stoc rămas.
+  </Step>
+  <Step title="Detalii">
+    **Nume** și **SKU** se completează singure. **SKU**-ul e un cod intern, unic printre produse și pachete. Nu trebuie creat în Helpship. Alege **Preț în formular** (vezi mai jos).
+  </Step>
+  <Step title="Imagine">
+    Apare în formularul de comandă și în upsell-uri.
+  </Step>
+</Steps>
+
+Apasă **Adaugă pachetul**. Apoi îl alegi în formularul unui landing page sau într-un upsell.
+
+<Frame caption="Compoziția unui pachet">
+  <img src="/images/app/bundle-composition.png" alt="Secțiunea Compoziție a unui pachet, cu variantele, cantitățile și stocul fiecăreia" />
+</Frame>
+
+## Prețul în formular
+
+Pachetul nu are preț propriu. În formular costă cât unul dintre prețurile ofertei landing page-ului:
+
+| Regulă | Exemplu |
+| --- | --- |
+| **Prețul „O bucată”**, **„Două bucăți”** sau **„Trei bucăți”** | Pachetul costă mereu prețul ales, oricâte bucăți are. |
+| **După numărul de bucăți din pachet** | 2 + 1 bucăți = 3 bucăți → prețul „Trei bucăți”. Peste 3 bucăți: prețul pe bucată din „Trei bucăți” × bucăți. |
+| **După numărul de produse din pachet** | 2 produse diferite → prețul „Două bucăți”, indiferent de cantitate. |
+
+## Stocul și disponibilitatea
+
+Stocul pachetului e dat de varianta din care poți face cele mai puține pachete. Pachetul apare **Indisponibil** dacă nu are produse sau dacă un produs din el nu e activ, în testare sau cu stoc rămas. Un pachet indisponibil nu poate fi pus în formulare și upsell-uri.
+
+## Modifică sau șterge
+
+- **Compoziție**: schimbi cantitățile, adaugi sau scoți variante.
+- **Setări**: nume, SKU, regula de preț, imagine, ștergere.
+
+Un pachet șters se mută la **Șterse**. Îl restaurezi de acolo.

@@ -1,0 +1,72 @@
+---
+title: "Convenții, erori și limite"
+sidebarTitle: "Convenții și erori"
+description: "Formatul datelor, formatul erorilor, codurile HTTP, limitele și paginarea API-ului."
+icon: "list"
+---
+
+## Convenții
+
+| Subiect | Regula |
+| --- | --- |
+| Adresa de bază | `https://numele-tau.eeu-ecom.app/api/v1` |
+| Format | Cererile și răspunsurile sunt JSON. Trimite mereu `Accept: application/json` și, când ai corp, `Content-Type: application/json`. Fără `Accept`, o rută inexistentă sau un ID nenumeric la comenzi întoarce o pagină HTML 404. |
+| Date și ore | ISO 8601 în UTC, de exemplu `2026-10-25T22:34:13.000000Z`. `scheduled_at` e o dată simplă (`YYYY-MM-DD`). |
+| Prețuri | Comenzile și liniile întorc numere (`159.98`). Landing page-urile și webhook-urile întorc **șiruri** (`"89.99"`). |
+| Telefoane | Doar cifre, în formatul național salvat în aplicație, de exemplu `0733444555`. Prefixul `40` sau `+40` e eliminat la salvare. Căutarea după telefon cere potrivire exactă. |
+| Paginare | Nu există. Listele întorc toate rezultatele. |
+
+## Formatul erorilor
+
+Erorile au un obiect `errors`, cu o cheie pentru fiecare câmp sau resursă. Erorile de validare au o **listă** de mesaje. Celelalte (resursă negăsită, schimbare refuzată) au un **șir**.
+
+<CodeGroup>
+
+```json Validare
+{
+  "errors": {
+    "status": [
+      "The selected status is invalid."
+    ]
+  }
+}
+```
+
+```json Resursă negăsită
+{
+  "errors": {
+    "order": "Not Found"
+  }
+}
+```
+
+```json Autentificare
+{
+  "error": "Invalid access token"
+}
+```
+
+</CodeGroup>
+
+Erorile de autentificare au o singură cheie, `error`. Vezi [Autentificare](/integrari/api/autentificare#erori-de-autentificare).
+
+## Coduri HTTP
+
+| Cod | Ce înseamnă |
+| --- | --- |
+| `200` | Succes. |
+| `201` | Creat (linie de comandă nouă). |
+| `206` | Punerea pe pauză a reușit doar pentru o parte din comenzile clientului. |
+| `400` | Date invalide, sau comanda nu a putut fi creată la confirmarea unei comenzi parțiale. |
+| `401` | Cheia API lipsește, e greșită, revocată sau expirată. |
+| `403` | Cheie `read` pe o cerere de scriere, plan sub Gold sau funcție neinclusă în plan. |
+| `404` | Resursa nu există. |
+| `409` | Conflict: comanda e deja anulată, sau a fost plasată acum câteva secunde (vezi header-ul `Retry-After`). |
+| `422` | Schimbare refuzată de regulile comenzii sau de Helpship. |
+| `500` | Eroare de server. |
+
+## Limite și paginare
+
+- API-ul nu are acum o limită de cereri. Folosește-l rezonabil: în loc să întrebi API-ul la câteva secunde, folosește [webhook-urile](/integrari/webhooks).
+- Nu există paginare. `GET /partials/index` întoarce toate comenzile parțiale în așteptare mai vechi de 10 minute, iar un client vine cu toate comenzile lui.
+- Asistenții AI au limitele lor. Vezi [Asistenți AI](/integrari/asistenti-ai#siguranță-și-limite).

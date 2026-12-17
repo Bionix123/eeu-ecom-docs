@@ -1,0 +1,67 @@
+---
+title: "Inventar produse"
+description: "Valoarea stocului, ce trebuie comandat și până când, stocul mort, cele mai vândute produse și volumul stocului."
+icon: "warehouse"
+---
+
+<Badge color="orange">Gold Plus</Badge>
+
+**Inventar produse** (`/app/overview/inventory`) îți spune ce trebuie reaprovizionat, ce se vinde și ce stoc stă pe loc. Cere permisiunea Stocuri. Arată stocul de acum, fără filtru de perioadă; cifrele se recalculează la 5 minute.
+
+Ecranul nu e în meniu. Îl deschizi din [Produse](/continut/produse), cu butonul **Vezi inventarul** de lângă **Adaugă produs**, sau din [căutare](/primii-pasi/cautare). Pe un plan mai mic, butonul e blocat, cu lacăt.
+
+Cifrele se calculează după setările de stoc din [Setări](/setari/general#stoc). Sus vezi setările folosite și linkul **Modifică setările**.
+
+<Frame caption="Inventar produse, fila Stoc și vânzări">
+  <img src="/images/app/analytics-inventory.png" alt="Ecranul Inventar produse cu cardurile Valoare stoc, Bucăți în stoc, De comandat acum, Stoc pe terminate și Stoc mort, plus lista De reaprovizionat" />
+</Frame>
+
+## Fila Stoc și vânzări
+
+### Cifrele
+
+| Cifră | Ce înseamnă |
+| --- | --- |
+| **Valoare stoc (cost)** | Cost unitar × bucăți, doar pentru produsele active și cele cu stoc rămas, fără și cu TVA. Produsele cu stoc fără cost unitar nu sunt incluse, iar numărul lor apare separat. |
+| **Bucăți în stoc** | Bucățile în stoc și câte SKU-uri au stoc. |
+| **De comandat acum** | Variantele de comandat acum, inclusiv cele fără stoc. |
+| **Stoc pe terminate** | Variantele care vor trebui comandate în câteva zile. |
+| **Stoc mort** | Valoarea variantelor fără vânzări în ultimele 30, 60 sau 90 de zile. |
+
+Click pe **De comandat acum**, **Stoc pe terminate** sau **Stoc mort** filtrează tabelul **Toate produsele** și te duce la el.
+
+### De reaprovizionat
+
+Variantele produselor active de comandat, cele mai urgente primele: stocul disponibil, cererea pe zi, punctul de reaprovizionare, ziua în care se termină stocul și ziua până la care trebuie să comanzi.
+
+<Tip>
+Pornește de la lista de reaprovizionare. „Acum · întârziere N zile” înseamnă că trebuia să comanzi de N zile: marfa nu va ajunge înainte să se termine stocul.
+</Tip>
+
+### Celelalte blocuri
+
+- **Cele mai vândute**: cele mai vândute 10 produse în ultimele 7 sau 30 de zile, fără comenzile anulate, de test sau cu eroare;
+- **Stoc mort**: variantele cu stoc și fără vânzări de 30, 60 sau 90 de zile, doar pentru produsele active și cele cu stoc rămas;
+- **Evoluția vânzărilor**: bucățile comandate pe zi (**Zilnic · 30 de zile**) sau bucățile comenzilor plătite pe lună (**Plătite · 12 luni**), cu **Export CSV**;
+- **Toate produsele**: tabelul complet, cu căutare după nume, variantă sau SKU, filtre pe statusul produsului și pe stoc (**De comandat acum**, **Stoc pe terminate**, **Stoc mort**) și sortare pe orice coloană. Are și rata de retur pe variantă, pe comenzile din ultimele 90 de zile. Variantele produselor în testare sau pe pauză au valoarea stocului „—”.
+
+**Export CSV** din bara de sus descarcă tabelul **Toate produsele**, cu filtrele active.
+
+## Fila Volum și greutate
+
+- **Volum stoc** (m³) și **Greutate stoc** (kg), pentru același stoc ca valoarea stocului;
+- **Paleți / cutii necesari**: câți paleți sau cutii ocupă stocul măsurat și gradul de umplere. Alegi **Palet EUR**, **Cutie** sau **Personalizat** (fiecare latură în cm, între limitele afișate). E o estimare, nu un plan optim de încărcare;
+- **Cele mai voluminoase produse**;
+- **De completat**: variantele fără lungime, lățime, înălțime sau greutate. Nu intră în totaluri. **Completează** deschide varianta în produs.
+
+Dimensiunile (în cm) și greutatea (în grame, pe bucată) se completează pe fiecare variantă, în [Produse](/continut/produse).
+
+## Cum se calculează
+
+| Termen | Calcul |
+| --- | --- |
+| **Cerere / zi** | Bucățile vândute în ultimele N zile ÷ N, fără comenzile anulate, de test sau cu eroare. |
+| **Punct reaprovizionare** | Vânzările din timpul estimat de livrare al furnizorului, plus o rezervă pentru zilele până la timpul maxim. |
+| **Zile rămase** | Stoc ÷ cererea pe zi. Roșu: de comandat; galben: pe terminate. |
+
+N, timpul de livrare și avertizarea se setează din [Setări](/setari/general#stoc).

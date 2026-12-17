@@ -1,0 +1,58 @@
+---
+title: "Livrare și curieri"
+description: "Curierul implicit, prețul plătit fiecărui curier, istoricul costurilor și alertele de rată de retur."
+icon: "truck"
+---
+
+Setările de livrare sunt în **Setări** › **Livrare** (`/app/settings/shipping`).
+
+<Frame caption="Setări, secțiunea Livrare">
+  <img src="/images/app/settings-shipping.png" alt="Secțiunea Livrare din Setări, cu curierul implicit, cardurile curierilor și alertele de rată de retur" />
+</Frame>
+
+## Curier implicit
+
+Curierul ales automat la comenzile noi, dacă județul nu are alt curier ales. Curierii pe județe se aleg din [Statistici retururi](/analitica/statistici-retururi#curierul-pe-județ). Alege curierul și apasă **Salvează**.
+
+## Curieri
+
+Pentru fiecare curier setezi:
+
+| Câmp | Ce înseamnă |
+| --- | --- |
+| **Preț livrare** | Cât plătești tu curierului pe o livrare, fără TVA. Nu e prețul de livrare afișat clientului pe pagina produsului. |
+| **Prag rată retur (%)** | Peste această rată de retur, județul e semnalat la confirmare. Implicit 17,5%. |
+| **Curier Helpship** | Curierul corespunzător din contul tău Helpship, sau **— Nemapat —**. Lista vine din Helpship. |
+
+Apasă **Salvează** pe cardul curierului. Un preț nou se trece în istoricul de costuri cu data de azi. Pentru o dată din trecut sau din viitor, folosește istoricul.
+
+<Note>
+Curierii se adaugă și se elimină doar de echipa Startscale. Scrie-ne dacă ai nevoie de unul.
+</Note>
+
+## Istoricul costurilor
+
+Fiecare curier are un istoric al prețului. Fiecare comandă folosește prețul valabil în ziua în care a fost creată, așa că rapoartele de profit rămân corecte pe lunile trecute. Deschide **Istoric costuri** de pe cardul curierului (pagina `/app/settings/shipping/couriers/{id}/costs`). Butonul **Istoric preț ambalare** de lângă titlul **Curieri** deschide istoricul costului de ambalare, care arată la fel.
+
+<Frame caption="Istoricul costurilor unui curier">
+  <img src="/images/app/settings-cost-history.png" alt="Pagina Istoric costuri a unui curier, cu formularul Adaugă un preț, cronologia prețurilor și tabelul Istoric" />
+</Frame>
+
+- **Adaugă un preț**: alege data **Valabil de la** (poate fi în trecut sau în viitor) și prețul. Dacă ziua are deja un preț, acesta se înlocuiește.
+- **Cronologie**: perioadele de preț, pe o bară. Nuanța mai închisă înseamnă preț mai mare.
+- **Istoric**: fiecare preț, cu **Valabil de la**, **Până la** și prețul. Prețul de azi e marcat **Actual**, cele viitoare **Programat**. **Editează** sau **Șterge** o intrare greșită.
+
+Ultimul preț din istoric nu se poate șterge. Când ștergi un preț, comenzile din acea perioadă folosesc prețul anterior, deci costurile și profitul din rapoarte se schimbă.
+
+<Tip>
+Când curierul își schimbă tariful, adaugă prețul nou cu data exactă. Profitul pe lunile trecute rămâne corect.
+</Tip>
+
+## Alerte rată retur
+
+Cu **Arată alerta la confirmare** pornit, în fereastra de confirmare a comenzii apare un avertisment dacă județul are o rată de retur prea mare pentru curierul ales.
+
+- **Condiția alertei**: pragul propriu al curierului sau media ratei de retur a tuturor județelor;
+- **Perioada de referință**: luna trecută, ultimele 3 luni, ultimele 6 luni sau tot timpul.
+
+Apasă **Salvează** pe card ca să aplici modificările.

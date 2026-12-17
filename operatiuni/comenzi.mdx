@@ -1,0 +1,151 @@
+---
+title: "Comenzi"
+description: "Lista comenzilor: filele de lucru, căutarea, filtrele, acțiunile în bloc, fișa comenzii și post-achiziția."
+icon: "shopping-cart"
+---
+
+**Comenzi** (`/app/orders`) are toate comenzile: de confirmat, de urmărit și de rezolvat. Aici lucrează în principal echipa de call center.
+
+<Frame caption="Lista de comenzi, pe fila În așteptare">
+  <img src="/images/app/orders-list.png" alt="Lista Comenzi cu filele de lucru, bara de căutare, filtrele și butonul verde Confirmă pe comenzile în așteptare" />
+</Frame>
+
+## Filele de lucru
+
+Filele de sus aplică filtrul fiecărei situații:
+
+| Filă | Ce arată |
+| --- | --- |
+| **Toate** | Toate comenzile. |
+| **În așteptare** | Comenzile de confirmat la telefon. |
+| **Eroare** | Comenzile care n-au putut fi trimise la Helpship. |
+| **Oprite** | Comenzile puse pe pauză. |
+| **Nelivrabile** | Comenzile din Helpship care nu pot fi livrate sau sunt oprite de mult. |
+| **Adresă greșită** | Comenzile marcate de curier cu adresă greșită. |
+| **Necesită acțiune** | Comenzile cu probleme semnalate de Helpship. |
+| **Neplătite** | Comenzi livrate, cu banii încă neîncasați. |
+
+Statusurile sunt explicate în [Statusurile comenzilor](/operatiuni/statusuri-comenzi).
+
+## Căutare și filtre
+
+Caută după `#id`, <Tooltip tip="Numărul de urmărire al coletului la curier.">AWB</Tooltip>, numele clientului, telefon, oraș, stradă, cod poștal sau IP.
+
+Filtrele: **Status** (poți alege mai multe), **Sursă** (Meta, TikTok, Google, Organic, Parțial, Apel inbound, Admin), **Livrabilitate**, **Post-achiziție**, **Sursa produsului**, **Landing page**, **Variantă** și **Perioadă**.
+
+<Tip>
+Filtrele rămân în adresa paginii. Copiază adresa ca să trimiți unui coleg exact aceeași listă.
+</Tip>
+
+## Coloanele
+
+| Coloană | Ce arată |
+| --- | --- |
+| **ID** | Numărul comenzii și iconița de sincronizare: netrimisă în Helpship, în Helpship dar nelivrabilă, sau sincronizată. |
+| **Status** | Statusul comenzii. |
+| **Post-achiziție** | Starea upsell-ului de după comandă. <Badge color="yellow">Gold</Badge> |
+| **Client** | Numele (duce la fișa clientului), telefonul cu buton de copiere, **Notă client\*** (portocaliu) și **Notă internă** (roșu), cu textul la hover. |
+| **Info** | Magazinul, landing page-ul, țara, sursa și **\*RP** dacă clientul a venit dintr-un produs recomandat. |
+| **Prețuri** | Totalul, produsele, upsell-ul din formular, transportul și reducerea. |
+| **Plasată** | Data și ora. |
+| **Confirmare** | Butonul verde **Confirmă** pe comenzile de confirmat. |
+
+Fiecare status are o culoare, după ce cere de la tine: galben de rezolvat, albastru în curs, verde gata, gri pe pauză, mov de corectat, roșu eșuat sau pierdut. Vezi [Culorile statusurilor](/operatiuni/statusuri-comenzi#culorile-statusurilor).
+
+## Panoul de statistici
+
+Deasupra listei, panoul **Statistici comenzi** folosește aceeași perioadă, pagină și sursă ca lista. Linia de sus rămâne mereu vizibilă: perioada, numărul de comenzi, venitul (cu verde) și, dacă e cazul, „N comenzi necesită atenție”.
+
+Deschis, panoul arată **Venituri**, **Comenzi** și **Valoare medie**, cu schimbarea față de perioada anterioară, și **Rată confirmare**. Dedesubt, pe orice plan, ai trei carduri:
+
+| Card | Ce arată |
+| --- | --- |
+| **Produse vândute** | Bucățile vândute din fiecare produs, cu totalul sus. |
+| **Comenzi pe sursă** | Comenzile fiecărei surse (Meta, TikTok, Google, Organic...) și procentul ei. |
+| **Comenzi pe status** | Comenzile pe statusurile principale: **Nouă**, **În așteptare**, **Confirmată**, **Plătită**, **Returnată** și **Anulată**. |
+
+Click pe un rând deschide lista de comenzi filtrată pe el, pentru aceeași perioadă. Un produs vândut în mai multe variante nu are link, pentru că lista se filtrează după variantă.
+
+Click pe „N comenzi necesită atenție” te duce la blocul **Necesită atenție** din [Statistici comenzi](/analitica/statistici-comenzi). Fără acces la acel ecran (sub <Badge color="orange">Gold Plus</Badge>), deschide o listă scurtă cu statusurile în alertă; fiecare deschide lista filtrată. Celelalte statusuri și graficele sunt doar în Statistici comenzi.
+
+Click pe titlu pliază sau deschide panoul; alegerea se păstrează în browser. **Statistici complete** duce la [Statistici comenzi](/analitica/statistici-comenzi), dacă ai acces la el.
+
+Panoul îl vede cine are permisiunea Panou comenzi, pe orice plan. Rolurile care aveau deja acces la comenzi au primit-o automat.
+
+<Note>
+Când mai ai 25 de corecții de adrese sau mai puține, deasupra panoului apare un avertisment cu **Adaugă credite**, care duce la [Add-ons](/acasa/add-ons). Îl închizi cu ×.
+</Note>
+
+## Acțiuni în bloc
+
+Selectează comenzile, apoi alege acțiunea din bara de jos. Fiecare cere confirmare. O acțiune merge pe cel mult 100 de comenzi odată; **Sincronizează cu Helpship**, pe cel mult 25 (o pagină a listei).
+
+| Acțiune | Ce face |
+| --- | --- |
+| **Exportă CSV** | Descarcă toată lista filtrată. |
+| **Schimbă statusul** | Schimbă statusul doar în Startscale, nu și în Helpship. Comenzile netrimise sau oprite își păstrează statusul. **Test** se poate alege doar pentru comenzile care n-au ajuns în Helpship (de exemplu anulate înainte de trimitere sau cu post-achiziția neconfirmată). |
+| **Notă** | Înlocuiește nota internă. <Badge color="gray">Silver</Badge> |
+| **Oprește** | Pune comanda pe pauză. Una confirmată se oprește și în Helpship, cât timp acolo e încă în așteptare. |
+| **Deblochează** | Scoate comanda de pe pauză. Fără cod poștal sau număr de stradă, revine în așteptare. |
+| **Combină** | Unește comenzile aceluiași client într-una nouă și le anulează pe cele vechi (și în Helpship). Alegi dacă transportul se adună sau se ia cel mai mare. <Badge color="gray">Silver</Badge> |
+| **Reîncearcă trimiterea** | Retrimite la Helpship comenzile netrimise. Dacă Helpship le are deja, le leagă în loc să creeze duplicate. |
+| **Trimite către depozit** | Același lucru, pentru comenzile de test. Pleacă la Helpship ca reale. |
+| **Sincronizează cu Helpship** | Preia din Helpship AWB-ul, statusul, adresa, produsele, curierul și prețurile. Cel mult 25 de comenzi odată. |
+| **Anulează** | Anulează comenzile, întâi în Helpship. |
+| **Confirmă / Elimină post-achiziția** | Vezi [Post-achiziția](#post-achiziția). <Badge color="yellow">Gold</Badge> |
+
+Vezi doar acțiunile pentru care ai permisiune.
+
+Pentru o singură comandă nu trebuie s-o selectezi: meniul **…** din dreapta rândului are aceleași acțiuni, doar pentru ea, și doar pe cele care au sens pe statusul ei. **Combină** rămâne doar în bara de jos, pentru că cere cel puțin două comenzi.
+
+<Frame caption="Bara de acțiuni pentru comenzile selectate">
+  <img src="/images/app/orders-bulk-actions.png" alt="Trei comenzi selectate și bara de acțiuni de jos cu Schimbă statusul, Notă, Oprește, Combină și Anulează" />
+</Frame>
+
+## Fișa comenzii
+
+Click pe o comandă îi deschide fișa (`/app/orders/:id`).
+
+| Card | Ce găsești |
+| --- | --- |
+| **Produse** | Liniile comenzii. Pe comenzile **Nouă**, **În așteptare**, **Oprită**, **Programată** și **Test** poți adăuga, modifica sau șterge un produs. |
+| **Client** | Nume, telefon, email, nota clientului, **Fișa clientului** și **Toate comenzile clientului**. |
+| **Adresă de livrare** | Adresa. Se schimbă doar din ecranul de confirmare. |
+| **Livrare** | Curierul, AWB-ul (cu link spre curier, <Badge color="orange">Gold Plus</Badge>), data programată, factura. |
+| **Notă internă** | Nota echipei, cu **Editează**. |
+| **Detalii** | Landing page-ul, țara, sursa, de unde a venit clientul, sesiunea, ID-ul Helpship, data. |
+| **Sesiunea din formular** | Dispozitivul, browserul, sursa reclamei, timpul până la trimitere, IP-ul și ID-urile de tracking. |
+
+Când adaugi sau schimbi un produs, lista de variante are doar produsele **Active** sau cu **Stoc rămas**. Fiecare variantă apare ca „Produs - Variație”, cu SKU-ul dedesubt și statusul produsului. Caută după numele produsului, al variantei sau după SKU.
+
+Pe comenzile din apeluri apare și **Apelul cu agentul AI**, cu înregistrarea. Pe comenzile cu livrări GLS eșuate apare **Recuperări GLS**.
+
+Acțiunile din antet apar doar unde au sens: **Oprește** pe comenzile în așteptare sau confirmate, **Deblochează** pe cele oprite, **Sincronizează** pe cele trimise.
+
+### Refă o comandă anulată
+
+Pe o comandă anulată care a fost în Helpship, meniul din antet are **Refă într-o comandă nouă**. Se creează o comandă nouă cu același client, aceeași adresă și aceleași produse, care pleacă la Helpship. Comanda anulată rămâne anulată, iar notele le leagă: pe cea veche scrie „Duplicate in a new order: #ID”, pe cea nouă „Duplicate of order: #ID”. Ai nevoie de permisiunea **Reîncearcă trimiterea**.
+
+O comandă anulată înainte să ajungă în Helpship nu are nevoie de asta: o trimiți cu **Reîncearcă trimiterea**.
+
+<Frame caption="Fișa unei comenzi">
+  <img src="/images/app/order-detail.png" alt="Fișa comenzii cu antetul, cardurile Produse, Client, Adresă de livrare, Livrare și Detalii" />
+</Frame>
+
+## Post-achiziția
+
+<Badge color="yellow">Gold</Badge>
+
+Când clientul alege un upsell după comandă, dar nu apasă pe finalizare, comanda rămâne **Nouă**, cu post-achiziția **Neconfirmată**. Nu pleacă la depozit.
+
+1. Sună clientul și întreabă dacă vrea și produsul ales după comandă.
+2. Apasă **Confirmă post-achiziția** (produsul rămâne) sau **Elimină post-achiziția** (produsul se scoate).
+
+Comanda pleacă apoi la depozit. Filtrul **Post-achiziție** › **Neconfirmată** îți arată toate aceste comenzi.
+
+## Comenzile de test
+
+Comenzile cu produse **În testare** sau **Pe pauză** primesc statusul **Test** și nu pleacă la depozit. Când ai marfa:
+
+1. Treci produsul pe **Activ** în [Produse](/continut/produse) și verifică SKU-urile în Helpship.
+2. Filtrează comenzile cu statusul **Test**, selectează-le și apasă **Trimite către depozit**.

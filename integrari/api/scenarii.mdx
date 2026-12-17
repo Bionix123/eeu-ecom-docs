@@ -1,0 +1,93 @@
+---
+title: "Scenarii"
+description: "Exemple complete cu API-ul: recuperarea coșurilor abandonate, urmărirea unei comenzi, punerea pe pauză."
+icon: "route"
+---
+
+Exemplele folosesc cURL. Înlocuiește `numele-tau.eeu-ecom.app` cu adresa contului tău și `CHEIA_TA` cu o cheie `read_write`.
+
+## Recuperează coșurile abandonate
+
+<Steps>
+  <Step title="Ia comenzile parțiale în așteptare">
+    ```bash
+    curl "https://numele-tau.eeu-ecom.app/api/v1/partials/index" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json"
+    ```
+
+    Primești coșurile abandonate mai vechi de 10 minute. Sună clientul.
+  </Step>
+  <Step title="Clientul a confirmat: creează comanda">
+    ```bash
+    curl -X PUT "https://numele-tau.eeu-ecom.app/api/v1/partials/97118/confirm" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json" \
+      -H "Content-Type: application/json" \
+      -d '{"street": "Strada Unirii 15, bl. A2, ap. 12", "note": "Confirmat telefonic"}'
+    ```
+
+    Răspunsul are ID-ul comenzii noi în `order_id`. Comanda pleacă la Helpship.
+  </Step>
+  <Step title="Sau marchează-l ca fără răspuns">
+    ```bash
+    curl -X PUT "https://numele-tau.eeu-ecom.app/api/v1/partials/97118/status" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json" \
+      -H "Content-Type: application/json" \
+      -d '{"status": "unanswered"}'
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+Confirmarea nu verifică statusul. Dacă confirmi de două ori aceeași comandă parțială, se creează două comenzi. Verifică `status` cu [Detaliile unei comenzi parțiale](/api-reference/comenzi-partiale/detalii) înainte.
+</Warning>
+
+Ca să afli imediat de un coș abandonat, fără să întrebi API-ul, folosește webhook-ul [`partial.created`](/integrari/webhooks).
+
+## Verifică o comandă, adaugă o notă și anuleaz-o
+
+<Steps>
+  <Step title="Citește comanda">
+    ```bash
+    curl "https://numele-tau.eeu-ecom.app/api/v1/orders/45213" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json"
+    ```
+  </Step>
+  <Step title="Adaugă o notă internă">
+    ```bash
+    curl -X PUT "https://numele-tau.eeu-ecom.app/api/v1/orders/45213/note" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json" \
+      -H "Content-Type: application/json" \
+      -d '{"note": "Confirmat pe WhatsApp"}'
+    ```
+
+    Nota nouă o înlocuiește pe cea veche. Ca să păstrezi textul vechi, trimite-l împreună cu cel nou.
+  </Step>
+  <Step title="Anulează comanda">
+    ```bash
+    curl -X PUT "https://numele-tau.eeu-ecom.app/api/v1/orders/45213/cancel" \
+      -H "Authorization: Bearer CHEIA_TA" \
+      -H "Accept: application/json"
+    ```
+
+    Dacă a ajuns la Helpship, comanda se anulează întâi acolo. Anularea nu se poate inversa prin API.
+  </Step>
+</Steps>
+
+## Pune o comandă pe pauză
+
+[`POST /api/v1/order/hold`](/api-reference/comenzi/pune-in-asteptare) oprește o comandă, ca să nu fie expediată. Trimite unul din câmpurile `order_id`, `fulfillment_id` (ID-ul din Helpship) sau `phone` (comenzile recente ale clientului), plus opțional `note`.
+
+```bash
+curl -X POST "https://numele-tau.eeu-ecom.app/api/v1/order/hold" \
+  -H "Authorization: Bearer CHEIA_TA" \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d '{"order_id": 45213, "note": "Clientul a cerut amânarea"}'
+```
+
+O comandă **În așteptare** (`pending`) se oprește direct. Una **Confirmată** (`confirmed`) se oprește întâi în Helpship.

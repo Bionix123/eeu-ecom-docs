@@ -1,0 +1,75 @@
+---
+title: "Pagini statice"
+description: "Paginile fără formular: termeni, confidențialitate, retur, cookie-uri, contact. Șabloanele legale și variabilele cu datele firmei."
+icon: "file-text"
+---
+
+Paginile statice sunt paginile informative ale site-ului: termeni și condiții, confidențialitate, retur, livrare, contact. Le găsești în **Magazine** › magazinul › **Pagini statice**. Pe site se deschid la `/pages/adresa-paginii`.
+
+## Paginile legale din șabloane
+
+Un Site Startscale nou primește patru pagini create din șabloane, ca ciorne:
+
+| Pagină | Ce conține |
+| --- | --- |
+| **Termeni și condiții** | Datele firmei, comanda, plata ramburs, livrarea, garanția și litigiile. |
+| **Politica de confidențialitate** | Ce date colectezi, de ce, cui le transmiți și drepturile clienților (GDPR). |
+| **Politica de retur** | Dreptul de retragere în 14 zile, pașii de retur și rambursarea. |
+| **Politica de cookie-uri** | Ce cookie-uri folosește site-ul și cum își schimbă vizitatorul alegerea. |
+
+Citește-le, adaptează-le și publică-le. Paginile legale publicate apar singure în subsolul site-ului.
+
+Dacă ai șters una, apasă **Adaugă din șablon**, alege șablonul și apasă **Adaugă**.
+
+<Frame caption="Șabloanele paginilor legale">
+  <img src="/images/app/static-page-templates.png" alt="Fereastra Adaugă din șablon cu cele patru șabloane legale" />
+</Frame>
+
+<Warning>
+Textele sunt un punct de plecare, nu consultanță juridică. Verifică-le cu un avocat înainte să le publici.
+</Warning>
+
+## Variabilele
+
+Șabloanele folosesc variabile, de exemplu `{{denumire_firma}}`. Pe site, fiecare variabilă e înlocuită cu datele magazinului. Când schimbi datele firmei, toate paginile se actualizează.
+
+| Variabilă | Ce afișează |
+| --- | --- |
+| `{{denumire_firma}}` | Denumirea firmei |
+| `{{cui}}` | CUI |
+| `{{reg_com}}` | Nr. Registrul Comerțului |
+| `{{sediu}}` | Sediul social |
+| `{{adresa_retur}}` | Adresa de retur |
+| `{{email}}` | Emailul de contact |
+| `{{telefon}}` | Telefonul de contact |
+| `{{program}}` | Programul de lucru |
+| `{{domeniu}}` | Domeniul magazinului |
+
+Datele se completează în [Antet și subsol](/site/antet-si-subsol). În editor, lista **Variabile** arată valoarea fiecăreia. Click pe o variabilă o inserează unde e cursorul.
+
+<Note>
+O ciornă care folosește date necompletate nu se poate publica. O pagină deja publicată rămâne publicată, dar în locul datelor lipsă vizitatorii nu văd nimic, iar în listă apare **Date lipsă**.
+</Note>
+
+## Pagină nouă
+
+<Steps>
+  <Step title="Creează pagina">
+    Apasă **Pagină nouă** și scrie **Titlu**. **Adresă** se completează singură. Apasă **Adaugă pagina**.
+  </Step>
+  <Step title="Scrie conținutul">
+    Editorul are titluri, îngroșat, liste, linkuri, imagini și aliniere. Imaginile vin din [Media](/site/media). Apasă **Salvează**.
+  </Step>
+  <Step title="Publică">
+    Apasă **Publică**. Apoi **Vezi live** deschide pagina pe site.
+  </Step>
+</Steps>
+
+Ca să adaugi pagina în meniu sau în subsol, vezi [Antet și subsol](/site/antet-si-subsol).
+
+## Retrage sau șterge
+
+- **Retrage de pe site** trece pagina în ciornă. O publici din nou oricând.
+- **Șterge pagina** o scoate definitiv. Linkurile către ea nu mai merg.
+
+Dacă schimbi adresa unei pagini publicate, linkurile vechi nu mai merg.

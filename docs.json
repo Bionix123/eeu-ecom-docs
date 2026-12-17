@@ -1,198 +1,448 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Documentație CRM & CMS - Startscale",
+  "name": "Documentație Startscale",
+  "description": "Documentația oficială Startscale: magazine, comenzi cu plata la livrare, statistici și integrări.",
   "colors": {
     "primary": "#ba0202",
     "light": "#e53935",
     "dark": "#ffb33b"
   },
   "favicon": "/favicon.svg",
+  "icons": {
+    "library": "lucide"
+  },
   "navigation": {
-    "anchors": [
+    "tabs": [
       {
-        "anchor": "CRM - Aplicația principală",
-        "pages": [
+        "tab": "Ghid",
+        "icon": "book-open",
+        "groups": [
           {
-            "group": "Noțiuni introductive",
-            "icon": "comment-question",
+            "group": "Primii pași",
+            "icon": "rocket",
             "pages": [
-              "crm/ce-este-un-crm",
-              "crm/cms-sau-wordpress",
-              "crm/cum-incep",
-              "crm/terminologie",
-              "crm/noutati",
-              "crm/documentatie-veche"
+              "index",
+              "primii-pasi/prima-configurare",
+              "primii-pasi/contul-tau",
+              "primii-pasi/cautare",
+              "primii-pasi/planuri-si-permisiuni",
+              "primii-pasi/terminologie"
             ]
           },
           {
-            "group": "Principal",
-            "icon": "home",
+            "group": "Acasă",
+            "icon": "house",
             "pages": [
-              "crm/home",
-              "crm/addons"
+              "acasa/acasa",
+              "acasa/add-ons",
+              "acasa/calculator-pret"
             ]
           },
           {
-            "group": "Prezentare generală",
-            "icon": "grid-2",
+            "group": "Gestionare conținut",
+            "icon": "layout-grid",
             "pages": [
-              "crm/landing-page-offers",
-              "crm/products-inventory",
-              "crm/orders-dashboard",
-              "crm/profit"
+              "continut/magazine",
+              "continut/landing-pages",
+              "continut/upsell-uri-si-recenzii",
+              "continut/tracking",
+              "continut/produse",
+              "analitica/inventar-produse",
+              "continut/pachete",
+              "continut/reguli-de-atasare"
             ]
           },
           {
-            "group": "Analiză",
+            "group": "Site Startscale",
+            "icon": "globe",
+            "pages": [
+              "site/despre",
+              "site/domeniu-si-dns",
+              "site/aspect",
+              "site/editor-pagini-produs",
+              "site/pagini-statice",
+              "site/antet-si-subsol",
+              "site/categorii",
+              "site/pagina-de-multumire",
+              "site/media",
+              "site/retururi"
+            ]
+          },
+          {
+            "group": "Operațiuni",
+            "icon": "briefcase",
+            "pages": [
+              "operatiuni/comenzi",
+              "operatiuni/confirmarea-comenzilor",
+              "operatiuni/statusuri-comenzi",
+              "operatiuni/partiale",
+              "operatiuni/clienti",
+              "operatiuni/cereri-retur",
+              "operatiuni/apeluri-inbound",
+              "operatiuni/recuperari-comenzi",
+              "operatiuni/conturi-de-ads"
+            ]
+          },
+          {
+            "group": "Analitică",
             "icon": "chart-line",
             "pages": [
-              "crm/cost-and-profit",
-              "crm/sales-and-roas",
-              "crm/return-rate-map",
-              "crm/calculators"
+              "analitica/despre-statistici",
+              "analitica/statistici-comenzi",
+              "analitica/statistici-retururi",
+              "analitica/oferte-lp",
+              "analitica/analiza-afacere",
+              "analitica/performanta-vanzari",
+              "analitica/raport-venituri"
             ]
           },
           {
-            "group": "Principal",
-            "icon": "bookmark",
+            "group": "Echipă",
+            "icon": "users",
             "pages": [
-              "crm/orders",
-              "crm/partials",
-              "crm/order-recoveries"
+              "echipa/utilizatori",
+              "echipa/roluri-si-permisiuni"
             ]
           },
           {
-            "group": "Resurse",
-            "icon": "store",
+            "group": "Setări",
+            "icon": "settings",
             "pages": [
-              "crm/stores",
-              "crm/landing-pages",
-              "crm/ad-accounts",
-              "crm/customers",
-              "crm/webhooks",
-              "crm/api"
+              "setari/general",
+              "setari/helpship",
+              "setari/livrare"
             ]
-          },
-          {
-            "group": "Produse vândute",
-            "icon": "shopping-cart",
-            "pages": [
-              "crm/bundles",
-              "crm/products",
-              "crm/attachment-rules"
-            ]
-          },
-          {
-            "group": "Gestionare utilizatori",
-            "icon": "user-circle",
-            "pages": [
-              "crm/users",
-              "crm/roles"
-            ]
-          },
-          {
-            "group": "Asistenți AI",
-            "icon": "sparkles",
-            "pages": [
-              "crm/asistenti-ai"
-            ]
-          },
-          "crm/settings"
+          }
         ]
       },
       {
-        "anchor": "CMS - Creator de magazine",
-        "icon": "browser",
-        "pages": [
+        "tab": "Integrări",
+        "icon": "plug",
+        "groups": [
           {
-            "group": "Noțiuni introductive",
-            "icon": "comment-question",
+            "group": "Integrări",
+            "icon": "plug",
             "pages": [
-              "cms/ce-este-un-cms",
-              "cms/cum-incep",
-              "cms/terminologie",
-              "cms/noutati"
+              "integrari/asistenti-ai",
+              "integrari/webhooks"
             ]
           },
           {
-            "group": "Site",
-            "icon": "store",
+            "group": "API",
+            "icon": "code",
             "pages": [
-              "cms/design",
-              "cms/pagini-produs",
-              "cms/pagini-statice",
-              "cms/header-footer",
-              "cms/categorii",
-              "cms/pagina-de-multumire",
-              "cms/media",
-              "cms/cereri-retur"
+              "integrari/api",
+              "integrari/api/autentificare",
+              "integrari/api/conventii",
+              "integrari/api/scenarii",
+              "integrari/api/versiuni"
             ]
           },
           {
-            "group": "Asistenți AI",
-            "icon": "sparkles",
+            "group": "Referință API",
+            "icon": "square-terminal",
+            "openapi": "api-reference/openapi.json",
             "pages": [
-              "cms/asistenti-ai"
+              {
+                "group": "Comenzi",
+                "pages": [
+                  "GET /api/v1/orders/{id}",
+                  "PUT /api/v1/orders/{id}/note",
+                  "POST /api/v1/order/hold",
+                  "PUT /api/v1/orders/{id}/cancel"
+                ]
+              },
+              {
+                "group": "Linii de comandă",
+                "pages": [
+                  "POST /api/v1/orders/{id}/lines",
+                  "PUT /api/v1/orders/{id}/lines/{lineId}",
+                  "DELETE /api/v1/orders/{id}/lines/{lineId}"
+                ]
+              },
+              {
+                "group": "Comenzi parțiale",
+                "pages": [
+                  "GET /api/v1/partials/index",
+                  "GET /api/v1/partials/{id}",
+                  "GET /api/v1/partials/phone/{phone}",
+                  "PUT /api/v1/partials/{id}/confirm",
+                  "PUT /api/v1/partials/{id}/status",
+                  "PUT /api/v1/partials/{id}/note"
+                ]
+              },
+              {
+                "group": "Clienți",
+                "pages": [
+                  "GET /api/v1/customers/{phone}"
+                ]
+              },
+              {
+                "group": "Landing pages",
+                "pages": [
+                  "GET /api/v1/landing-pages/{id}"
+                ]
+              }
             ]
           }
+        ]
+      },
+      {
+        "tab": "Noutăți",
+        "icon": "newspaper",
+        "pages": [
+          "noutati"
         ]
       }
     ]
   },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    },
+    "examples": {
+      "languages": [
+        "bash",
+        "javascript",
+        "php",
+        "python"
+      ]
+    }
+  },
   "redirects": [
     {
-      "source": "/old_crm_docs/ad-accounts",
-      "destination": "/crm/ad-accounts"
+      "source": "/crm/ce-este-un-crm",
+      "destination": "/"
+    },
+    {
+      "source": "/crm/cms-sau-wordpress",
+      "destination": "/continut/magazine"
+    },
+    {
+      "source": "/crm/cum-incep",
+      "destination": "/primii-pasi/prima-configurare"
+    },
+    {
+      "source": "/crm/terminologie",
+      "destination": "/primii-pasi/terminologie"
+    },
+    {
+      "source": "/crm/noutati",
+      "destination": "/noutati"
+    },
+    {
+      "source": "/crm/documentatie-veche",
+      "destination": "/"
+    },
+    {
+      "source": "/crm/home",
+      "destination": "/acasa/acasa"
+    },
+    {
+      "source": "/crm/addons",
+      "destination": "/acasa/add-ons"
+    },
+    {
+      "source": "/crm/landing-page-offers",
+      "destination": "/analitica/oferte-lp"
+    },
+    {
+      "source": "/crm/products-inventory",
+      "destination": "/analitica/inventar-produse"
+    },
+    {
+      "source": "/crm/orders-dashboard",
+      "destination": "/analitica/statistici-comenzi"
+    },
+    {
+      "source": "/crm/profit",
+      "destination": "/analitica/analiza-afacere"
+    },
+    {
+      "source": "/crm/cost-and-profit",
+      "destination": "/analitica/raport-venituri"
+    },
+    {
+      "source": "/crm/sales-and-roas",
+      "destination": "/analitica/performanta-vanzari"
+    },
+    {
+      "source": "/crm/return-rate-map",
+      "destination": "/analitica/statistici-retururi"
+    },
+    {
+      "source": "/crm/calculators",
+      "destination": "/acasa/calculator-pret"
+    },
+    {
+      "source": "/crm/orders",
+      "destination": "/operatiuni/comenzi"
+    },
+    {
+      "source": "/crm/partials",
+      "destination": "/operatiuni/partiale"
+    },
+    {
+      "source": "/crm/order-recoveries",
+      "destination": "/operatiuni/recuperari-comenzi"
     },
     {
       "source": "/crm/inbound-calls",
-      "destination": "/crm/orders"
+      "destination": "/operatiuni/apeluri-inbound"
+    },
+    {
+      "source": "/crm/stores",
+      "destination": "/continut/magazine"
+    },
+    {
+      "source": "/crm/landing-pages",
+      "destination": "/continut/landing-pages"
+    },
+    {
+      "source": "/crm/ad-accounts",
+      "destination": "/operatiuni/conturi-de-ads"
+    },
+    {
+      "source": "/crm/customers",
+      "destination": "/operatiuni/clienti"
+    },
+    {
+      "source": "/crm/webhooks",
+      "destination": "/integrari/webhooks"
+    },
+    {
+      "source": "/crm/api",
+      "destination": "/integrari/api"
+    },
+    {
+      "source": "/crm/bundles",
+      "destination": "/continut/pachete"
+    },
+    {
+      "source": "/crm/products",
+      "destination": "/continut/produse"
+    },
+    {
+      "source": "/crm/attachment-rules",
+      "destination": "/continut/reguli-de-atasare"
+    },
+    {
+      "source": "/crm/users",
+      "destination": "/echipa/utilizatori"
+    },
+    {
+      "source": "/crm/roles",
+      "destination": "/echipa/roluri-si-permisiuni"
+    },
+    {
+      "source": "/crm/asistenti-ai",
+      "destination": "/integrari/asistenti-ai"
+    },
+    {
+      "source": "/crm/settings",
+      "destination": "/setari/general"
+    },
+    {
+      "source": "/cms/ce-este-un-cms",
+      "destination": "/site/despre"
+    },
+    {
+      "source": "/cms/cum-incep",
+      "destination": "/site/despre"
+    },
+    {
+      "source": "/cms/terminologie",
+      "destination": "/primii-pasi/terminologie"
+    },
+    {
+      "source": "/cms/noutati",
+      "destination": "/noutati"
+    },
+    {
+      "source": "/cms/design",
+      "destination": "/site/aspect"
+    },
+    {
+      "source": "/cms/pagini-produs",
+      "destination": "/site/editor-pagini-produs"
+    },
+    {
+      "source": "/cms/pagini-statice",
+      "destination": "/site/pagini-statice"
+    },
+    {
+      "source": "/cms/header-footer",
+      "destination": "/site/antet-si-subsol"
+    },
+    {
+      "source": "/cms/categorii",
+      "destination": "/site/categorii"
+    },
+    {
+      "source": "/cms/pagina-de-multumire",
+      "destination": "/site/pagina-de-multumire"
+    },
+    {
+      "source": "/cms/media",
+      "destination": "/site/media"
+    },
+    {
+      "source": "/cms/cereri-retur",
+      "destination": "/site/retururi"
+    },
+    {
+      "source": "/cms/asistenti-ai",
+      "destination": "/integrari/asistenti-ai"
+    },
+    {
+      "source": "/old_crm_docs/ad-accounts",
+      "destination": "/operatiuni/conturi-de-ads"
     },
     {
       "source": "/cms/abonamente",
-      "destination": "/crm/addons"
+      "destination": "/acasa/add-ons"
     },
     {
       "source": "/cms/master-admin-vs-magazin",
-      "destination": "/cms/ce-este-un-cms"
+      "destination": "/site/despre"
     },
     {
       "source": "/cms/admin-dashboard",
-      "destination": "/crm/home"
+      "destination": "/acasa/acasa"
     },
     {
       "source": "/cms/admin",
-      "destination": "/crm/home"
+      "destination": "/acasa/acasa"
     },
     {
       "source": "/cms/admin-magazine",
-      "destination": "/crm/stores"
+      "destination": "/continut/magazine"
     },
     {
       "source": "/cms/admin-utilizatori",
-      "destination": "/crm/users"
+      "destination": "/echipa/utilizatori"
     },
     {
       "source": "/cms/setari",
-      "destination": "/cms/design"
+      "destination": "/site/aspect"
     },
     {
       "source": "/cms/admin-cereri-retur",
-      "destination": "/cms/cereri-retur"
+      "destination": "/operatiuni/cereri-retur"
     },
     {
       "source": "/cms/mutare-din-cms-vechi",
-      "destination": "/cms/ce-este-un-cms"
+      "destination": "/site/despre"
     }
   ],
   "logo": {
     "light": "/logo/startscale-logo-light-bg.svg",
     "dark": "/logo/startscale-logo-dark-bg.svg",
-    "href": "https://join.eeu-ecom.app"
+    "href": "https://startscale.ro"
   },
   "navbar": {
-    "links": [ 
+    "links": [
       {
         "label": "Email Suport",
         "href": "mailto:ecomplatform.app@gmail.com"
@@ -201,27 +451,25 @@
     "primary": {
       "type": "button",
       "label": "Abonamente",
-      "href": "https://join.eeu-ecom.app"
+      "href": "https://startscale.ro"
     }
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
-    "socials": {
-    }
+    "socials": {}
   },
   "appearance": {
     "strict": true
-  },
-  "description": "Aceasta este documentația oficiala a ecosistemului Startscale."
+  }
 }
