@@ -1,0 +1,59 @@
+---
+title: "Jurnal acțiuni"
+description: "Cine ce a făcut în cont în ultimele 14 zile: pe ce înregistrare, ce s-a schimbat și dacă a reușit."
+icon: "history"
+---
+
+Startscale ține un jurnal cu tot ce se face în cont: confirmări, anulări, statusuri schimbate, produse, landing pages, utilizatori, roluri, setări. Fiecare intrare spune cine a făcut acțiunea, când, pe ce înregistrare, ce s-a schimbat și dacă a reușit.
+
+Jurnalul îl vezi în două locuri:
+
+- **Setări** › **Jurnal acțiuni** (`/app/settings/action-log`): tot jurnalul contului. Doar pentru **Master Admin**.
+- **Istoric**, pe fișa unei comenzi și în panoul unui parțial: doar acțiunile pe acea înregistrare. Îl vede oricine poate deschide comanda sau parțialul.
+
+## Ce conține o intrare
+
+| Parte | Ce vezi |
+| --- | --- |
+| **Acțiunea** | De exemplu „Comandă confirmată”, „Status schimbat”, „Landing page modificat”. |
+| **Rezultat** | **Reușită** sau **Eșuată**. La o acțiune eșuată apare și motivul, pe roșu. |
+| **Cine** | Utilizatorul. La o acțiune prin API, numele integrării cheii. **Sistem** când a fost o acțiune automată. Un utilizator șters apare cu „(șters)”. |
+| **Sursa** | De unde a venit acțiunea (vezi mai jos). |
+| **Când** | Acum cât timp, plus data și ora exactă. |
+| **Înregistrarea** | Comanda, parțialul, produsul sau ce altceva a fost atins, cu link spre pagina lui. Doar în **Jurnal acțiuni**. |
+| **Modificările** | Fiecare câmp schimbat, cu valoarea veche tăiată și cea nouă după săgeată: „Status: ~~Nouă~~ → Confirmată”. |
+| **Detalii** | Alte informații ale acțiunii, de exemplu comenzile unite sau erorile Helpship. |
+
+Când mai multe acțiuni pornesc dintr-un singur clic, de exemplu o acțiune în bloc pe 20 de comenzi, fiecare are mențiunea „în lot de 20”.
+
+### Sursele
+
+| Sursă | Înseamnă |
+| --- | --- |
+| **Aplicație** | Făcută de cineva în aplicație. |
+| **Asistent AI (MCP)** | Făcută de un [asistent AI](/integrari/asistenti-ai) conectat la cont, în numele utilizatorului. |
+| **API** | Făcută printr-o [cheie API](/integrari/api). |
+| **Automat** | Făcută de Startscale în fundal, fără cineva în aplicație. |
+| **Comandă de sistem** | Făcută de echipa Startscale pe server. |
+
+<Note>
+Parolele, cheile și token-urile nu apar niciodată în jurnal. Vezi doar că s-au schimbat, ca `••••••`.
+</Note>
+
+## Caută și filtrează
+
+În **Jurnal acțiuni**, intrările sunt de la cea mai nouă la cea mai veche.
+
+- **Caută** după înregistrare: `#123` sau un nume.
+- Filtrele **Utilizator**, **Acțiune**, **Rezultat**, **Sursă** și **Înregistrare** (tipul: comandă, parțial, produs…).
+- **Perioada**: **Azi**, **Ieri**, **Ultimele 7 zile**, **Toată perioada** sau zilele alese în calendar.
+
+De exemplu, ca să afli cine a anulat comenzi ieri, alege **Acțiune** „Comandă anulată” și perioada **Ieri**.
+
+## Istoricul unei comenzi sau al unui parțial
+
+Pe [fișa comenzii](/operatiuni/comenzi#fișa-comenzii), cardul **Istoric** arată ce s-a făcut pe comandă: cine a confirmat-o, ce produse s-au schimbat, cine i-a mutat statusul. Același **Istoric** e și în panoul unui [parțial](/operatiuni/partiale). Vezi câte 10 intrări; **Mai vechi** le aduce pe următoarele.
+
+## Cât se păstrează
+
+Jurnalul păstrează ultimele **14 zile**. Intrările mai vechi se șterg automat în fiecare zi.
